@@ -31,7 +31,12 @@ RedirectMatch 301 ^/politica-de-cookies-br/?$ /politica-de-privacidade/
 RedirectMatch 301 ^/termos-e-condicoes/?$ /politica-de-privacidade/
 RedirectMatch 301 ^/endereços(/.*)?$ /contato/
 # Arquivos do blog do WordPress
-RedirectMatch 301 ^/(category|author)(/.*)?$ /blog/
+RedirectMatch 301 ^/(category|author|tag)(/.*)?$ /blog/
+# Paginação do WordPress (/page/2/, /blog/page/2/): a v2 lista todos os posts numa página só.
+RedirectMatch 301 ^/(blog/)?page/\d+/?$ /blog/
+# E-books que o WordPress servia em /wp-content/uploads/: vão para a página do e-book, que tem o formulário.
+# Os demais arquivos antigos de uploads (imagens, registros de consentimento) continuam em 404 de propósito.
+RedirectMatch 301 ^/wp-content/uploads/2025/07/(Ebook-Planos-Sucessao-II|E-book-Por-que-os-Planos-de-Sucessao-Falham-e-Como-Evitar)\.pdf$ /e-book/
 # Posts renomeados para endereço sem acento. ".{2,3}" casa a letra acentuada em NFC (2 bytes) ou NFD (3 bytes),
 # mas não a letra sem acento (1 byte): assim o endereço novo não redireciona para si mesmo.
 RedirectMatch 301 ^/os-tr.{2,3}s-filtros-que-distorcem-a-sua-hist.{2,3}ria-na-entrevista/?$ /os-tres-filtros-que-distorcem-a-sua-historia-na-entrevista/
@@ -66,15 +71,16 @@ Header always set Strict-Transport-Security "max-age=2592000" "expr=%{HTTPS} == 
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
-# Política de segurança de conteúdo (CSP), por enquanto só em teste (Report-Only: o navegador avisa no console
-# e não bloqueia). Testada aplicada em 12/11/2026 com GTM, GA4, Google Ads, YouTube e formulário, sem violação.
+# Política de segurança de conteúdo (CSP), aplicada desde 28/11/2026 (em Report-Only de 12 a 28/11): bloqueia o
+# que não estiver listado. Domínio novo de script, pixel ou tag do GTM precisa entrar aqui antes de ser publicado.
 # Metricool (tracker.metricool.com) só carrega com consentimento de Estatísticas (app.ts).
+# Microsoft Clarity (*.clarity.ms, e c.bing.com na sincronização) vem pelo GTM (decisão do dono de mantê-lo, 28/11/2026).
 # Os hashes são dos scripts embutidos (GTM em Base.astro e /whatsapp/); o build falha se eles mudarem sem
 # atualizar esta linha (astro.config.mjs). 'unsafe-eval' é exigido pelo Alpine.js. O painel /admin fica de fora.
 <IfModule mod_setenvif.c>
 <IfModule mod_headers.c>
 SetEnvIf Request_URI "^/admin" painel_cms
-Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-UOKdeLHedhqVVywncl9w4hQIUPQTIQsEE947/6g5rZ4=' 'sha256-brpMY3fy3d1HIhBeViOGWfCy6lbBnIV46FQfX2/es9o=' 'sha256-TjxvZtPYCDOz1XI30cuCVEVEC3nk3gNzfdvOt2KHU+4=' 'sha256-9+0Kjq7mr+IC/ZYXlFVXytcAqJeRahQw/pCt9ZtgWIQ=' 'unsafe-eval' https://tracker.metricool.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://tracker.metricool.com https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.com.br https://pagead2.googlesyndication.com https://www.googleadservices.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.br https://www.googleadservices.com; font-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://www.googletagmanager.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" env=!painel_cms
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-UOKdeLHedhqVVywncl9w4hQIUPQTIQsEE947/6g5rZ4=' 'sha256-brpMY3fy3d1HIhBeViOGWfCy6lbBnIV46FQfX2/es9o=' 'sha256-TjxvZtPYCDOz1XI30cuCVEVEC3nk3gNzfdvOt2KHU+4=' 'sha256-9+0Kjq7mr+IC/ZYXlFVXytcAqJeRahQw/pCt9ZtgWIQ=' 'unsafe-eval' https://tracker.metricool.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://tracker.metricool.com https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.com.br https://pagead2.googlesyndication.com https://www.googleadservices.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.clarity.ms; font-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://www.googletagmanager.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" env=!painel_cms
 </IfModule>
 </IfModule>
 # _astro/: o nome do arquivo muda quando o conteúdo muda, então o cache pode ser definitivo.

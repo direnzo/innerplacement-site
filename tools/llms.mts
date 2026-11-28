@@ -1,15 +1,36 @@
 // Gera public/llms.txt e public/llms-full.txt a partir do conteúdo real da v2
 // (mesmo padrão que o WordPress tinha em /llms.txt e /llms-full.txt, mas com os
 // endereços novos e o FAQ novo — os arquivos antigos estão desatualizados).
-// Uso: node --experimental-strip-types tools/llms.mts
-// Rodar de novo quando mudar título/descrição de página, FAQ, depoimentos ou posts.
+// Roda sozinho no fim de cada build (astro.config.mjs), gravando em dist/: assim nunca fica defasado.
+// Manual: node --experimental-strip-types tools/llms.mts dist/ (depois de npm run build).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { CTA, WHATSAPP_URL, EMAIL } from '../src/data/site.ts';
 import { secoesFaq } from '../src/data/faq.ts';
 
 const RAIZ = new URL('../', import.meta.url).pathname;
 const SITE = 'https://innerplacement.com.br';
 const ler = (p: string) => readFileSync(`${RAIZ}${p}`, 'utf8');
+const SAIDA = `${resolve(process.argv[2] ?? 'dist')}/`;
+
+// Texto da página como foi publicado (HTML do build), até as perguntas frequentes, que entram na seção própria.
+const entidades: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
+const limpar = (x: string) => x.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '')
+  .replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e) => entidades[e] ?? (e[0] === '#' ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : m))
+  .replace(/\s+/g, ' ').trim();
+const corpoDe = (rota: string) => {
+  const html = readFileSync(`${SAIDA}${rota.slice(1)}index.html`, 'utf8');
+  const main = (html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '').replace(/<(script|svg|style|form|template)\b[\s\S]*?<\/\1>/g, '');
+  const linhas: string[] = [];
+  for (const [, tag, dentro] of main.matchAll(/<(h[1-4]|p|li|blockquote|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const t = limpar(dentro);
+    if (!t) continue;
+    if (/^h[2-4]$/.test(tag) && /^perguntas frequentes$/i.test(t)) break;
+    if (tag === 'h1') continue;
+    linhas.push(tag === 'h2' ? `\n### ${t}` : tag === 'h3' || tag === 'h4' ? `\n#### ${t}` : tag === 'li' ? (/^\d+\.\s/.test(t) ? t : `- ${t}`) : tag === 'figcaption' ? `— ${t}` : t);
+  }
+  return linhas.join('\n').trim();
+};
 
 // Páginas no índice (com os endereços da documentação v2).
 // nome: texto do link; arq: página .astro de onde saem titulo e descricao.
@@ -78,7 +99,7 @@ const completo = [
   '',
   ...servicos.flatMap((r) => {
     const p = porRota(r);
-    return [`## ${p.nome}`, `${SITE}${p.rota}`, '', p.descricao, ''];
+    return [`## ${p.nome}`, `${SITE}${p.rota}`, '', p.descricao, '', corpoDe(r), ''];
   }),
   '## Perguntas frequentes',
   '',
@@ -92,7 +113,7 @@ const completo = [
   '',
 ].join('\n');
 
-writeFileSync(`${RAIZ}public/llms.txt`, indice);
-writeFileSync(`${RAIZ}public/llms-full.txt`, completo);
-console.log(`public/llms.txt ${(Buffer.byteLength(indice) / 1024).toFixed(1)} KB · ${info.length} páginas`);
-console.log(`public/llms-full.txt ${(Buffer.byteLength(completo) / 1024).toFixed(1)} KB · ${secoesFaq.flatMap((s) => s.grupos).reduce((n, g) => n + g.perguntas.length, 0)} perguntas · ${posts.length} posts`);
+writeFileSync(`${SAIDA}llms.txt`, indice);
+writeFileSync(`${SAIDA}llms-full.txt`, completo);
+console.log(`llms.txt ${(Buffer.byteLength(indice) / 1024).toFixed(1)} KB · ${info.length} páginas`);
+console.log(`llms-full.txt ${(Buffer.byteLength(completo) / 1024).toFixed(1)} KB · ${secoesFaq.flatMap((s) => s.grupos).reduce((n, g) => n + g.perguntas.length, 0)} perguntas · ${posts.length} posts`);

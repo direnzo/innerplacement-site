@@ -2,7 +2,7 @@
 // Página de cada post do blog, no mesmo endereço do WordPress (/<slug>/).
 import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
-import { publicados, dataBR, minutos, miniaturas, LARGURAS_CARTAO, type Post } from '../lib/blog';
+import { publicados, dataBR, minutos, miniaturas, LARGURAS_CARTAO, capaPost, LARGURAS_CAPA, type Post } from '../lib/blog';
 import { rotas } from '../data/site';
 import { socios } from '../data/socios';
 import { trilhaSchema } from '../lib/schema';
@@ -29,10 +29,10 @@ const pessoa = socio && { '@type': 'Person', '@id': perfil, name: socio.nome, ur
 // Só existe a data do post: o schema a declara à meia-noite de Brasília, com fuso, sem mudar o dia.
 const dataHora = (x: Date) => `${x.toISOString().slice(0, 10)}T00:00:00-03:00`;
 const schema = [{
-  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.titulo, description: d.descricao,
-  datePublished: dataHora(d.data), dateModified: dataHora(d.atualizado ?? d.data),
+  '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${url}#artigo`, headline: d.titulo, description: d.descricao,
+  inLanguage: 'pt-BR', datePublished: dataHora(d.data), dateModified: dataHora(d.atualizado ?? d.data),
   author: pessoa ?? org, publisher: org,
-  mainEntityOfPage: url, ...(d.imagem && { image: new URL(d.imagem, Astro.site).href }),
+  mainEntityOfPage: { '@id': `${url}#pagina` }, isPartOf: { '@id': 'https://innerplacement.com.br/#site' }, ...(d.imagem && { image: new URL(d.imagem, Astro.site).href }),
 }, trilhaSchema([['Blog', rotas.blog], [d.titulo]], Astro.site)];
 ---
 <Base titulo={d.titulo_seo ?? d.titulo} descricao={d.descricao} fechamento ogImagem={og} tipo="article" schema={schema}>
@@ -43,7 +43,7 @@ const schema = [{
       <h1 class="h1-pag">{d.titulo}</h1>
       <p class="text-[14.5px] text-mudo"><time datetime={d.data.toISOString().slice(0, 10)}>{dataBR(d.data)}</time> · {socio ? <a href={`${rotas.quemSomos}#${socio.id}`} class="underline underline-offset-2 hover:text-tinta">{socio.nome}</a> : d.autor} · {minutos(post.body)} min de leitura</p>
     </header>
-    {d.imagem && <img src={d.imagem} alt={d.imagem_alt ?? ''} width="1600" height="900" class="mx-auto aspect-[16/9] w-full max-w-[960px] rounded-[24px] object-cover" decoding="async" fetchpriority="high" />}
+    {d.imagem && <img src={d.imagem} srcset={capaPost(d.imagem)} sizes={LARGURAS_CAPA} alt={d.imagem_alt ?? ''} width="1600" height="900" class="mx-auto aspect-[16/9] w-full max-w-[960px] rounded-[24px] object-cover" decoding="async" fetchpriority="high" />}
     <div class="prosa mx-auto w-full max-w-[720px]"><Content /></div>
     <p class="mx-auto w-full max-w-[720px]"><a href={rotas.blog} class="btn-l">← Voltar para o blog</a></p>
   </article>
