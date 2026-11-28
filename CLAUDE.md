@@ -47,6 +47,8 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
 - **Metricool** (desde 12/11/2026): carregado por `src/scripts/app.ts`, só com consentimento de Estatísticas e
   depois da primeira interação (como o GTM). Não colar o script nem o pixel `<img>` do Metricool no HTML: mediriam
   quem recusou cookies e contariam a visita em dobro. Citado na Política de Privacidade.
+- **Microsoft Clarity** (desde 28/11/2026 na CSP e na Política de Privacidade): vem pelo GTM, com a tag exigindo
+  `analytics_storage` (configurado pelo dono no GTM em 28/11). Sem isso ele carregava e gravava `_clck` mesmo com recusa.
 - **CSP** em `public/.htaccess` (aplicada desde 28/11/2026; inclui o Microsoft Clarity, que vem pelo GTM): todo domínio novo de script,
   pixel ou tag do GTM precisa entrar nela, e script embutido novo exige o hash (o build falha sem ele).
 - A Política de Privacidade (`src/pages/politica-de-privacidade.astro`) traz na seção 10 um texto
