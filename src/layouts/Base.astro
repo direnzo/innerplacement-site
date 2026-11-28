@@ -83,7 +83,10 @@ const schemaServico = servico && {
        src/data/site.ts) carrega sempre (adiado, ver abaixo), mas sem medir nada até a permissão ser dada. -->
   <script is:inline define:vars={{ GTM_ID, carregarGtmImediatamente }}>
     window.dataLayer = window.dataLayer || [];
+    // Exposto em window: o define:vars põe este script dentro de uma função, e o aviso de cookies
+    // (CookieConsent.astro) precisa chamar window.gtag para a escolha valer já na página atual.
     function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
     try {
       var p = JSON.parse(localStorage.getItem('cookies-inner') || 'null');
