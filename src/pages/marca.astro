@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+// Página da marca (28/11/2026): fonte da licença do logotipo para o Wikimedia Commons, que precisa ver
+// o logo e a declaração de licença na mesma página. Texto da licença aprovado pelo dono; não alterar.
+// O SVG em /brand/ é cópia byte a byte de public/logo.svg: URL estável, não otimizar nem redesenhar.
+const LOGO = '/brand/inner-placement-logo.svg';
+const LICENCA = 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br';
+const logoAbs = new URL(LOGO, Astro.site).href;
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'ImageObject', '@id': `${new URL(Astro.url.pathname, Astro.site).href}#logotipo`,
+  name: 'Logotipo da Inner Placement', contentUrl: logoAbs, encodingFormat: 'image/svg+xml',
+  license: LICENCA, acquireLicensePage: new URL(Astro.url.pathname, Astro.site).href,
+  copyrightHolder: { '@id': 'https://innerplacement.com.br/#organizacao' },
+  creditText: 'Inner Placement',
+}];
+---
+<Base titulo="Marca Inner Placement"
+  descricao="Logotipo oficial da Inner Placement para download, disponível sob a licença Creative Commons CC BY-SA 4.0."
+  schema={schema}>
+  <TopoPagina titulo="Marca Inner Placement" trilha="Inner" />
+  <article class="wrap pb-6">
+    <div class="prosa mx-auto w-full max-w-[720px]">
+      <figure class="not-prose flex flex-col items-start gap-4">
+        <div class="w-full rounded-[20px] bg-white p-8 md:p-12">
+          <img src={LOGO} alt="Logotipo da Inner Placement" width="257" height="78" class="h-auto w-full max-w-[420px]" />
+        </div>
+        <a href={LOGO} download="inner-placement-logo.svg">Baixar o logotipo (SVG)</a>
+      </figure>
+      <p>O logotipo da Inner Placement, de titularidade da Inner Placement Desenvolvimento e Carreira Ltda. (CNPJ 54.973.810/0001-53), está disponível sob a licença <a rel="license" href={LICENCA} target="_blank">Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)</a>. A marca Inner Placement é protegida como marca, e o uso do logotipo não implica endosso ou vínculo com a empresa.</p>
+    </div>
+  </article>
+</Base>

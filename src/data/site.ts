@@ -49,6 +49,8 @@ export const rotas = {
   blog: '/blog/',
   // Migrada do WordPress para a v2 em 02/10/2026 (era um link externo para o site antigo).
   privacidade: '/politica-de-privacidade/',
+  // Logotipo sob CC BY-SA 4.0, fonte da licença para o Wikimedia Commons (28/11/2026).
+  marca: '/marca/',
 } as const;
 
 // Os dois públicos do menu e do rodapé (doc. v2, 3.1 e 3.4); o item pai leva ao hub.
