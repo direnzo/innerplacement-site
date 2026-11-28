@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 
-User-agent: AdsBot
-Disallow: /
-
 Sitemap: https://innerplacement.com.br/sitemap-index.xml
 
 # Bots de IA — innerplacement.com.br quer ser rastreado, citado e usado como fonte pelos

@@ -39,3 +39,23 @@ jobs:
           assert.ok(existsSync('dist' + pdf), 'Arquivo PDF não encontrado no build');
           console.log('Link estático e arquivo PDF verificados.');
           JS
+      - name: Validar llms.txt e capas do blog
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, readdirSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          // Todo post publicado entra no llms-full.txt, e as páginas de serviço levam o texto, não só a descrição.
+          const llms = readFileSync('dist/llms-full.txt', 'utf8');
+          for (const f of readdirSync('src/content/blog').filter((n) => n.endsWith('.md'))) {
+            if (/^rascunho:\s*true/m.test(readFileSync('src/content/blog/' + f, 'utf8'))) continue;
+            assert.ok(llms.includes('/' + f.replace(/\.md$/, '') + '/'), 'Post fora do llms-full.txt: ' + f);
+          }
+          assert.ok(llms.includes('### Transition Platinum'), 'Texto das páginas de serviço fora do llms-full.txt');
+          // Toda capa (WebP, PNG ou JPG) ganha as versões em WebP usadas no srcset.
+          const pasta = 'dist/blog/imagens/';
+          const arquivos = readdirSync(pasta);
+          for (const f of arquivos.filter((n) => /\.(webp|png|jpe?g)$/i.test(n) && !/-(og|\d+)\.\w+$/.test(n))) {
+            for (const w of [480, 960, 1600]) assert.ok(arquivos.includes(f.replace(/\.\w+$/, `-${w}.webp`)), `Falta a versão ${w} de ${f}`);
+          }
+          console.log('llms.txt e versões das capas verificados.');
+          JS

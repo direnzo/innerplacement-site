@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
@@ -14,7 +15,7 @@ const lastmod = Object.fromEntries(readdirSync(POSTS).filter((f) => f.endsWith('
 }));
 
 // Miniaturas dos cartões do blog, geradas no build para valer também nas capas enviadas pelo painel /admin
-// (public/blog/imagens/ não passa pelo astro:assets). Larguras usadas em miniaturas(), src/lib/blog.ts.
+// (public/blog/imagens/ não passa pelo astro:assets). Larguras usadas em miniaturas() e capaPost(), src/lib/blog.ts.
 // A CSP do public/.htaccess libera os scripts embutidos pelo hash. Se um deles mudar e o hash não for
 // atualizado lá, o GTM pararia em silêncio quando a política for aplicada: por isso o build falha.
 const conferirCsp = () => ({
@@ -36,15 +37,26 @@ const conferirCsp = () => ({
   },
 });
 
+// llms.txt e llms-full.txt gerados a cada build a partir do conteúdo e do HTML publicados (tools/llms.mts).
+const llms = () => ({
+  name: 'llms-txt',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      execFileSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'tools/llms.mts', fileURLToPath(dir)], { stdio: 'inherit' });
+    },
+  },
+});
+
 const miniaturas = () => ({
   name: 'miniaturas-blog',
   hooks: {
     'astro:build:done': async ({ dir }) => {
       const { default: sharp } = await import('sharp');
       const pasta = fileURLToPath(new URL('blog/imagens/', dir));
-      for (const f of readdirSync(pasta).filter((n) => n.endsWith('.webp'))) {
-        for (const w of [480, 640, 720, 960]) {
-          await sharp(pasta + f).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(pasta + f.replace(/\.webp$/, `-${w}.webp`));
+      // Originais da capa (WebP, ou PNG/JPG enviados pelo painel); as imagens -og.jpg de compartilhamento ficam de fora.
+      for (const f of readdirSync(pasta).filter((n) => /\.(webp|png|jpe?g)$/i.test(n) && !/-og\.\w+$/.test(n))) {
+        for (const w of [480, 640, 720, 960, 1600]) {
+          await sharp(pasta + f).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 }).toFile(pasta + f.replace(/\.\w+$/, `-${w}.webp`));
         }
       }
     },
@@ -75,6 +87,7 @@ export default defineConfig({
       serialize: (item) => ({ ...item, ...(lastmod[new URL(item.url).pathname] && { lastmod: lastmod[new URL(item.url).pathname] }) }),
     }),
     miniaturas(),
+    llms(),
     conferirCsp(),
   ],
 });

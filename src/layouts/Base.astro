@@ -13,7 +13,7 @@ import fBola from '../../imagens/inner-F01-bola-v1.svg?raw';
 import fArcos from '../../imagens/inner-F02-arcos-v1.svg?raw';
 import fSetas from '../../imagens/inner-F03-chevrons-v1.svg?raw';
 import fOval from '../../imagens/inner-F04-oval-v1.svg?raw';
-import { EMAIL, WHATSAPP_TXT, GTM_ID, enderecos, redes, WIKIDATA } from '../data/site';
+import { EMAIL, WHATSAPP_URL, GTM_ID, enderecos, redes, WIKIDATA } from '../data/site';
 // fundo: formas da marca flutuando nas bordas de todas as páginas (pedido do dono, 01/10); a home desliga
 // (fundo={false}) porque tem as suas, posicionadas à mão no bloco 2.
 // ogImagem: caminho de uma imagem de compartilhamento própria (posts do blog: a capa). tipo: og:type.
@@ -38,21 +38,32 @@ const endereco = (e: (typeof enderecos)[number]) => ({
 });
 // A organização tem o endereço da matriz; cada outra sede é um nó próprio, ligado a ela pelo @id.
 const [matriz, ...unidades] = enderecos;
+// Telefone no formato E.164 (o mesmo número do WhatsApp), como o Google recomenda.
+const telefone = `+${WHATSAPP_URL.replace(/\D/g, '')}`;
 const org = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner Placement',
   url: 'https://innerplacement.com.br/', logo: 'https://innerplacement.com.br/logo.svg', image: 'https://innerplacement.com.br/og/inicio.jpg',
-  sameAs: [...redes.map((r) => r.href), WIKIDATA], email: EMAIL, telephone: WHATSAPP_TXT,
+  sameAs: [...redes.map((r) => r.href), WIKIDATA], email: EMAIL, telephone: telefone,
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, telephone: telefone, url: 'https://innerplacement.com.br/contato/', areaServed: 'BR', availableLanguage: 'pt-BR' }],
   areaServed: 'BR', address: endereco(matriz),
+  // Coordenadas da matriz, as mesmas da metatag geo.position abaixo.
+  geo: { '@type': 'GeoCoordinates', latitude: -23.58292, longitude: -46.67811 },
   subOrganization: unidades.map((e) => ({
     '@type': 'ProfessionalService', '@id': `https://innerplacement.com.br/#unidade-${e.cidade.toLowerCase()}`, name: 'Inner Placement',
-    url: 'https://innerplacement.com.br/', image: 'https://innerplacement.com.br/og/inicio.jpg', email: EMAIL, telephone: WHATSAPP_TXT, address: endereco(e),
+    url: 'https://innerplacement.com.br/', image: 'https://innerplacement.com.br/og/inicio.jpg', email: EMAIL, telephone: telefone, address: endereco(e),
     parentOrganization: { '@id': 'https://innerplacement.com.br/#organizacao' },
   })),
 };
-// A home (sem schema próprio) também declara o site, ligado à organização pelo @id.
+// Toda página declara o site (ligado à organização pelo @id) e a própria página, com o tipo dela, dentro do site.
 const site = {
   '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://innerplacement.com.br/#site', url: 'https://innerplacement.com.br/',
   name: 'Inner Placement', inLanguage: 'pt-BR', publisher: { '@id': 'https://innerplacement.com.br/#organizacao' },
+};
+const tiposPagina: Record<string, string> = { '/quem-somos/': 'AboutPage', '/contato/': 'ContactPage', '/blog/': 'CollectionPage' };
+const paginaWeb = comCanonical && {
+  '@context': 'https://schema.org', '@type': tiposPagina[Astro.url.pathname] ?? 'WebPage', '@id': `${canonical}#pagina`, url: canonical,
+  name: tituloCompleto, description: descricao, inLanguage: 'pt-BR', isPartOf: { '@id': 'https://innerplacement.com.br/#site' },
+  ...(Astro.url.pathname === '/' || Astro.url.pathname === '/quem-somos/' ? { about: { '@id': 'https://innerplacement.com.br/#organizacao' } } : {}),
 };
 const nomeServico = titulo.split(' · ')[0];
 const schemaServico = servico && {
@@ -121,7 +132,7 @@ const schemaServico = servico && {
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin />
-  <script type="application/ld+json" set:html={JSON.stringify(schema ? [org, ...schema] : Astro.url.pathname === '/' ? [org, site] : org)} />
+  <script type="application/ld+json" set:html={JSON.stringify([org, site, ...(paginaWeb ? [paginaWeb] : []), ...(schema ?? [])])} />
   {schemaServico && <script type="application/ld+json" set:html={JSON.stringify(schemaServico)} />}
   <slot name="head" />
 </head>
