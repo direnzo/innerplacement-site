@@ -28,6 +28,9 @@ export const redes = [
   { nome: 'YouTube', href: 'https://www.youtube.com/@InnerPlacement' },
 ] as const;
 
+// Item da Inner Placement na Wikidata (criado em 28/11/2026). Só no sameAs do schema, não no rodapé.
+export const WIKIDATA = 'https://www.wikidata.org/wiki/Q142326210';
+
 export const rotas = {
   inicio: '/',
   paraEmpresa: '/para-sua-empresa/',
