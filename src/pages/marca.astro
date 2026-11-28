@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import TopoPagina from '../components/TopoPagina.astro';
 // Página da marca (28/11/2026): fonte da licença do logotipo para o Wikimedia Commons, que precisa ver
 // o logo e a declaração de licença na mesma página. Texto da licença aprovado pelo dono; não alterar.
-// O SVG em /brand/ é cópia byte a byte de public/logo.svg: URL estável, não otimizar nem redesenhar.
+// O SVG em /brand/ é cópia byte a byte do logo original em tinta (#231f20, viewBox 0 0 500 151.75; no Drive,
+// _arquivo/legado-site-wordpress/site/logo.svg, sha256 89c84703…06a1fc), diferente do public/logo.svg coral.
+// É a fonte do envio ao Wikimedia Commons: URL estável, não otimizar, redesenhar nem trocar pelo coral.
 const LOGO = '/brand/inner-placement-logo.svg';
 const LICENCA = 'https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br';
 const logoAbs = new URL(LOGO, Astro.site).href;
