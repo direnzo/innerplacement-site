@@ -54,12 +54,12 @@ import { rotas } from '../data/site';
             <input type="checkbox" checked disabled aria-label="Necessários, sempre ativos" class="mt-0.5 size-4 shrink-0 accent-coral opacity-70" />
             <span><b class="block text-white">Necessários</b>Fazem o site funcionar, inclusive lembrar esta escolha. Sempre ativos.</span>
           </div>
-          <label class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
-            <input type="checkbox" x-model="estatisticas" class="mt-0.5 size-4 shrink-0 accent-coral" />
+          <label for="cookies-estatisticas" class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
+            <input id="cookies-estatisticas" type="checkbox" x-model="estatisticas" class="mt-0.5 size-4 shrink-0 accent-coral" />
             <span><b class="block text-white">Estatísticas</b>Ajudam a entender como o site é usado, de forma agregada.</span>
           </label>
-          <label class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
-            <input type="checkbox" x-model="marketing" class="mt-0.5 size-4 shrink-0 accent-coral" />
+          <label for="cookies-marketing" class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
+            <input id="cookies-marketing" type="checkbox" x-model="marketing" class="mt-0.5 size-4 shrink-0 accent-coral" />
             <span><b class="block text-white">Marketing</b>Medem a origem de quem chega pelo site, para campanhas.</span>
           </label>
         </div>
