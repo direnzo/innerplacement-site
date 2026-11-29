@@ -21,13 +21,13 @@ const campo = 'h-[52px] w-full rounded-full border-[1.5px] border-linha bg-white
             </a>
           ))}
         </address>
-        <!-- P-08: o envelope aberto, a carta com a rosácea e o cadeado da privacidade -->
+        {/* P-08: o envelope aberto, a carta com a rosácea e o cadeado da privacidade */}
         <svg viewBox="0 0 360 250" class="mt-2 hidden h-auto w-full max-w-[360px] lg:block" aria-hidden="true" data-entrada set:html={miolo(ilustracao)} />
       </div>
 
       <form id="formulario" action="/enviar.php" method="post" novalidate class="flex scroll-mt-28 flex-col gap-4 rounded-[20px] bg-white p-5 md:p-7"
         x-data="contato" @submit="enviar($event)" data-obrigado={rotas.obrigado}>
-        <!-- Antispam (public/enviar.php): campo isca, invisível para pessoas, e o tempo de abertura da página -->
+        {/* Antispam (public/enviar.php): campo isca, invisível para pessoas, e o tempo de abertura da página */}
         <input type="text" name="empresa_site" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <input type="hidden" name="t" x-bind:value="t" />
         <div class="flex flex-col gap-1.5">

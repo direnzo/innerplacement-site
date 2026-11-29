@@ -20,7 +20,7 @@ const campo = 'h-[52px] w-full rounded-full border-[1.5px] border-linha bg-white
         <form id="formulario" action="/enviar.php" method="post" novalidate x-show="!liberado" @submit="enviar($event)"
           class="flex scroll-mt-28 flex-col gap-4 rounded-[20px] bg-white p-5 md:p-7">
           <input type="hidden" name="tipo" value="ebook" />
-          <!-- Antispam (public/enviar.php): campo isca, invisível para pessoas, e o tempo de abertura da página -->
+          {/* Antispam (public/enviar.php): campo isca, invisível para pessoas, e o tempo de abertura da página */}
           <input type="text" name="empresa_site" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <input type="hidden" name="t" x-bind:value="t" />
           <div class="flex flex-col gap-1.5">

@@ -6,7 +6,7 @@ const atual = Astro.url.pathname;
 const ext = (h: string) => h.startsWith('http');
 ---
 <header class="sticky top-0 z-40 bg-white" x-data="{ menu: false, sub: null }" @keydown.escape.window="menu = false; sub = null">
-  <!-- Mais largo que o .wrap no computador: dois submenus, cinco links e o botão precisam caber numa linha. -->
+  {/* Mais largo que o .wrap no computador: dois submenus, cinco links e o botão precisam caber numa linha. */}
   <div class="wrap flex h-[68px] items-center gap-6 xl:h-[76px] xl:w-[min(1320px,100%-48px)] xl:gap-8">
     <a href={rotas.inicio} class="flex shrink-0 items-center" aria-label="Inner Placement, página inicial">
       <Svg name="logo" h={40} class="h-[34px] w-auto lg:h-10" />
