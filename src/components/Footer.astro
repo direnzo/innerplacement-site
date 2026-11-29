@@ -14,14 +14,14 @@ const ICONES: Record<string, string> = {
   YouTube: 'M23.498 6.186a2.994 2.994 0 0 0-2.107-2.12C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.391.566A2.994 2.994 0 0 0 .502 6.186C0 8.09 0 12 0 12s0 3.91.502 5.814a2.994 2.994 0 0 0 2.107 2.12C4.495 20.5 12 20.5 12 20.5s7.505 0 9.391-.566a2.994 2.994 0 0 0 2.107-2.12C24 15.91 24 12 24 12s0-3.91-.502-5.814ZM9.75 15.5v-7l6.5 3.5-6.5 3.5Z',
 };
 ---
-<!-- pb maior no computador tb: o botão flutuante do WhatsApp fica por cima da última linha (política de
-     privacidade / preferências de cookies) quando a página rola até o fim, sem essa folga. -->
+{/* pb maior no computador tb: o botão flutuante do WhatsApp fica por cima da última linha (política de
+     privacidade / preferências de cookies) quando a página rola até o fim, sem essa folga. */}
 <footer class="pb-24 pt-10 text-[15px] leading-[1.5] lg:pb-28 lg:pt-12">
   <div class="wrap flex flex-col gap-8">
     <div class="grid grid-cols-2 gap-x-5 gap-y-7 lg:grid-cols-[240px_repeat(3,minmax(0,1fr))_auto] lg:gap-8">
       <div class="col-span-2 flex flex-col gap-3 lg:col-span-1">
         <Svg name="logo" h={42} label="Inner Placement" />
-        <!-- Endereços com link pro Google Maps: no celular, abre direto o app e já traça a rota. -->
+        {/* Endereços com link pro Google Maps: no celular, abre direto o app e já traça a rota. */}
         <p class="text-texto">
           {enderecos.map((e, i) => (
             <>
@@ -45,8 +45,8 @@ const ICONES: Record<string, string> = {
           {c.l.map(([n, h]) => <a href={h} class="py-2.5 text-texto lg:py-1 hover:text-tinta" target={ext(h) ? '_blank' : undefined} rel={ext(h) ? 'noopener' : undefined}>{n}</a>)}
         </div>
       ))}
-      <!-- col-span-2 no celular (como a logo): dá largura de sobra para o telefone e o e-mail não
-           quebrarem linha; no computador, lg:w-max deixa a coluna só do tamanho do texto. -->
+      {/* col-span-2 no celular (como a logo): dá largura de sobra para o telefone e o e-mail não
+           quebrarem linha; no computador, lg:w-max deixa a coluna só do tamanho do texto. */}
       <div class="col-span-2 flex flex-col lg:col-span-1 lg:w-max">
         <span class="pb-2 font-semibold">Contato</span>
         <a href={TELEFONE_LINK} class="whitespace-nowrap py-2.5 text-texto hover:text-tinta lg:py-1">{WHATSAPP_TXT}</a>

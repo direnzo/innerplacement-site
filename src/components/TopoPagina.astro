@@ -10,8 +10,8 @@ interface Props { titulo: string; intro?: string | string[]; trilha?: string; mi
 const trilhaGoogle = Astro.props.migalhas && trilhaSchema(Astro.props.migalhas, Astro.site);
 const { titulo, intro, trilha, migalhas, kicker, destaque, acento, acentoStyle, acentoClass, ilustracao, umaLinha = false } = Astro.props;
 ---
-<!-- Com ilustração, o topo tem altura mínima para a cena (180 de altura) caber inteira, com o texto
-     centralizado. Banner mais baixo (pedido do dono, 02/10): 60% da altura e da cena de antes. -->
+{/* Com ilustração, o topo tem altura mínima para a cena (180 de altura) caber inteira, com o texto
+     centralizado. Banner mais baixo (pedido do dono, 02/10): 60% da altura e da cena de antes. */}
 {trilhaGoogle && <script type="application/ld+json" set:html={JSON.stringify(trilhaGoogle)} />}
 <section class:list={['relative overflow-hidden bg-areia-c', ilustracao && 'md:flex md:min-h-[230px] md:items-center']}>
   {ilustracao
