@@ -1,0 +1,45 @@
+{
+  "servers": {
+    "google-analytics": {
+      "type": "stdio",
+      "command": "${env:HOME}/.local/share/innerplacement-mcp/pipx/bin/pipx",
+      "args": ["run", "--spec", "analytics-mcp==1.1.0", "analytics-mcp"],
+      "env": {
+        "PIPX_HOME": "${env:HOME}/.local/share/innerplacement-mcp/pipx-home",
+        "PIPX_BIN_DIR": "${env:HOME}/.local/bin/innerplacement-mcp",
+        "GOOGLE_APPLICATION_CREDENTIALS": "${env:HOME}/.config/innerplacement-mcp/google-adc.json"
+      },
+      "tools": [
+        "get_account_summaries",
+        "get_property_details",
+        "list_google_ads_links",
+        "list_property_annotations",
+        "list_key_events",
+        "get_custom_dimensions_and_metrics",
+        "run_report",
+        "run_realtime_report",
+        "run_funnel_report",
+        "run_conversions_report"
+      ]
+    },
+    "google-search-console": {
+      "type": "stdio",
+      "command": "${env:HOME}/.local/share/innerplacement-mcp/oauth-login/bin/python",
+      "args": ["${workspaceFolder}/tools/mcp-google/search_console_mcp.py"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${env:HOME}/.config/innerplacement-mcp/google-gsc-adc.json",
+        "GOOGLE_SEARCH_CONSOLE_SITE_URL": "https://innerplacement.com.br/"
+      },
+      "tools": [
+        "list_sites",
+        "get_site",
+        "query_search_analytics",
+        "top_queries",
+        "top_pages",
+        "list_sitemaps",
+        "get_sitemap",
+        "inspect_url"
+      ]
+    }
+  }
+}
