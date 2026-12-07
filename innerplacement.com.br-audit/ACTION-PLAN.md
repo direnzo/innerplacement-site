@@ -1,6 +1,12 @@
 # Plano de ação SEO: innerplacement.com.br
 
-Pendências em 10/11/2026. Base: `FULL-AUDIT-REPORT.md` (09/11/2026), com os códigos A e M, e relatório técnico do Naia (09/11/2026), com os códigos CORE, SEC e similares. O que já foi feito está no histórico do git.
+Atualizado em 01/12/2026. Base: `FULL-AUDIT-REPORT.md` (09/11/2026), com os códigos A e M, e relatório técnico do Naia (09/11/2026), com os códigos CORE, SEC e similares. O que já foi feito está no histórico do git.
+
+## Retomada da auditoria — 01/12/2026
+
+Verificação somente leitura do repositório e da produção. O HSTS de um ano e a CSP aplicada já estão no deploy; `/index.html`, `/blog/index.html`, `/contato/index.html` e `/sitemap.xml` redirecionam em um salto. A produção responde 200 na home com `Content-Security-Policy` e `Strict-Transport-Security: max-age=31536000`. O índice do sitemap inclui `<lastmod>2026-11-27</lastmod>`, e as URLs de posts têm `<lastmod>` individual (M8 implementado); páginas institucionais não têm data.
+
+**Pendência alta na configuração servida:** os hashes da CSP enviados pela produção não correspondem aos scripts embutidos no build de 29/11. O cabeçalho público lista `TjxvZtPYCDOz1XI30cuCVEVEC3nk3gNzfdvOt2KHU+4=` e `9+0Kjq7mr+IC/ZYXlFVXytcAqJeRahQw/pCt9ZtgWIQ=`, enquanto `public/.htaccess` e `dist/.htaccess` listam `dD+3Z32AuLyvYlEc3lysZRamK9cAoy3qCDJTu2PhQ4Q=` e `i6X+zIVDHGsCqyMnR0hvxMh5vudLQWCgvJmtmnhL/wA=`. O workflow do GitHub para o commit `35c3b2f` concluiu com sucesso em 29/11 e o log registra o envio do `.htaccess`; portanto, o arquivo-fonte já está correto e um novo deploy idêntico não deve ser tratado como solução. A hipótese agora é uma regra herdada ou um cabeçalho definido no proxy/vhost. Conferir a configuração ativa da hospedagem, remover/substituir a CSP antiga e validar o cabeçalho público e o carregamento do GTM após o ajuste. O script de publicação agora exige que a política HTTP da home corresponda exatamente à política de `public/.htaccess`, para detectar CSP antiga ou duplicada.
 
 ## Depende dos sócios
 
@@ -31,8 +37,8 @@ Pendências em 10/11/2026. Base: `FULL-AUDIT-REPORT.md` (09/11/2026), com os có
 
 | Quando | Ação |
 |---|---|
-| A partir de 23/11/2026 | SEC-02: subir o HSTS para 1 ano, sem `includeSubDomains`. Mozilla Observatory em 12/11/2026: B− (65); o HSTS curto custa 10 pontos |
-| 23/11/2026, junto com o SEC-02 | SEC-03: trocar `Content-Security-Policy-Report-Only` por `Content-Security-Policy` em `public/.htaccess`. Verificada em produção em 12/11/2026: 0 violações em 9 páginas e no clique de WhatsApp (conversão do Google Ads e GA4), com consentimento total. Antes de criar tag nova no GTM com outro domínio, incluir o domínio na CSP. Com HSTS e CSP, o Observatory deve ir de B− (65) para A |
+| Concluído em 01/12/2026 | SEC-02: HSTS de 1 ano sem `includeSubDomains`, confirmado no cabeçalho de produção |
+| Em investigação desde 01/12/2026 | SEC-03: CSP ativa, mas o cabeçalho público ainda traz hashes antigos embora o workflow tenha enviado o `.htaccess` correto. Conferir configuração herdada/proxy/vhost; o script de publicação agora falha se os hashes ativos não corresponderem ao build |
 | Agora que a Fase 1 está no ar | Criar nova baseline de drift, mantendo a do WordPress |
 | 04/01/2027 | Rever cliques não-marca, páginas indexadas e 404. Se houver queda, conferir antes as atualizações do Google no período |
 | Antes de ativar campanhas | Rever o bloqueio de `AdsBot` no `robots.txt` |

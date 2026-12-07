@@ -59,6 +59,20 @@ for p in '' blog/ contato/ depoimentos/ manifesto/ para-sua-empresa/ para-sua-em
 done
 rm -f /tmp/site-pagina.html
 
+echo '==> Conferência da CSP ativa'
+cabecalhos=$(curl -sS --max-time 20 -D - -o /dev/null "$URL/?v=$CARIMBO" | tr -d '\r')
+csp=$(printf '%s\n' "$cabecalhos" | sed -n 's/^[Cc]ontent-Security-Policy: //p')
+csp_esperada=$(sed -n 's/.*Header always set Content-Security-Policy "\([^"]*\)".*/\1/p' public/.htaccess)
+if [[ -z "$csp" ]]; then
+  echo '  Content-Security-Policy ausente na resposta da home'
+  falhas=$((falhas + 1))
+elif [[ "$csp" != "$csp_esperada" ]]; then
+  echo '  política ativa diverge de public/.htaccess (cabeçalho herdado, duplicado ou desatualizado)'
+  falhas=$((falhas + 1))
+else
+  echo '  CSP ativa corresponde a public/.htaccess'
+fi
+
 if (( falhas )); then
   echo "ATENÇÃO: $falhas conferência(s) falharam. Backup em ~/$BACKUPS/site-$CARIMBO.tgz" >&2
   exit 1
