@@ -5,7 +5,7 @@
 // Manual: node --experimental-strip-types tools/llms.mts dist/ (depois de npm run build).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CTA, WHATSAPP_URL, EMAIL } from '../src/data/site.ts';
+import { CTA, WHATSAPP_URL, EMAIL, redes } from '../src/data/site.ts';
 import { secoesFaq } from '../src/data/faq.ts';
 
 const RAIZ = new URL('../', import.meta.url).pathname;
@@ -74,6 +74,7 @@ const info = paginas.map((p) => ({ ...p, ...baseDe(p.arq) }));
 const home = info[0];
 const porRota = (rota: string) => info.find((p) => p.rota === rota)!;
 const contato = `Contato: [${SITE}/contato/](${SITE}/contato/) · WhatsApp ${WHATSAPP_URL} · ${EMAIL} · ${CTA}: ${SITE}/contato/`;
+const perfis = `Perfis oficiais: ${redes.map((r) => `[${r.nome}](${r.href})`).join(' · ')}`;
 
 // llms.txt: índice curto (mesmo formato do antigo).
 const indice = [
@@ -82,6 +83,7 @@ const indice = [
   `> ${home.descricao}`,
   '',
   contato,
+  perfis,
   '',
   '## Páginas',
   ...info.map((p) => `- [${p.nome}](${SITE}${p.rota}): ${p.descricao}`),
@@ -96,6 +98,7 @@ const completo = [
   `> ${home.descricao}`,
   '',
   contato,
+  perfis,
   '',
   ...servicos.flatMap((r) => {
     const p = porRota(r);

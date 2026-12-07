@@ -13,12 +13,13 @@ import fBola from '../../imagens/inner-F01-bola-v1.svg?raw';
 import fArcos from '../../imagens/inner-F02-arcos-v1.svg?raw';
 import fSetas from '../../imagens/inner-F03-chevrons-v1.svg?raw';
 import fOval from '../../imagens/inner-F04-oval-v1.svg?raw';
+import type { Depoimento } from '../data/depoimentos';
 import { EMAIL, WHATSAPP_URL, GTM_ID, enderecos, redes, WIKIDATA } from '../data/site';
 // fundo: formas da marca flutuando nas bordas de todas as páginas (pedido do dono, 01/10); a home desliga
 // (fundo={false}) porque tem as suas, posicionadas à mão no bloco 2.
 // ogImagem: caminho de uma imagem de compartilhamento própria (posts do blog: a capa). tipo: og:type.
 // servico: páginas de programa; nome e descrição do schema vêm do próprio titulo e da descricao da página.
-interface Props { servico?: { tipo: string; publico: 'empresa' | 'profissional'; formatos?: { nome: string; destaque: string }[] }; titulo: string; descricao: string; fechamento?: boolean | PropsFechamento; schema?: object[]; fundo?: boolean; ogImagem?: string; tipo?: 'website' | 'article' }
+interface Props { servico?: { tipo: string; publico: 'empresa' | 'profissional'; formatos?: { nome: string; destaque: string }[]; depoimentos?: Depoimento[] }; titulo: string; descricao: string; fechamento?: boolean | PropsFechamento; schema?: object[]; fundo?: boolean; ogImagem?: string; tipo?: 'website' | 'article' }
 const { servico, titulo, descricao, fechamento = false, schema, fundo = true, ogImagem: ogPropria, tipo = 'website' } = Astro.props;
 // A rota legada /whatsapp/ redireciona em 800 ms para o aplicativo. Nela, o GTM
 // precisa começar a carregar antes do redirecionamento para que a conversão
@@ -41,9 +42,10 @@ const [matriz, ...unidades] = enderecos;
 // Telefone no formato E.164 (o mesmo número do WhatsApp), como o Google recomenda.
 const telefone = `+${WHATSAPP_URL.replace(/\D/g, '')}`;
 const org = {
-  '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner Placement',
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner Placement', alternateName: 'InnerPlacement',
   url: 'https://innerplacement.com.br/', logo: 'https://innerplacement.com.br/logo.svg', image: 'https://innerplacement.com.br/og/inicio.jpg',
   sameAs: [...redes.map((r) => r.href), WIKIDATA], email: EMAIL, telephone: telefone,
+  knowsAbout: ['outplacement executivo', 'transição de carreira executiva', 'recolocação profissional executiva', 'desenvolvimento de executivos', 'desenvolvimento de lideranças'],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, telephone: telefone, url: 'https://innerplacement.com.br/contato/', areaServed: 'BR', availableLanguage: 'pt-BR' }],
   areaServed: 'BR', address: endereco(matriz),
   // Coordenadas da matriz, as mesmas da metatag geo.position abaixo.
@@ -71,6 +73,11 @@ const schemaServico = servico && {
   provider: { '@id': 'https://innerplacement.com.br/#organizacao' }, areaServed: 'BR',
   audience: { '@type': 'Audience', audienceType: servico.publico === 'empresa' ? 'Empresas' : 'Profissionais' },
   ...(servico.formatos && { hasOfferCatalog: { '@type': 'OfferCatalog', name: `Formatos do ${nomeServico}`, itemListElement: servico.formatos.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f.nome, description: f.destaque } })) } }),
+  ...(servico.depoimentos && { review: servico.depoimentos.map((d) => ({
+    '@type': 'Review', itemReviewed: { '@id': `${canonical}#servico` },
+    author: { '@type': 'Person', name: d.nome, ...(d.cargo && { jobTitle: d.cargo }) },
+    reviewBody: d.texto,
+  })) }),
 };
 ---
 <!doctype html>
