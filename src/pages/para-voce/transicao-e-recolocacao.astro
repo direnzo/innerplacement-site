@@ -4,6 +4,7 @@ import TopoPagina from '../../components/TopoPagina.astro';
 import ilustracao from '../../../imagens/inner-P01-topo-transicao-v2.svg?raw';
 import Programa from '../../components/Programa.astro';
 import DepoCard from '../../components/DepoCard.astro';
+import DepoVideo from '../../components/DepoVideo.astro';
 import Numeros from '../../components/Numeros.astro';
 import PerguntasPagina from '../../components/PerguntasPagina.astro';
 import { depoimentos as D } from '../../data/depoimentos';
@@ -31,6 +32,7 @@ const formatos = [
   </section>
   <section class="wrap flex flex-col gap-5 pt-2" aria-labelledby="prova">
     <h2 id="prova" class="h2">Quem já fez esse caminho <strong>conta como foi.</strong></h2>
+    <DepoVideo d={D['cliente-platinum']} />
     <div class="grid gap-3.5 md:grid-cols-2 md:gap-6">
       <DepoCard d={D.rafael} />
       <DepoCard d={D.bruno} />

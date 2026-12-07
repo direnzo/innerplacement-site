@@ -73,8 +73,8 @@
       "programa": "Platinum",
       "secao": "outplacement",
       "ordem": 1,
-      "formato": "texto",
-      "video": "",
+      "formato": "video",
+      "video": "https://youtu.be/BnlNnPS8aZs",
       "texto": "Obviamente ali o momento do desligamento sempre é duro, nunca é fácil. E leva um tempo para você digerir tudo o que aconteceu. Mas sempre fui muito grata pela empresa que me deu essa oportunidade. […] Foi uma transição muito estruturada, importante para eu entender quem eu era e o que eu podia fazer."
     },
     {
@@ -111,15 +111,59 @@
       "texto": "Quando uma pessoa te olha de fora, ela vê coisas a seu respeito que você mesma não enxerga. […] Aqui pude assumir um pouco mais de protagonismo, com consciência do que estava fazendo. Eu acho que essa foi a diferença principal."
     },
     {
+      "id": "alessandra",
+      "nome": "Alessandra Benevides",
+      "cargo": "",
+      "programa": "Next Level",
+      "secao": "crescimento",
+      "ordem": 3,
+      "formato": "video",
+      "video": "https://youtu.be/aGko5WDhzfc",
+      "texto": "Eu realmente eu não precisava de uma trilha já desenhada, eu precisava cocriar com vocês. E eu entrei mais segura, me conhecendo mais em alguns aspectos."
+    },
+    {
+      "id": "cliente-platinum",
+      "nome": "Cliente Inner Placement",
+      "cargo": "",
+      "programa": "Platinum",
+      "secao": "transicao",
+      "ordem": 7,
+      "formato": "video",
+      "video": "https://youtu.be/9MprmieKSDE",
+      "texto": "Eu saí desse processo sendo um profissional melhor, mais segura e dominando melhor as minhas habilidades. Então eu fiquei mais consciente das habilidades que eu tenho."
+    },
+    {
       "id": "thiago",
       "nome": "Thiago Celso",
       "cargo": "Superintendente de Operações, BHP",
       "programa": "Next Level",
-      "secao": "",
-      "ordem": 99,
+      "secao": "crescimento",
+      "ordem": 4,
       "formato": "video",
       "video": "https://youtu.be/hUHq-XQ4REs",
       "texto": "Eu me conheço muito mais hoje do que me conhecia no momento que eu comecei o programa."
+    },
+    {
+      "id": "luciano",
+      "nome": "Luciano Silva",
+      "cargo": "Head de Vendas e Operações, Brasil e Argentina",
+      "programa": "Next Level",
+      "secao": "crescimento",
+      "ordem": 5,
+      "formato": "video",
+      "video": "https://youtu.be/NN5R0YdessA",
+      "texto": "Trabalhamos sim a questão das competências e com ferramentas, com estratégias, metodologia. Contudo, chegou o momento que a gente começou a trabalhar coisas mais profundas, que é aí que eu acho que foi a virada da chave."
+    },
+    {
+      "id": "ricardo",
+      "nome": "Ricardo Mazzei",
+      "cargo": "Analista tributário",
+      "programa": "Focus",
+      "secao": "outplacement",
+      "ordem": 3,
+      "formato": "video",
+      "video": "https://youtu.be/bFoSEb7KJyM",
+      "texto": "[…] essa parte humana mostrar que sim, é possível, que tá tudo bem, você vai se realocar […] Eu acho que foi muito humano da parte da empresa fazer isso por nós."
     },
     {
       "id": "christian",

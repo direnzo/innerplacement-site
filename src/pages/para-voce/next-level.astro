@@ -23,7 +23,11 @@ import { rotas } from '../../data/site';
   </section>
   <section class="wrap flex flex-col gap-5 pt-2" aria-labelledby="prova">
     <h2 id="prova" class="h2">Quem já fez esse caminho <strong>conta como foi.</strong></h2>
-    <DepoVideo d={D.thiago} />
+    <div class="grid gap-6 md:grid-cols-2">
+      <DepoVideo d={D.alessandra} lado={false} />
+      <DepoVideo d={D.thiago} lado={false} />
+      <DepoVideo d={D.luciano} lado={false} />
+    </div>
     <DepoCard d={D.marcia} />
   </section>
   <PerguntasPagina ids={['nl-como-funciona', 'nl-por-conta-propria']} links={linksVoce} />

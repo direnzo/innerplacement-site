@@ -5,6 +5,7 @@ import ilustracao from '../../../imagens/inner-P04-topo-outplacement-v1.svg?raw'
 import Programa from '../../components/Programa.astro';
 import Acompanha from '../../components/Acompanha.astro';
 import DepoCard from '../../components/DepoCard.astro';
+import DepoVideo from '../../components/DepoVideo.astro';
 import PerguntasPagina from '../../components/PerguntasPagina.astro';
 import { depoimentos as D } from '../../data/depoimentos';
 import { linksEmpresa } from '../../data/faq';
@@ -73,10 +74,11 @@ const formatos = [
   </section>
   <section class="wrap flex flex-col gap-5 pt-2" aria-labelledby="prova">
     <h2 id="prova" class="h2">Quem já fez esse caminho <strong>conta como foi.</strong></h2>
-    <div class="grid gap-3.5 md:grid-cols-2 md:gap-6">
-      <DepoCard d={D.katia} />
-      <DepoCard d={fabiola} />
+    <div class="grid gap-6 md:grid-cols-2">
+      <DepoVideo d={fabiola} lado={false} />
+      <DepoVideo d={D.ricardo} lado={false} />
     </div>
+    <DepoCard d={D.katia} />
   </section>
   <PerguntasPagina ids={['grupo', 'e-platinum-focus', 'empresa-acompanha']} links={linksEmpresa} />
 </Base>
