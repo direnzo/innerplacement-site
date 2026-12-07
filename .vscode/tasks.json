@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GEO: relatório semanal completo",
+      "type": "shell",
+      "command": "tools/geo/relatorio-semanal.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "GEO: auditoria técnica de produção",
+      "type": "shell",
+      "command": "tools/geo/relatorio-semanal.sh --technical-only --output innerplacement.com.br-audit/weekly/$(date +%Y-%m-%d)-technical.md",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

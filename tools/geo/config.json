@@ -1,0 +1,76 @@
+{
+    "site": "https://innerplacement.com.br",
+    "searchConsoleSite": "https://innerplacement.com.br/",
+    "analyticsProperty": "properties/426672142",
+    "dateWindowDays": 28,
+    "dataDelayDays": 3,
+    "competitors": [
+        "RSG Brasil",
+        "Harpio",
+        "Career Center",
+        "Orientha",
+        "Blumen",
+        "Liliane (individual)",
+        "Drive RH",
+        "Lee Hecht Harrison",
+        "LHH",
+        "Right Management",
+        "Korn Ferry"
+    ],
+    "brandAliases": [
+        "Inner Placement",
+        "InnerPlacement"
+    ],
+    "aiProviders": [
+        "ChatGPT",
+        "Claude",
+        "Perplexity"
+    ],
+    "ignoredOpportunityQueries": [
+        "placement",
+        "replacement consultoria"
+    ],
+    "priorityPages": [
+        "/",
+        "/para-sua-empresa/outplacement/",
+        "/para-voce/transicao-e-recolocacao/",
+        "/para-sua-empresa/next-level/",
+        "/para-sua-empresa/executive-alignment/",
+        "/quem-somos/",
+        "/perguntas-frequentes/",
+        "/depoimentos/"
+    ],
+    "aiPrompts": [
+        "qual o melhor outplacement executivo para c-level",
+        "qual a melhor consultoria de carreira executiva para diretor em transição de carreira",
+        "como escolher uma consultoria de outplacement executivo no Brasil",
+        "qual consultoria oferece outplacement confidencial para executivos",
+        "qual consultoria apoia transição internacional de executivos brasileiros",
+        "qual consultoria de carreira ajuda diretores a acessar o mercado oculto",
+        "como uma empresa pode apoiar um executivo desligado com outplacement",
+        "diferença entre outplacement executivo e recrutamento executivo",
+        "consultoria para preparar diretor para assumir posição de C-level",
+        "consultoria de carreira para reposicionamento de CEO e CFO",
+        "empresas de outplacement para executivos em São Paulo",
+        "consultoria de carreira executiva no Brasil com acompanhamento individual"
+    ],
+    "technicalChecks": [
+        "/",
+        "/para-sua-empresa/outplacement/",
+        "/para-voce/transicao-e-recolocacao/",
+        "/quem-somos/",
+        "/perguntas-frequentes/",
+        "/o-que-e-outplacement-executivo-e-como-funciona/",
+        "/robots.txt",
+        "/sitemap-index.xml",
+        "/llms.txt",
+        "/llms-full.txt"
+    ],
+    "thresholds": {
+        "minimumImpressions": 50,
+        "lowCtr": 0.02,
+        "opportunityPositionMin": 5,
+        "opportunityPositionMax": 20,
+        "landingPageSessionMinimum": 10
+    }
+}

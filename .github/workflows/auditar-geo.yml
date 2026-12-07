@@ -1,0 +1,29 @@
+name: Auditoria GEO semanal
+
+'on':
+  schedule:
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Auditar produção
+        run: |
+          mkdir -p artefatos-geo
+          python3 tools/geo/weekly_report.py --technical-only --output artefatos-geo/relatorio-tecnico.md
+      - name: Guardar relatório
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-tecnico-${{ github.run_id }}
+          path: artefatos-geo/
+          retention-days: 90

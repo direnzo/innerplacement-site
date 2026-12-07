@@ -1,0 +1,50 @@
+{
+  "collectedAt": "2026-12-06T00:00:00+00:00",
+  "source": "Naia, primeira análise gratuita do ChatGPT",
+  "runs": [
+    {
+      "prompt": "qual o melhor outplacement executivo para c-level",
+      "engine": "ChatGPT via Naia",
+      "answer": "A resposta recomendou IBRA Career Management e incluiu LHH, Korn Ferry, Russell Reynolds Associates e Spencer Stuart. Não citou a Inner Placement.",
+      "citedDomains": [
+        "ibrabr.com.br",
+        "kornferry.com",
+        "lhh.com",
+        "linkedin.com",
+        "medias.leadersleague.com",
+        "russellreynolds.com",
+        "spencerstuart.com"
+      ],
+      "mentionedBrands": [
+        "IBRA Career Management",
+        "Korn Ferry",
+        "LHH",
+        "Lee Hecht Harrison",
+        "Russell Reynolds Associates",
+        "Spencer Stuart"
+      ]
+    },
+    {
+      "prompt": "qual a melhor consultoria de carreira executiva para diretor em transição de carreira",
+      "engine": "ChatGPT via Naia",
+      "answer": "A resposta recomendou IBRA Career Management, LHH e Produtive e também citou Blumen, Lens & Minarelli, Connection HR e StautGROUP. Não citou a Inner Placement.",
+      "citedDomains": [
+        "ibrabr.com.br",
+        "lhh.com",
+        "linkedin.com",
+        "medias.leadersleague.com",
+        "produtive.com.br"
+      ],
+      "mentionedBrands": [
+        "Blumen",
+        "Connection HR",
+        "IBRA Career Management",
+        "LHH",
+        "Lee Hecht Harrison",
+        "Lens & Minarelli",
+        "Produtive",
+        "StautGROUP"
+      ]
+    }
+  ]
+}

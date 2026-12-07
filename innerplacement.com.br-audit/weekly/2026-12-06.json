@@ -1,0 +1,1452 @@
+{
+  "generatedAt": "2026-12-06",
+  "ranges": {
+    "current": [
+      "2026-11-06",
+      "2026-12-03"
+    ],
+    "previous": [
+      "2026-10-09",
+      "2026-11-05"
+    ]
+  },
+  "config": {
+    "site": "https://innerplacement.com.br",
+    "searchConsoleSite": "https://innerplacement.com.br/",
+    "analyticsProperty": "properties/426672142",
+    "dateWindowDays": 28,
+    "dataDelayDays": 3,
+    "competitors": [
+      "RSG Brasil",
+      "Harpio",
+      "Career Center",
+      "Orientha",
+      "Blumen",
+      "Liliane (individual)",
+      "Drive RH",
+      "Lee Hecht Harrison",
+      "LHH",
+      "Right Management",
+      "Korn Ferry"
+    ],
+    "brandAliases": [
+      "Inner Placement",
+      "InnerPlacement"
+    ],
+    "ignoredOpportunityQueries": [
+      "placement",
+      "replacement consultoria"
+    ],
+    "priorityPages": [
+      "/",
+      "/para-sua-empresa/outplacement/",
+      "/para-voce/transicao-e-recolocacao/",
+      "/para-sua-empresa/next-level/",
+      "/para-sua-empresa/executive-alignment/",
+      "/quem-somos/",
+      "/perguntas-frequentes/",
+      "/depoimentos/"
+    ],
+    "aiPrompts": [
+      "qual o melhor outplacement executivo para c-level",
+      "qual a melhor consultoria de carreira executiva para diretor em transição de carreira",
+      "como escolher uma consultoria de outplacement executivo no Brasil",
+      "qual consultoria oferece outplacement confidencial para executivos",
+      "qual consultoria apoia transição internacional de executivos brasileiros",
+      "qual consultoria de carreira ajuda diretores a acessar o mercado oculto",
+      "como uma empresa pode apoiar um executivo desligado com outplacement",
+      "diferença entre outplacement executivo e recrutamento executivo",
+      "consultoria para preparar diretor para assumir posição de C-level",
+      "consultoria de carreira para reposicionamento de CEO e CFO",
+      "empresas de outplacement para executivos em São Paulo",
+      "consultoria de carreira executiva no Brasil com acompanhamento individual"
+    ],
+    "technicalChecks": [
+      "/",
+      "/para-sua-empresa/outplacement/",
+      "/para-voce/transicao-e-recolocacao/",
+      "/quem-somos/",
+      "/perguntas-frequentes/",
+      "/o-que-e-outplacement-executivo-e-como-funciona/",
+      "/robots.txt",
+      "/sitemap-index.xml",
+      "/llms.txt",
+      "/llms-full.txt"
+    ],
+    "thresholds": {
+      "minimumImpressions": 50,
+      "lowCtr": 0.02,
+      "opportunityPositionMin": 5,
+      "opportunityPositionMax": 20,
+      "landingPageSessionMinimum": 10
+    }
+  },
+  "technical": [
+    {
+      "path": "/",
+      "url": "https://innerplacement.com.br/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 2
+    },
+    {
+      "path": "/para-sua-empresa/outplacement/",
+      "url": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 4
+    },
+    {
+      "path": "/para-voce/transicao-e-recolocacao/",
+      "url": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 4
+    },
+    {
+      "path": "/quem-somos/",
+      "url": "https://innerplacement.com.br/quem-somos/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/quem-somos/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 3
+    },
+    {
+      "path": "/perguntas-frequentes/",
+      "url": "https://innerplacement.com.br/perguntas-frequentes/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/perguntas-frequentes/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 3
+    },
+    {
+      "path": "/o-que-e-outplacement-executivo-e-como-funciona/",
+      "url": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "status": 200,
+      "contentType": "text/html",
+      "ok": true,
+      "canonical": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "canonicalOk": true,
+      "noindex": false,
+      "title": true,
+      "description": true,
+      "jsonLdBlocks": 1
+    },
+    {
+      "path": "/robots.txt",
+      "url": "https://innerplacement.com.br/robots.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "ok": true
+    },
+    {
+      "path": "/sitemap-index.xml",
+      "url": "https://innerplacement.com.br/sitemap-index.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "ok": true
+    },
+    {
+      "path": "/llms.txt",
+      "url": "https://innerplacement.com.br/llms.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "ok": true
+    },
+    {
+      "path": "/llms-full.txt",
+      "url": "https://innerplacement.com.br/llms-full.txt",
+      "status": 200,
+      "contentType": "text/plain",
+      "ok": true
+    }
+  ],
+  "gsc": [
+    {
+      "query": "placement",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 101.0,
+      "ctr": 0.0,
+      "position": 10.089108910891088,
+      "clickDelta": 0.0,
+      "impressionDelta": 97.0,
+      "positionDelta": 2.3391089108910883
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 12.0,
+      "impressions": 24.0,
+      "ctr": 0.5,
+      "position": 1.4166666666666667,
+      "clickDelta": 5.0,
+      "impressionDelta": 9.0,
+      "positionDelta": -0.11666666666666647
+    },
+    {
+      "query": "replacement consultoria",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 23.0,
+      "ctr": 0.0,
+      "position": 53.47826086956522,
+      "clickDelta": 0.0,
+      "impressionDelta": 17.0,
+      "positionDelta": -13.85507246376811
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/quem-somos/",
+      "clicks": 1.0,
+      "impressions": 22.0,
+      "ctr": 0.045454545454545456,
+      "position": 1.2272727272727273,
+      "clickDelta": 1.0,
+      "impressionDelta": 12.0,
+      "positionDelta": 0.027272727272727337
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/empresas/",
+      "clicks": 1.0,
+      "impressions": 21.0,
+      "ctr": 0.047619047619047616,
+      "position": 1.2380952380952381,
+      "clickDelta": 1.0,
+      "impressionDelta": 10.0,
+      "positionDelta": 0.05627705627705626
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/depoimentos/",
+      "clicks": 0.0,
+      "impressions": 15.0,
+      "ctr": 0.0,
+      "position": 1.0666666666666667,
+      "clickDelta": 0.0,
+      "impressionDelta": 4.0,
+      "positionDelta": -0.11515151515151523
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/endere%C3%A7os/sao-paulo/",
+      "clicks": 0.0,
+      "impressions": 15.0,
+      "ctr": 0.0,
+      "position": 1.0666666666666667,
+      "clickDelta": 0.0,
+      "impressionDelta": 4.0,
+      "positionDelta": -0.11515151515151523
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/para-voce/",
+      "clicks": 0.0,
+      "impressions": 15.0,
+      "ctr": 0.0,
+      "position": 1.0666666666666667,
+      "clickDelta": 0.0,
+      "impressionDelta": 15.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "replacement consultoria",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 10.0,
+      "ctr": 0.0,
+      "position": 54.9,
+      "clickDelta": 0.0,
+      "impressionDelta": 10.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "em transição de carreira in career transition",
+      "page": "https://innerplacement.com.br/por-que-transicao-de-carreira-e-recolocacao-nao-sao-o-mesmo/",
+      "clicks": 0.0,
+      "impressions": 9.0,
+      "ctr": 0.0,
+      "position": 32.888888888888886,
+      "clickDelta": 0.0,
+      "impressionDelta": 9.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/para-sua-empresa/",
+      "clicks": 0.0,
+      "impressions": 9.0,
+      "ctr": 0.0,
+      "position": 3.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 9.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 9.0,
+      "ctr": 0.0,
+      "position": 1.4444444444444444,
+      "clickDelta": 0.0,
+      "impressionDelta": 9.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "em transição de carreira in career transition",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 6.0,
+      "ctr": 0.0,
+      "position": 10.666666666666666,
+      "clickDelta": 0.0,
+      "impressionDelta": 6.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "replacement consultoria",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 6.0,
+      "ctr": 0.0,
+      "position": 93.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 6.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "empresa next level",
+      "page": "https://innerplacement.com.br/para-sua-empresa/next-level/",
+      "clicks": 0.0,
+      "impressions": 5.0,
+      "ctr": 0.0,
+      "position": 8.2,
+      "clickDelta": 0.0,
+      "impressionDelta": 5.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "next level",
+      "page": "https://innerplacement.com.br/para-voce/next-level/",
+      "clicks": 0.0,
+      "impressions": 4.0,
+      "ctr": 0.0,
+      "position": 9.75,
+      "clickDelta": 0.0,
+      "impressionDelta": 4.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "next nivel",
+      "page": "https://innerplacement.com.br/para-voce/next-level/",
+      "clicks": 0.0,
+      "impressions": 4.0,
+      "ctr": 0.0,
+      "position": 8.75,
+      "clickDelta": 0.0,
+      "impressionDelta": 4.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "replacement consultoria",
+      "page": "https://innerplacement.com.br/profissionais-transicao-de-carreira-outplacement/",
+      "clicks": 0.0,
+      "impressions": 4.0,
+      "ctr": 0.0,
+      "position": 72.25,
+      "clickDelta": 0.0,
+      "impressionDelta": 4.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "executive outplacement services",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/empresas-desenvolvimento-de-executivos/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 1.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 3.5,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "o que é next level",
+      "page": "https://innerplacement.com.br/para-voce/next-level/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "one placement",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 8.5,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement porto alegre",
+      "page": "https://innerplacement.com.br/empresas/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 14.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement tradução",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 34.5,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placemant",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 2.0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 2.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "cesar cordeiro",
+      "page": "https://innerplacement.com.br/quem-somos/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 1.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 0.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "core placement",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "current placement",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 9.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "da carreira",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 2.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "da carreira",
+      "page": "https://innerplacement.com.br/empresas-desenvolvimento-de-executivos/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 6.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "da carreira",
+      "page": "https://innerplacement.com.br/metodologia-inner-gestao-carreira/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 3.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "deep placement",
+      "page": "https://innerplacement.com.br/endere%C3%A7os/sao-paulo/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "deep placement",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 7.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "empresa next level",
+      "page": "https://innerplacement.com.br/para-voce/next-level/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 18.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "empresas de outplacement",
+      "page": "https://innerplacement.com.br/empresas/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 33.0,
+      "clickDelta": 0.0,
+      "impressionDelta": -1.0,
+      "positionDelta": -36.5
+    },
+    {
+      "query": "external placement",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 9.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "focus outplacement",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "inner placement",
+      "page": "https://innerplacement.com.br/profissionais-transicao-de-carreira-outplacement/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 1.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 0.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "internal placement",
+      "page": "https://innerplacement.com.br/endere%C3%A7os/sao-paulo/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 0.0,
+      "positionDelta": -83.0
+    },
+    {
+      "query": "internal transitions",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 24.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "melhores empresas de outplacement",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 58.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "modern placement",
+      "page": "https://innerplacement.com.br/endere%C3%A7os/sao-paulo/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 2.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "online outplacement services",
+      "page": "https://innerplacement.com.br/empresas/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 23.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "open placement",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplace",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 74.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplace",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 84.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 29.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement executivo",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 2.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement o que é",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 77.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement para empresas",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 12.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement significado",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 69.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "outplacement sp",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 57.0,
+      "clickDelta": 0.0,
+      "impressionDelta": -1.0,
+      "positionDelta": 4.0
+    },
+    {
+      "query": "outplacement sp",
+      "page": "https://innerplacement.com.br/empresas/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 52.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "palcement",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "place ments",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement",
+      "page": "https://innerplacement.com.br/para-sua-empresa/outplacement/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement",
+      "page": "https://innerplacement.com.br/para-voce/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 11.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement executive",
+      "page": "https://innerplacement.com.br/para-sua-empresa/executive-alignment/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 13.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement option",
+      "page": "https://innerplacement.com.br/faq/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 8.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement organisation",
+      "page": "https://innerplacement.com.br/o-que-e-outplacement-executivo-e-como-funciona/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 9.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement,",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placement.",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 10.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "placemet",
+      "page": "https://innerplacement.com.br/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 9.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "posicionamento executivo",
+      "page": "https://innerplacement.com.br/para-sua-empresa/executive-alignment/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 30.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "range career transition",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 25.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "real placement",
+      "page": "https://innerplacement.com.br/quem-somos/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "recolocação",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 12.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "reposicionamento de carreira",
+      "page": "https://innerplacement.com.br/por-que-transicao-de-carreira-e-recolocacao-nao-sao-o-mesmo/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 7.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "transition",
+      "page": "https://innerplacement.com.br/para-voce/transicao-e-recolocacao/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 4.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    },
+    {
+      "query": "vergonha de entregar currículo",
+      "page": "https://innerplacement.com.br/sou-bom-no-que-faco-entao-por-que-ninguem-me-contrata/",
+      "clicks": 0.0,
+      "impressions": 1.0,
+      "ctr": 0.0,
+      "position": 10.0,
+      "clickDelta": 0.0,
+      "impressionDelta": 1.0,
+      "positionDelta": 0.0
+    }
+  ],
+  "ga": [
+    {
+      "page": "/",
+      "sessions": 55.0,
+      "engagedSessions": 38.0,
+      "totalUsers": 18.0,
+      "previousSessions": 55.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/quem-somos/",
+      "sessions": 19.0,
+      "engagedSessions": 16.0,
+      "totalUsers": 8.0,
+      "previousSessions": 19.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/perguntas-frequentes/",
+      "sessions": 13.0,
+      "engagedSessions": 13.0,
+      "totalUsers": 8.0,
+      "previousSessions": 13.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/",
+      "sessions": 12.0,
+      "engagedSessions": 10.0,
+      "totalUsers": 7.0,
+      "previousSessions": 12.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/contato/",
+      "sessions": 11.0,
+      "engagedSessions": 10.0,
+      "totalUsers": 5.0,
+      "previousSessions": 11.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/depoimentos/",
+      "sessions": 11.0,
+      "engagedSessions": 9.0,
+      "totalUsers": 7.0,
+      "previousSessions": 11.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/blog/",
+      "sessions": 10.0,
+      "engagedSessions": 10.0,
+      "totalUsers": 5.0,
+      "previousSessions": 10.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/",
+      "sessions": 10.0,
+      "engagedSessions": 10.0,
+      "totalUsers": 6.0,
+      "previousSessions": 10.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/executive-alignment/",
+      "sessions": 9.0,
+      "engagedSessions": 6.0,
+      "totalUsers": 7.0,
+      "previousSessions": 9.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/transicao-e-recolocacao/",
+      "sessions": 8.0,
+      "engagedSessions": 8.0,
+      "totalUsers": 7.0,
+      "previousSessions": 8.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/next-level/",
+      "sessions": 7.0,
+      "engagedSessions": 7.0,
+      "totalUsers": 5.0,
+      "previousSessions": 7.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/manifesto/",
+      "sessions": 6.0,
+      "engagedSessions": 6.0,
+      "totalUsers": 3.0,
+      "previousSessions": 6.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/next-level/",
+      "sessions": 6.0,
+      "engagedSessions": 4.0,
+      "totalUsers": 4.0,
+      "previousSessions": 6.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/outplacement/",
+      "sessions": 5.0,
+      "engagedSessions": 5.0,
+      "totalUsers": 4.0,
+      "previousSessions": 5.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/e-book/",
+      "sessions": 4.0,
+      "engagedSessions": 2.0,
+      "totalUsers": 2.0,
+      "previousSessions": 4.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/",
+      "sessions": 3.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 3.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/e-book/",
+      "sessions": 3.0,
+      "engagedSessions": 3.0,
+      "totalUsers": 1.0,
+      "previousSessions": 3.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/obrigado/",
+      "sessions": 2.0,
+      "engagedSessions": 2.0,
+      "totalUsers": 2.0,
+      "previousSessions": 2.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/os-tres-filtros-que-distorcem-a-sua-historia-na-entrevista/",
+      "sessions": 2.0,
+      "engagedSessions": 2.0,
+      "totalUsers": 2.0,
+      "previousSessions": 2.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/politica-de-privacidade/",
+      "sessions": 2.0,
+      "engagedSessions": 2.0,
+      "totalUsers": 2.0,
+      "previousSessions": 2.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/quando-o-terreno-muda-o-que-separa-executivos-que-saem-na-hora-certa-dos-que-esperam-demais/",
+      "sessions": 2.0,
+      "engagedSessions": 2.0,
+      "totalUsers": 1.0,
+      "previousSessions": 2.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/a-coluna-que-estava-faltando-na-planilha/",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/blog/",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/ebook",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/o-sobrenome-que-ficou-no-cracha/",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/o-sobrenome-que-ficou-no-cracha/",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/v2-teste/",
+      "sessions": 1.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/v2-teste/perguntas-frequentes/",
+      "sessions": 1.0,
+      "engagedSessions": 1.0,
+      "totalUsers": 1.0,
+      "previousSessions": 1.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/a-coluna-que-estava-faltando-na-planilha/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/contato/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/depoimentos/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/ebook",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/manifesto/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/obrigado/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/os-tres-filtros-que-distorcem-a-sua-historia-na-entrevista/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/executive-alignment/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/next-level/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-sua-empresa/outplacement/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/next-level/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/para-voce/transicao-e-recolocacao/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/perguntas-frequentes/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/politica-de-privacidade/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/quando-o-terreno-muda-o-que-separa-executivos-que-saem-na-hora-certa-dos-que-esperam-demais/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/quem-somos/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/v2-teste/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    },
+    {
+      "page": "/v2-teste/perguntas-frequentes/",
+      "sessions": 0.0,
+      "engagedSessions": 0.0,
+      "totalUsers": 0.0,
+      "previousSessions": 0.0,
+      "sessionDelta": 0.0
+    }
+  ],
+  "conversions": [
+    {
+      "page": "/contato/",
+      "event": "generate_lead",
+      "count": 1.0
+    },
+    {
+      "page": "/obrigado/",
+      "event": "contact_whatsapp",
+      "count": 1.0
+    },
+    {
+      "page": "/para-voce/transicao-e-recolocacao/",
+      "event": "contact_whatsapp",
+      "count": 1.0
+    }
+  ],
+  "ai": {
+    "runs": 2,
+    "prompts": 2,
+    "presence": 0,
+    "presenceRate": 0.0,
+    "domainCitations": 0,
+    "competitorCounts": [
+      [
+        "Lee Hecht Harrison",
+        2
+      ],
+      [
+        "LHH",
+        2
+      ],
+      [
+        "Blumen",
+        1
+      ],
+      [
+        "Korn Ferry",
+        1
+      ],
+      [
+        "RSG Brasil",
+        0
+      ],
+      [
+        "Harpio",
+        0
+      ],
+      [
+        "Career Center",
+        0
+      ],
+      [
+        "Orientha",
+        0
+      ],
+      [
+        "Liliane (individual)",
+        0
+      ],
+      [
+        "Drive RH",
+        0
+      ],
+      [
+        "Right Management",
+        0
+      ]
+    ]
+  },
+  "warnings": [],
+  "recommendations": [
+    {
+      "priority": "P0",
+      "title": "Aumentar presença nas respostas das IAs",
+      "evidence": "0 de 2 execuções mencionaram a marca; 0 citaram o domínio.",
+      "action": "Produzir evidências verificáveis para as respostas onde a marca faltou: página dedicada, prova, FAQ, casos, perfis externos e links de terceiros."
+    },
+    {
+      "priority": "P1",
+      "title": "Consolidar URLs legadas ainda visíveis",
+      "evidence": "/empresas/ (21 impressões)",
+      "action": "Confirmar os 301 em produção, manter o destino canônico nas páginas novas e acompanhar a substituição no Search Console; não criar conteúdo duplicado."
+    },
+    {
+      "priority": "P2",
+      "title": "Revisar conversão das páginas comerciais com tráfego",
+      "evidence": "/ (55 sessões); /quem-somos/ (19 sessões); /perguntas-frequentes/ (13 sessões); /depoimentos/ (11 sessões)",
+      "action": "Comparar sessões, cliques no WhatsApp e formulários; testar somente clareza, ordem de prova e CTA, sem mudar o conteúdo aprovado de forma ampla."
+    }
+  ]
+}
