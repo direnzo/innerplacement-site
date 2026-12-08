@@ -42,7 +42,7 @@ Continua sendo o principal limite. Wikipedia, Wikidata, Reddit, LinkedIn e YouTu
 
 - Resolvido: a página de outplacement para empresas abre com a definição de outplacement e do Transition.
 - Aberto: o dado "86% recolocados, em média, em 4,5 meses" não aparece nela (pendente dos sócios).
-- Aberto: percentuais sem link externo em `por-que-novos-lideres-fracassam` (3), `quando-o-terreno-muda…` (2) e `sou-bom-no-que-faco…` (1). Conferir no texto se a atribuição pede link.
+- Aberto: estatísticas sem fonte confirmada ou descritas de forma diferente do estudo. Verificação e proposta em `proposta-estatisticas.md` (aguarda os sócios). O percentual de `sou-bom-no-que-faco…` é exemplo de currículo, não estatística.
 
 ## 7. Renderização
 
