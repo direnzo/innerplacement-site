@@ -10,9 +10,25 @@ const abertura = 'Explore nossos artigos e aprofunde-se em insights valiosos sob
 ---
 <Base titulo="Blog" fechamento descricao="Explore conteúdos exclusivos sobre transição de carreira, desenvolvimento profissional e estratégias para crescimento no mercado de trabalho.">
   <TopoPagina titulo="Blog" trilha="Inner" intro={abertura} ilustracao={ilustracao} />
-  <section class="wrap grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3" aria-label="Artigos">
+  <section class="wrap flex flex-col gap-5" aria-label="Artigos">
+    <form class="flex flex-col gap-3 sm:flex-row sm:items-end" data-blog-filtros>
+      <label class="flex flex-1 flex-col gap-1.5" for="blog-busca">
+        <span class="text-[13.5px] font-semibold">Pesquisar artigos</span>
+        <input id="blog-busca" name="q" type="search" placeholder="Título, tema ou categoria" class="h-11 rounded-[8px] border border-linha bg-white px-4 text-[14.5px] outline-none focus:border-coral focus:ring-2 focus:ring-coral/20" />
+      </label>
+      <label class="flex flex-col gap-1.5 sm:min-w-[220px]" for="blog-categoria">
+        <span class="text-[13.5px] font-semibold">Categoria</span>
+        <select id="blog-categoria" name="categoria" class="h-11 rounded-[8px] border border-linha bg-white px-3 text-[14.5px] outline-none focus:border-coral focus:ring-2 focus:ring-coral/20">
+          <option value="">Todas</option>
+          {[...new Set(posts.flatMap((p) => p.data.categorias))].sort().map((categoria) => <option value={categoria}>{categoria}</option>)}
+        </select>
+      </label>
+      <button type="button" data-blog-limpar class="btn-l hidden">Limpar filtros</button>
+    </form>
+    <p data-blog-resultado class="text-[14px] text-mudo" aria-live="polite"></p>
+    <div class="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3" data-blog-grade>
     {posts.map((p, i) => (
-      <article class="post-cartao card group relative flex flex-col overflow-hidden">
+      <article class="post-cartao card group relative flex flex-col overflow-hidden" data-post-card data-busca={`${p.data.titulo} ${p.data.descricao} ${p.data.tema ?? ''} ${p.data.categorias.join(' ')}`} data-categorias={p.data.categorias.join('|')}>
         <div class="flex h-full flex-col">
           {p.data.imagem && <div class="aspect-[16/9] overflow-hidden bg-areia-c"><img src={p.data.imagem} srcset={miniaturas(p.data.imagem)} sizes={LARGURAS_CARTAO} alt={p.data.imagem_alt ?? ''} width="640" height="360" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" /></div>}
           <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
@@ -27,5 +43,7 @@ const abertura = 'Explore nossos artigos e aprofunde-se em insights valiosos sob
         </div>
       </article>
     ))}
+    </div>
+    <p data-blog-vazio hidden class="rounded-[8px] border border-linha bg-white p-5 text-texto">Nenhum artigo encontrado. Limpe os filtros ou tente outro termo.</p>
   </section>
 </Base>

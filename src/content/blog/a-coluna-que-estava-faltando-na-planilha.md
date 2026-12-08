@@ -27,13 +27,13 @@ A planilha estava impecável. Tamanho da empresa, setor, potencial de cresciment
 
 Mas quando olhei com cuidado, percebi o que estava faltando.
 
-*“Você adicionou uma coluna perguntando se ficaria feliz nessa empresa?”*
+> “Você adicionou uma coluna perguntando se ficaria feliz nessa empresa?”
 
 Silêncio.
 
 Não um silêncio de quem não entendeu a pergunta. Um silêncio de quem entendeu demais.
 
-*Uma empresa pode fazer todo o sentido para o seu currículo e nenhum sentido para quem você é.*
+> *Uma empresa pode fazer todo o sentido para o seu currículo e nenhum sentido para quem você é.*
 
 Todos os critérios da planilha mediam o que a empresa oferecia para ele. Nenhum perguntava o que ele sentia ao imaginar acordar todo dia para trabalhar lá. É uma distinção pequena no papel e enorme na prática.
 
@@ -45,7 +45,7 @@ Isso acontece mais do que parece, especialmente com profissionais de alta perfor
 
 Em algum momento da nossa sessão, ele disse algo que ficou:
 
-*“Sou intenso. Mudanças em mim exigem eventos fortes. É mais difícil moderar minha intensidade do que aumentá-la.”*
+> “Sou intenso. Mudanças em mim exigem eventos fortes. É mais difícil moderar minha intensidade do que aumentá-la.”
 
 Ele falava sobre si mesmo com precisão cirúrgica. E ao mesmo tempo, sem perceber, estava descrevendo o ambiente de que precisava, um que sustentasse essa intensidade, não que a diluísse.
 
@@ -53,7 +53,7 @@ Ele descrevia as próprias conquistas com a mesma frieza controlada de sempre, u
 
 As empresas no topo da planilha dele eram de biotecnologia, conectadas a doenças raras, com impacto direto e vínculo com o Brasil. Não foi a análise que revelou isso. Foi o momento em que ele parou de calcular e começou a falar com vontade sobre um amigo que trabalhava nesse universo. Foi o brilho diferente na voz, o primeiro brilho daquela conversa toda.
 
-*O dado estava ali. Mas só apareceu quando ele deixou de analisar e começou a sentir.*
+> *O dado estava ali. Mas só apareceu quando ele deixou de analisar e começou a sentir.*
 
 **Razão e emoção: não é uma escolha**
 
@@ -69,7 +69,7 @@ Para ele, isso se traduziu em duas novas colunas: conexão com o negócio e iden
 
 Quando você está diante de uma decisão de carreira, uma vaga, uma proposta, uma mudança de rota, existe uma pergunta que quase nunca aparece nas análises mais cuidadosas:
 
-***“Eu ficaria feliz aqui?”***
+> **“Eu ficaria feliz aqui?”**
 
 Não “isso faz sentido para o meu currículo?”. Não “essa empresa tem boa reputação?”. Não “essa é a melhor oportunidade disponível agora?”. Essas perguntas importam, mas elas não chegam lá.
 

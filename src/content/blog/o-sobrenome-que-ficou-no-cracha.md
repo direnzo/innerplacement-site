@@ -17,7 +17,7 @@ Alguns meses depois de voltar a um cargo executivo, ela aceitou olhar para trás
 
 Ela respondeu como quem apresenta um diagnóstico. Despreparada: sabia que o desligamento viria, a reestruturação estava anunciada, e mesmo assim não estava pronta. Fragilizada. Ancorada financeiramente, o que a livrava do desespero. Perdida, sem enxergar opção nenhuma. Quando a lista parecia fechada, acrescentou mais um item, quase como um adendo.
 
-***“E com vergonha, né?”***
+> **“E com vergonha, né?”**
 
 A ordem diz muito. A vergonha é das emoções mais presentes em quem perde o emprego e uma das últimas a ganhar nome, inclusive entre pessoas que, como ela, têm vocabulário de sobra para falar de si. E, neste caso, ela aparecia mesmo com o dinheiro resolvido.
 
@@ -29,7 +29,7 @@ Tinha reserva e o apoio da família. Aproveitou o tempo para fazer cursos que se
 
 O dinheiro protegia o orçamento, não a identidade. Ela resumiu a perda numa imagem:
 
-*“Eu perdi o crachá. Eu era a \[meu nome\] da empresa tal. Era o meu sobrenome.”*
+> “Eu perdi o crachá. Eu era a \[meu nome\] da empresa tal. Era o meu sobrenome.”
 
 Quem passou [muitos anos numa mesma empresa grande](/quando-o-terreno-muda-o-que-separa-executivos-que-saem-na-hora-certa-dos-que-esperam-demais/) conhece essa fusão. O nome da companhia deixa de ser o lugar onde se trabalha e passa a fazer parte de como a pessoa se apresenta, e de como é apresentada pelos outros. Quando o crachá vai embora, a pergunta “o que você faz?” fica sem resposta pronta.
 
@@ -49,7 +49,7 @@ A busca não foi linear, e ela não fingiu que tinha sido. Houve um período em 
 
 Olhando para trás, ela não atribui essa fase a falta de preparo técnico. A resposta foi de uma precisão rara.
 
-*“Eu não tinha problema de conhecimento, eu não tinha problema de capacidade. A minha energia tava contaminada.”*
+> “Eu não tinha problema de conhecimento, eu não tinha problema de capacidade. A minha energia tava contaminada.”
 
 [Numa entrevista](/sou-bom-no-que-faco-entao-por-que-ninguem-me-contrata/), ninguém vê a vergonha escrita no currículo. Mas quem está do outro lado da mesa percebe o estado de quem fala.
 
@@ -63,6 +63,6 @@ A conversa não trouxe vaga nenhuma. Mas tirou do caminho uma parte do peso que 
 
 No fim, ela tinha mais de uma proposta na mesa e escolheu para onde ir. Quando pedimos que dissesse algo a quem está prestes a viver o mesmo, não falou de LinkedIn nem de entrevista. Falou de preparo. A gente faz treinamento de liderança, faz treinamento para quase tudo, e não faz treinamento para mudar de vida.
 
-*“A mudança acontece porque a vida te empurra.”*
+> “A mudança acontece porque a vida te empurra.”
 
 *A Inner Placement acompanha profissionais e líderes em processos de [transição de carreira](/para-voce/transicao-e-recolocacao/), executive coaching e desenvolvimento profissional, com escuta humana e método.*

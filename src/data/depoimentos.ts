@@ -16,10 +16,12 @@ export type Depoimento = {
 type Item = { id: string; nome: string; cargo: string; programa: string; secao: string; ordem: number; formato: string; video: string; texto: string };
 const itens = (dados as { depoimentos: Item[] }).depoimentos;
 
+const idYoutubeItem = (url?: string) => url?.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)?.[1];
+
 export const depoimentos: Record<string, Depoimento> = Object.fromEntries(itens.map((d) => [d.id, {
   id: d.id, nome: d.nome, texto: d.texto,
   ...(d.cargo && { cargo: d.cargo }), ...(d.programa && { programa: d.programa }),
-  ...(d.formato === 'video' && { video: true }), ...(d.video && { videoUrl: d.video }),
+  ...(d.formato === 'video' && idYoutubeItem(d.video) && { video: true, videoUrl: d.video }),
 }]));
 
 const SECOES = [
@@ -31,6 +33,10 @@ export const secoesDepoimentos = SECOES.map((s) => ({
   id: s.id, titulo: s.titulo,
   ids: itens.filter((d) => d.secao === s.chave).sort((a, b) => a.ordem - b.ordem).map((d) => d.id),
 }));
+
+// A home usa todos os depoimentos que já aparecem em uma das três páginas/seções reais.
+// Um item novo entra automaticamente quando recebe secao e nunca precisa de uma lista paralela aqui.
+export const depoimentosHomeIds = secoesDepoimentos.flatMap((s) => s.ids);
 
 export const assinatura = (d: Depoimento) => [d.cargo, d.programa].filter(Boolean).join(' · ');
 

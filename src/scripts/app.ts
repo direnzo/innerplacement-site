@@ -169,20 +169,168 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll<HTMLElement>('[data-conta]').forEach((el) => io.observe(el));
 }
 
-// Vídeos de depoimento: o cartão [data-yt] (DepoVideo) vira o player do YouTube só quando a pessoa clica.
+// Vídeos de depoimento: o player só é criado no clique, em uma janela modal centralizada.
 document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) => b.addEventListener('click', () => {
-  const caixa = document.createElement('div');
-  caixa.className = b.className.replace('cursor-pointer', '');
+  const modal = document.createElement('dialog');
+  modal.className = 'depo-video-modal';
+  modal.setAttribute('aria-label', b.dataset.titulo || 'Vídeo de depoimento');
+
+  const fechar = document.createElement('button');
+  fechar.type = 'button';
+  fechar.className = 'depo-video-fechar';
+  fechar.setAttribute('aria-label', 'Fechar vídeo');
+  fechar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  const quadro = document.createElement('div');
+  quadro.className = 'depo-video-modal-quadro';
   const f = document.createElement('iframe');
   f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
   f.title = b.dataset.titulo || 'Vídeo';
   f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   f.allowFullscreen = true;
-  f.className = 'absolute inset-0 size-full';
-  caixa.append(f);
-  b.replaceWith(caixa);
-  f.focus();
+  quadro.append(f);
+  modal.append(fechar, quadro);
+  document.body.append(modal);
+
+  const encerrar = () => modal.close();
+  const fecharComEsc = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      encerrar();
+    }
+  };
+  fechar.addEventListener('click', encerrar);
+  modal.addEventListener('click', (event) => { if (event.target === modal) encerrar(); });
+  modal.addEventListener('cancel', (event) => { event.preventDefault(); encerrar(); });
+  document.addEventListener('keydown', fecharComEsc, true);
+  modal.addEventListener('close', () => {
+    document.removeEventListener('keydown', fecharComEsc, true);
+    document.body.classList.remove('video-modal-aberto');
+    modal.remove();
+    b.focus();
+  });
+  document.body.classList.add('video-modal-aberto');
+  modal.showModal();
 }));
+
+// Citações do blog reutilizam exatamente a moldura visual de Quem somos.
+const decoracaoCitacao = document.querySelector<HTMLTemplateElement>('#citacao-blog-decoracao');
+if (decoracaoCitacao) {
+  document.querySelectorAll<HTMLElement>('.post-prosa blockquote').forEach((citacao) => {
+    citacao.classList.add('socio-citacao', 'post-citacao');
+    citacao.prepend(decoracaoCitacao.content.cloneNode(true));
+  });
+}
+
+// A capa interna fica logo após a introdução, antes do primeiro subtítulo. A repetição
+// cobre o carregamento normal, load tardio e atualizações do conteúdo em desenvolvimento.
+const posicionarImagemInterna = () => {
+  const imagem = document.querySelector<HTMLElement>('[data-post-imagem-interna]');
+  if (!imagem) return false;
+  const artigo = imagem.closest('.post-prosa');
+  const paragrafos = artigo?.querySelectorAll<HTMLElement>('p');
+  const ancora = artigo?.querySelector<HTMLElement>('h2')
+    ?? artigo?.querySelector<HTMLElement>('blockquote')
+    ?? paragrafos?.[Math.min(2, Math.max(paragrafos.length - 1, 0))];
+  if (!ancora) return false;
+  if (imagem.nextElementSibling !== ancora) ancora.before(imagem);
+  return true;
+};
+if (!posicionarImagemInterna()) {
+  let tentativas = 0;
+  const tentar = () => {
+    if (posicionarImagemInterna() || tentativas++ > 20) return;
+    requestAnimationFrame(tentar);
+  };
+  requestAnimationFrame(tentar);
+  addEventListener('load', posicionarImagemInterna, { once: true });
+  new MutationObserver((_, observer) => {
+    if (posicionarImagemInterna()) observer.disconnect();
+  }).observe(document.body, { childList: true, subtree: true });
+}
+
+// Busca global estática: o índice é renderizado na página /busca/ e filtrado no cliente.
+const buscaPagina = document.querySelector<HTMLElement>('[data-busca-pagina]');
+if (buscaPagina) {
+  const campo = buscaPagina.querySelector<HTMLInputElement>('#busca-global-pagina');
+  const status = buscaPagina.querySelector<HTMLElement>('[data-busca-status]');
+  const vazio = buscaPagina.querySelector<HTMLElement>('[data-busca-vazio]');
+  const limpar = buscaPagina.querySelector<HTMLButtonElement>('[data-busca-limpar]');
+  const itens = [...buscaPagina.querySelectorAll<HTMLElement>('[data-busca-item]')];
+  const normaliza = (valor: string) => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+  const buscar = (raw: string) => {
+    const termo = raw.trim();
+    const query = normaliza(termo);
+    const palavras = query.split(/\s+/).filter((palavra) => palavra.length > 1);
+    const encontrados = itens.map((item) => {
+      const texto = normaliza(item.dataset.search ?? '');
+      const titulo = normaliza(item.dataset.titulo ?? '');
+      const score = palavras.reduce((total, palavra) => total + (titulo.includes(palavra) ? 4 : texto.includes(palavra) ? 1 : 0), 0);
+      const combina = palavras.length > 0 && palavras.every((palavra) => texto.includes(palavra));
+      item.hidden = !combina;
+      return { item, score, combina };
+    }).filter((item) => item.combina).sort((a, b) => b.score - a.score);
+    const resultados = buscaPagina.querySelector<HTMLElement>('[data-busca-resultados]');
+    encontrados.forEach(({ item }) => resultados?.append(item));
+    if (status) status.textContent = termo ? `${encontrados.length} resultado${encontrados.length === 1 ? '' : 's'} para “${termo}”` : 'Digite um termo para pesquisar.';
+    if (vazio) vazio.hidden = !termo || encontrados.length > 0;
+    if (limpar) limpar.hidden = !termo;
+    const url = new URL(location.href);
+    if (termo) url.searchParams.set('q', termo); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  };
+  if (campo) {
+    campo.value = new URLSearchParams(location.search).get('q') ?? '';
+    campo.addEventListener('input', () => buscar(campo.value));
+    campo.form?.addEventListener('submit', (event) => { event.preventDefault(); buscar(campo.value); });
+  }
+  limpar?.addEventListener('click', () => { if (campo) campo.value = ''; buscar(''); campo?.focus(); });
+  buscar(campo?.value ?? '');
+}
+
+// Filtros do índice do blog. O formulário das páginas de post envia q/categoria para esta mesma lógica.
+const blogFiltros = document.querySelector<HTMLFormElement>('[data-blog-filtros]');
+const blogCards = [...document.querySelectorAll<HTMLElement>('[data-post-card]')];
+if (blogFiltros && blogCards.length) {
+  const parametros = new URLSearchParams(location.search);
+  const busca = blogFiltros.querySelector<HTMLInputElement>('#blog-busca');
+  const categoria = blogFiltros.querySelector<HTMLSelectElement>('#blog-categoria');
+  const limpar = blogFiltros.querySelector<HTMLButtonElement>('[data-blog-limpar]');
+  const resultado = document.querySelector<HTMLElement>('[data-blog-resultado]');
+  const vazio = document.querySelector<HTMLElement>('[data-blog-vazio]');
+  if (busca) busca.value = parametros.get('q') ?? '';
+  if (categoria) categoria.value = parametros.get('categoria') ?? '';
+  const normaliza = (valor: string) => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+  const aplicar = () => {
+    const termo = normaliza(busca?.value.trim() ?? '');
+    const tag = categoria?.value ?? '';
+    let visiveis = 0;
+    blogCards.forEach((card) => {
+      const texto = normaliza(card.dataset.busca ?? '');
+      const tags = (card.dataset.categorias ?? '').split('|').filter(Boolean);
+      const combinaTexto = !termo || texto.includes(termo);
+      const combinaTag = !tag || tags.includes(tag);
+      card.hidden = !(combinaTexto && combinaTag);
+      if (!card.hidden) visiveis++;
+    });
+    if (resultado) resultado.textContent = termo || tag ? `${visiveis} artigo${visiveis === 1 ? '' : 's'} encontrado${visiveis === 1 ? '' : 's'}` : '';
+    if (vazio) vazio.hidden = visiveis !== 0;
+    if (limpar) limpar.hidden = !termo && !tag;
+    const url = new URL(location.href);
+    if (termo) url.searchParams.set('q', busca?.value.trim() ?? ''); else url.searchParams.delete('q');
+    if (tag) url.searchParams.set('categoria', tag); else url.searchParams.delete('categoria');
+    history.replaceState(null, '', url);
+  };
+  blogFiltros.addEventListener('submit', (event) => { event.preventDefault(); aplicar(); });
+  busca?.addEventListener('input', aplicar);
+  categoria?.addEventListener('change', aplicar);
+  limpar?.addEventListener('click', () => {
+    if (busca) busca.value = '';
+    if (categoria) categoria.value = '';
+    aplicar();
+  });
+  aplicar();
+}
 
 // Destaque e carrossel de depoimentos da home: sorteia um destaque por visita, tira o selecionado do
 // carrossel e embaralha os demais. A lista oficial vem de src/data/depoimentos.ts.
@@ -192,8 +340,19 @@ if (itensDestaque.length) {
   const selecionado = itensDestaque[Math.floor(Math.random() * itensDestaque.length)];
   const id = selecionado.dataset.destaqueItem;
   itensDestaque.forEach((item) => item.classList.toggle('hidden', item !== selecionado));
-  document.querySelectorAll<HTMLElement>('[data-carrossel] [data-depo-id]').forEach((card) => {
-    card.classList.toggle('hidden', card.dataset.depoId === id);
+  document.querySelectorAll<HTMLElement>('[data-depo-home-cards]').forEach((trilho) => {
+    const cards = [...trilho.querySelectorAll<HTMLElement>('[data-depo-id]')].filter((card) => card.dataset.depoId !== id);
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    trilho.querySelectorAll<HTMLElement>('[data-depo-id]').forEach((card) => { card.hidden = true; });
+    cards.slice(0, 2).forEach((card) => { card.hidden = false; });
+    trilho.append(...cards);
+    if (id) {
+      const destacado = trilho.querySelector<HTMLElement>(`[data-depo-id="${id}"]`);
+      if (destacado) trilho.append(destacado);
+    }
   });
 }
 document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((trilho) => {

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import { publicados } from '../lib/blog';
+import { rotas } from '../data/site';
+import ilustracao from '../../imagens/inner-P11-topo-blog-v1.svg?raw';
+
+const paginas = [
+  { titulo: 'Inner Placement', descricao: 'Consultoria para executivos e empresas em momentos decisivos de carreira.', href: '/', tipo: 'Página', termos: 'home outplacement transição recolocação carreira executivos empresas' },
+  { titulo: 'Para sua empresa', descricao: 'Desenvolvimento, alinhamento e transição de executivos para organizações.', href: rotas.paraEmpresa, tipo: 'Página', termos: 'empresa rh executivo liderança next level alignment outplacement' },
+  { titulo: 'Next Level para empresas', descricao: 'Desenvolvimento de executivos para promoção, sucessão e maior complexidade.', href: rotas.empresaNextLevel, tipo: 'Serviço', termos: 'empresa next level promoção sucessão liderança executivo desenvolvimento' },
+  { titulo: 'Executive Alignment', descricao: 'Solução individual para situações em que um aspecto da atuação executiva precisa mudar.', href: rotas.executiveAlignment, tipo: 'Serviço', termos: 'empresa alinhamento executivo comportamento liderança relação compliance' },
+  { titulo: 'Transition para empresas', descricao: 'Outplacement executivo com acompanhamento individual, estratégia e confidencialidade.', href: rotas.empresaTransition, tipo: 'Serviço', termos: 'empresa outplacement executivo transição desligamento recolocação platinum focus' },
+  { titulo: 'Para você', descricao: 'Apoio para avançar, ajustar a direção ou conduzir uma transição de carreira.', href: rotas.paraVoce, tipo: 'Página', termos: 'profissional carreira executivo crescimento transição' },
+  { titulo: 'Next Level para profissionais', descricao: 'Desenvolvimento e estratégia de carreira para o próximo nível de atuação.', href: rotas.voceNextLevel, tipo: 'Serviço', termos: 'pessoa next level desenvolvimento carreira liderança promoção c-level' },
+  { titulo: 'Transition para profissionais', descricao: 'Transição de carreira e recolocação para executivos e profissionais.', href: rotas.voceTransition, tipo: 'Serviço', termos: 'pessoa transition transição recolocação outplacement platinum focus carreira executivo' },
+  { titulo: 'Quem somos', descricao: 'Conheça os sócios e a equipe da Inner Placement.', href: rotas.quemSomos, tipo: 'Página', termos: 'sócios césar cordeiro débora ereno paula oliveira equipe' },
+  { titulo: 'Depoimentos', descricao: 'Histórias reais de transição, outplacement e crescimento de carreira.', href: rotas.depoimentos, tipo: 'Página', termos: 'depoimentos vídeo clientes cases platinum focus next level' },
+  { titulo: 'Perguntas frequentes', descricao: 'Respostas sobre os programas, sigilo, investimento e acompanhamento.', href: rotas.faq, tipo: 'Página', termos: 'faq perguntas sigilo preço investimento duração programa' },
+  { titulo: 'Manifesto', descricao: 'A perspectiva da Inner Placement sobre trabalho, carreira e movimento.', href: rotas.manifesto, tipo: 'Página', termos: 'manifesto propósito valores carreira' },
+  { titulo: 'Contato', descricao: 'Converse com um especialista da Inner Placement.', href: rotas.contato, tipo: 'Página', termos: 'contato whatsapp e-mail formulário especialista conversa' },
+  { titulo: 'E-book', descricao: 'Materiais da Inner Placement sobre carreira e sucessão.', href: rotas.eBook ?? '/e-book/', tipo: 'Conteúdo', termos: 'ebook material sucessão liderança' },
+  { titulo: 'Política de privacidade', descricao: 'Informações sobre privacidade, cookies e tratamento de dados.', href: rotas.privacidade, tipo: 'Página', termos: 'privacidade lgpd cookies dados' },
+];
+const posts = await publicados();
+const indice = [
+  ...paginas,
+  ...posts.map((post) => ({
+    titulo: post.data.titulo,
+    descricao: post.data.descricao,
+    href: `/${post.id}/`,
+    tipo: 'Artigo',
+    termos: `${post.data.categorias.join(' ')} ${post.data.tema ?? ''} ${post.body}`,
+  })),
+];
+---
+<Base titulo="Busca" descricao="Pesquise páginas, serviços e artigos da Inner Placement." fundo={false}>
+  <TopoPagina titulo="Busca" trilha="Inner" intro="Encontre páginas, serviços e artigos da Inner Placement." ilustracao={ilustracao} />
+  <section class="wrap flex flex-col gap-6" data-busca-pagina>
+    <form method="get" class="flex flex-col gap-3 sm:flex-row" data-busca-form>
+      <label for="busca-global-pagina" class="sr-only">Termo de pesquisa</label>
+      <div class="relative flex-1">
+        <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-mudo" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="busca-global-pagina" name="q" type="search" placeholder="Busque por serviço, tema ou nome" class="h-12 w-full rounded-[8px] border border-linha bg-white pl-12 pr-4 text-[16px] outline-none focus:border-coral focus:ring-2 focus:ring-coral/20" />
+      </div>
+      <button type="submit" class="btn !min-h-12 !px-7">Pesquisar</button>
+    </form>
+    <div class="flex items-center justify-between gap-3 border-b border-linha pb-3">
+      <p data-busca-status class="text-[14px] text-mudo" aria-live="polite">Digite um termo para pesquisar.</p>
+      <button type="button" data-busca-limpar hidden class="text-[13.5px] font-semibold text-coral-d" >Limpar</button>
+    </div>
+    <div class="flex flex-col gap-3" data-busca-resultados>
+      {indice.map((item) => (
+        <a href={item.href} class="card group flex flex-col gap-2 p-5 md:p-6" data-busca-item data-titulo={item.titulo} data-search={`${item.titulo} ${item.descricao} ${item.termos}`} hidden>
+          <span class="text-[12px] font-bold uppercase tracking-[.08em] text-coral-d">{item.tipo}</span>
+          <span class="text-[19px] font-semibold leading-[1.3] group-hover:text-coral-d">{item.titulo}</span>
+          <span class="text-[14.5px] leading-[1.55] text-texto">{item.descricao}</span>
+          <span class="pt-1 text-[13.5px] font-semibold text-tinta">Abrir →</span>
+        </a>
+      ))}
+    </div>
+    <div data-busca-vazio hidden class="rounded-[8px] border border-linha bg-areia-c p-6">
+      <p class="font-semibold">Nenhum resultado encontrado.</p>
+      <p class="mt-1 text-[14.5px] text-texto">Tente um termo mais curto, como “outplacement”, “liderança” ou “transição”.</p>
+    </div>
+  </section>
+</Base>

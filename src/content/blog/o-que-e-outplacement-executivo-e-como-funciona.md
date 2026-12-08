@@ -2,10 +2,12 @@
 titulo: "O que é outplacement executivo e como funciona?"
 titulo_seo: "Outplacement executivo: como funciona"
 descricao: "Entenda o que é outplacement executivo, como a empresa pode apoiar uma transição e o que muda entre um programa individual e um grupo."
-data: 2026-12-01
+data: 2025-12-15
 autor: "Inner Placement"
 categorias: ["Inner Placement"]
 tema: "Outplacement"
+imagem: "/blog/imagens/o-que-e-outplacement-executivo-e-como-funciona.webp"
+imagem_alt: "Pessoa atravessa um arco diante de um prédio, representando uma transição de carreira conduzida com apoio."
 rascunho: false
 ---
 

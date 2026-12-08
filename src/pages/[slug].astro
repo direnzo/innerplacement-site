@@ -1,6 +1,7 @@
 ---
 // Página de cada post do blog, no mesmo endereço do WordPress (/<slug>/).
 import Base from '../layouts/Base.astro';
+import Svg from '../components/Svg.astro';
 import { render } from 'astro:content';
 import { publicados, dataBR, minutos, miniaturas, LARGURAS_CARTAO, capaPost, LARGURAS_CAPA, type Post } from '../lib/blog';
 import { rotas } from '../data/site';
@@ -9,14 +10,25 @@ import { trilhaSchema } from '../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await publicados();
+  const tags = [...new Set(posts.flatMap((p) => p.data.categorias))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   // "Leia também": primeiro os posts do mesmo tema; o restante, do mais novo para o mais antigo.
-  return posts.map((p) => {
+  return posts.map((p, index) => {
     const demais = posts.filter((o) => o.id !== p.id);
     const mesmoTema = (o: Post) => Boolean(p.data.tema) && o.data.tema === p.data.tema;
-    return { params: { slug: p.id }, props: { post: p, outros: [...demais.filter(mesmoTema), ...demais.filter((o) => !mesmoTema(o))].slice(0, 3) } };
+    return {
+      params: { slug: p.id },
+      props: {
+        post: p,
+        anterior: posts[index + 1],
+        proximo: posts[index - 1],
+        outros: [...demais.filter(mesmoTema), ...demais.filter((o) => !mesmoTema(o))].slice(0, 3),
+        recentes: demais.slice(0, 4),
+        tags,
+      },
+    };
   });
 }
-const { post, outros } = Astro.props as { post: Post; outros: Post[] };
+const { post, anterior, proximo, outros, recentes, tags } = Astro.props as { post: Post; anterior?: Post; proximo?: Post; outros: Post[]; recentes: Post[]; tags: string[] };
 const { Content } = await render(post);
 const d = post.data;
 const og = d.imagem ? (d.imagem.endsWith('.webp') ? d.imagem.replace(/\.webp$/, '-og.jpg') : d.imagem) : undefined;
@@ -26,6 +38,8 @@ const org = { '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner 
 const socio = socios.find((s) => s.id === d.autor);
 const perfil = socio && new URL(`/quem-somos/#${socio.id}`, Astro.site).href;
 const pessoa = socio && { '@type': 'Person', '@id': perfil, name: socio.nome, url: perfil };
+const ancora = (titulo: string) => titulo.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-');
+const sumario = [...post.body.matchAll(/^##\s+(.+)$/gm)].map(([, titulo]) => ({ titulo, href: `#${ancora(titulo)}` }));
 // Só existe a data do post: o schema a declara à meia-noite de Brasília, com fuso, sem mudar o dia.
 const dataHora = (x: Date) => `${x.toISOString().slice(0, 10)}T00:00:00-03:00`;
 const schema = [{
@@ -37,16 +51,90 @@ const schema = [{
 ---
 <Base titulo={d.titulo_seo ?? d.titulo} descricao={d.descricao} fechamento ogImagem={og} tipo="article" schema={schema}>
   <article class="wrap flex flex-col gap-6 pt-6 md:gap-8 md:pt-10">
-    <header class="mx-auto flex w-full max-w-[760px] flex-col gap-4">
-      <p class="text-[14px] text-mudo"><a href="/" class="-my-3 inline-block py-3 hover:text-tinta">Início</a> / <a href={rotas.blog} class="-my-3 inline-block py-3 hover:text-tinta">Blog</a></p>
-      {d.categorias.length > 0 && <p class="flex flex-wrap gap-2">{d.categorias.map((c) => <span class="badge">{c}</span>)}</p>}
-      <h1 class="h1-pag">{d.titulo}</h1>
-      <p class="text-[14.5px] text-mudo"><time datetime={d.data.toISOString().slice(0, 10)}>{dataBR(d.data)}</time> · {socio ? <a href={`${rotas.quemSomos}#${socio.id}`} class="underline underline-offset-2 hover:text-tinta">{socio.nome}</a> : d.autor} · {minutos(post.body)} min de leitura</p>
+    <header class:list={['post-hero relative isolate mx-auto flex min-h-[340px] w-full max-w-[1110px] flex-col justify-end overflow-hidden rounded-[28px] bg-areia-c p-6 md:min-h-[420px] md:p-10 lg:p-12', d.imagem && 'text-white']}>
+      {d.imagem && <>
+        <img src={d.imagem} srcset={capaPost(d.imagem)} sizes={LARGURAS_CAPA} alt={d.imagem_alt ?? ''} width="1600" height="900" class="post-hero-imagem absolute inset-0 -z-20 size-full object-cover" data-rolagem decoding="async" fetchpriority="high" />
+        <span class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(201,69,47,.96)_0%,rgba(255,101,88,.86)_40%,rgba(255,101,88,.32)_72%,rgba(242,180,92,.08)_100%)]" aria-hidden="true"></span>
+        <span class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[linear-gradient(0deg,rgba(126,42,31,.48),transparent)]" aria-hidden="true"></span>
+      </>}
+      <div class="relative flex max-w-[760px] flex-col gap-4 md:gap-5">
+        <p class:list={['text-[14px]', d.imagem ? 'text-white/75' : 'text-mudo']}><a href="/" class:list={['-my-3 inline-block py-3', d.imagem ? 'hover:text-white' : 'hover:text-tinta']}>Início</a> / <a href={rotas.blog} class:list={['-my-3 inline-block py-3', d.imagem ? 'hover:text-white' : 'hover:text-tinta']}>Blog</a></p>
+        {d.categorias.length > 0 && <p class="flex flex-wrap gap-2">{d.categorias.map((c) => <a href={`${rotas.blog}?categoria=${encodeURIComponent(c)}`} class:list={['badge hover:bg-tinta hover:text-white', d.imagem && '!bg-white/15 !text-white backdrop-blur-sm']}>{c}</a>)}</p>}
+        <h1 class="h1-pag max-w-[22ch] !font-bold">{d.titulo}</h1>
+        <p class:list={['text-[14.5px]', d.imagem ? 'text-white/80' : 'text-mudo']}><time datetime={d.data.toISOString().slice(0, 10)}>{dataBR(d.data)}</time> · {socio ? <a href={`${rotas.quemSomos}#${socio.id}`} class:list={['underline underline-offset-2', d.imagem ? 'hover:text-white' : 'hover:text-tinta']}>{socio.nome}</a> : d.autor} · {minutos(post.body)} min de leitura</p>
+      </div>
     </header>
-    {d.imagem && <img src={d.imagem} srcset={capaPost(d.imagem)} sizes={LARGURAS_CAPA} alt={d.imagem_alt ?? ''} width="1600" height="900" class="mx-auto aspect-[16/9] w-full max-w-[960px] rounded-[24px] object-cover" decoding="async" fetchpriority="high" />}
-    <div class="prosa mx-auto w-full max-w-[720px]"><Content /></div>
-    <p class="mx-auto w-full max-w-[720px]"><a href={rotas.blog} class="btn-l">← Voltar para o blog</a></p>
+    <div class="mx-auto grid w-full max-w-[1110px] gap-8 lg:grid-cols-[250px_minmax(0,820px)] lg:items-start lg:gap-10">
+      <aside class="order-2 flex flex-col gap-5 lg:order-1 lg:sticky lg:top-6" aria-label="Navegação do blog">
+        <form action={rotas.blog} method="get" class="flex flex-col gap-2">
+          <label for="busca-artigos" class="text-[14px] font-semibold">Pesquisar no blog</label>
+          <span class="relative">
+            <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mudo" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="busca-artigos" name="q" type="search" placeholder="Título ou tema" class="h-11 w-full rounded-[8px] border border-linha bg-white pl-10 pr-3 text-[14.5px] outline-none focus:border-coral focus:ring-2 focus:ring-coral/20" />
+          </span>
+        </form>
+        {sumario.length > 0 && <section class="border-t border-linha pt-5">
+          <h2 class="text-[16px] font-semibold">Neste artigo</h2>
+          <nav class="mt-3 flex flex-col gap-2.5" aria-label="Sumário do artigo">
+            {sumario.map((item) => <a href={item.href} class="text-[14px] leading-[1.45] text-texto hover:text-coral-d">{item.titulo}</a>)}
+          </nav>
+        </section>}
+        {tags.length > 0 && <section class="border-t border-linha pt-5">
+          <h2 class="text-[16px] font-semibold">Temas</h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {tags.map((tag, index) => <a href={`${rotas.blog}?categoria=${encodeURIComponent(tag)}`} class:list={['chip !px-3 !py-1.5 hover:bg-tinta hover:text-white', index % 3 === 0 ? 'text-[13px]' : 'text-[12px]']}>{tag}</a>)}
+          </div>
+        </section>}
+        {recentes.length > 0 && <section class="border-t border-linha pt-5">
+          <h2 class="text-[16px] font-semibold">Mais recentes</h2>
+          <div class="mt-3 flex flex-col gap-3">
+            {recentes.map((item) => <a href={`/${item.id}/`} class="group flex flex-col gap-1 border-b border-linha pb-3 last:border-0">
+              <span class="text-[13.5px] font-semibold leading-[1.35] group-hover:text-coral-d">{item.data.titulo}</span>
+              <time datetime={item.data.data.toISOString().slice(0, 10)} class="text-[12px] text-mudo">{dataBR(item.data.data)}</time>
+            </a>)}
+          </div>
+        </section>}
+        <section class="border-t border-linha pt-5">
+          <h2 class="text-[16px] font-semibold">Explore a Inner</h2>
+          <nav class="mt-3 flex flex-col gap-2.5" aria-label="Páginas relacionadas">
+            <a href={rotas.empresaTransition} class="text-[14px] text-texto hover:text-coral-d">Outplacement para empresas</a>
+            <a href={rotas.voceTransition} class="text-[14px] text-texto hover:text-coral-d">Transição e recolocação</a>
+            <a href={rotas.depoimentos} class="text-[14px] text-texto hover:text-coral-d">Depoimentos</a>
+            <a href={rotas.faq} class="text-[14px] text-texto hover:text-coral-d">Perguntas frequentes</a>
+            <a href={rotas.contato} class="text-[14px] text-texto hover:text-coral-d">Fale com um especialista</a>
+          </nav>
+        </section>
+      </aside>
+      <div class="order-1 min-w-0 lg:order-2">
+        <div class="prosa post-prosa w-full">
+          <Content />
+          {d.imagem && <figure class="post-imagem-interna" data-post-imagem-interna>
+            <img src={d.imagem} srcset={capaPost(d.imagem)} sizes="(min-width: 1024px) 390px, calc(100vw - 72px)" alt={d.imagem_alt ?? ''} width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption>{d.titulo}</figcaption>
+          </figure>}
+        </div>
+        <nav class="mt-10 grid gap-3 border-t border-linha pt-6 sm:grid-cols-2" aria-label="Navegação entre artigos">
+          {anterior
+            ? <a href={`/${anterior.id}/`} class="group flex flex-col gap-1 rounded-[8px] border border-linha bg-white p-4 hover:border-tinta">
+                <span class="text-[12px] font-semibold uppercase tracking-[.06em] text-mudo">← Anterior</span>
+                <span class="text-[15px] font-semibold leading-[1.4] group-hover:text-coral-d">{anterior.data.titulo}</span>
+              </a>
+            : <span />}
+          {proximo
+            ? <a href={`/${proximo.id}/`} class="group flex flex-col gap-1 rounded-[8px] border border-linha bg-white p-4 text-right hover:border-tinta sm:col-start-2">
+                <span class="text-[12px] font-semibold uppercase tracking-[.06em] text-mudo">Próximo →</span>
+                <span class="text-[15px] font-semibold leading-[1.4] group-hover:text-coral-d">{proximo.data.titulo}</span>
+              </a>
+            : <span />}
+        </nav>
+        <p class="mt-4"><a href={rotas.blog} class="btn-l">← Voltar para o blog</a></p>
+      </div>
+    </div>
   </article>
+  <template id="citacao-blog-decoracao">
+    <span class="socio-canto" aria-hidden="true"><Svg name="rosacea_coral" w={120} /></span>
+    <svg class="socio-aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M8,26 a8,8 0 1 1 8,-8 q0,12 -10.7,17.3 l-2,-2.7 q5.4,-3.5 6.2,-7.2 a8,8 0 0 1 -1.5,.6 z M32,26 a8,8 0 1 1 8,-8 q0,12 -10.7,17.3 l-2,-2.7 q5.4,-3.5 6.2,-7.2 a8,8 0 0 1 -1.5,.6 z" fill="currentColor"/></svg>
+  </template>
   {outros.length > 0 && (
     <section class="wrap flex flex-col gap-5" aria-labelledby="leia-tambem">
       <h2 id="leia-tambem" class="h2">Leia <strong>também</strong></h2>

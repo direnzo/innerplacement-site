@@ -8,7 +8,6 @@ import DepoDestaque from '../components/DepoDestaque.astro';
 import Acordeao from '../components/Acordeao.astro';
 import Numeros from '../components/Numeros.astro';
 import heroSvg from '../../imagens/inner-H01-hero-v4.svg?raw';
-import h06 from '../../imagens/inner-H06-capa-video-v2.svg?raw';
 import fBola from '../../imagens/inner-F01-bola-v1.svg?raw';
 import fSetas from '../../imagens/inner-F03-chevrons-v1.svg?raw';
 import fOval from '../../imagens/inner-F04-oval-v1.svg?raw';
@@ -18,7 +17,7 @@ import tProva from '../../imagens/inner-T-prova-v1.svg?raw';
 import tMetodo from '../../imagens/inner-T-metodo-v1.svg?raw';
 import ComIcone from '../components/ComIcone.astro';
 import { miolo } from '../lib/svg';
-import { depoimentos as D } from '../data/depoimentos';
+import { depoimentos as D, depoimentosHomeIds } from '../data/depoimentos';
 import { faqHome, faqSchema } from '../data/faq';
 import { rotas } from '../data/site';
 
@@ -96,10 +95,11 @@ const dimensoes = [
       </div>
       <a href={rotas.depoimentos} class="btn-l hidden md:inline-flex">Ver todos os depoimentos</a>
     </div>
-    <DepoDestaque d={D.gisele} capa={h06} inicial />
-    <div class="grid gap-3.5 md:grid-cols-2 md:gap-6">
-      <DepoCard d={D.gustavo} />
-      <DepoCard d={D.christian} />
+    <div data-depo-destaques>
+      {depoimentosHomeIds.map((id, index) => <DepoDestaque d={D[id]} inicial={index === 0} href={`${rotas.depoimentos}#depoimento-${id}`} />)}
+    </div>
+    <div class="grid gap-3.5 md:grid-cols-2 md:gap-6" data-carrossel data-depo-home-cards>
+      {depoimentosHomeIds.map((id, index) => <DepoCard d={D[id]} oculto={index === 0 || index > 2} href={`${rotas.depoimentos}#depoimento-${id}`} />)}
     </div>
     <Numeros />
     <Clientes />
