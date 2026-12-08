@@ -35,10 +35,15 @@ if (!CHAVE) {
 type UrlInfo = { Url: string; HttpStatus: number; LastCrawledDate: string; DiscoveryDate: string; IsPage: boolean };
 type Quota = { DailyQuota: number; MonthlyQuota: number };
 
+// Limite de chamadas: a API responde HTTP 400 com ThrottleHost ou ThrottleUser (não 429). Espera e repete.
+const ESPERAS_LIMITE = [15, 30, 60, 120]; // segundos
+const LIMITE = /Throttle(Host|User)/i;
+const esperar = (s: number) => new Promise((ok) => setTimeout(ok, s * 1000));
+
 // A API responde {"d": ...}; erro vem com ErrorCode e Message. A chave nunca entra na mensagem de erro.
 async function chamar<T>(metodo: string, params: Record<string, string> = {}, corpo?: unknown): Promise<T> {
   const url = `${API}/${metodo}?${new URLSearchParams({ ...params, apikey: CHAVE })}`;
-  for (let tentativa = 1; ; tentativa++) {
+  for (let tentativa = 1, limite = 0; ; ) {
     const r = await fetch(url, {
       method: corpo ? 'POST' : 'GET',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -46,7 +51,8 @@ async function chamar<T>(metodo: string, params: Record<string, string> = {}, co
     });
     const texto = await r.text();
     if (r.ok) return (JSON.parse(texto || '{"d":null}') as { d: T }).d;
-    if ((r.status === 429 || r.status >= 500) && tentativa < 3) { await new Promise((ok) => setTimeout(ok, 3000 * tentativa)); continue; }
+    if (LIMITE.test(texto) && limite < ESPERAS_LIMITE.length) { await esperar(ESPERAS_LIMITE[limite++]); continue; }
+    if ((r.status === 429 || r.status >= 500) && tentativa < 3) { await esperar(3 * tentativa++); continue; }
     let msg = texto.slice(0, 300);
     try { const j = JSON.parse(texto); msg = `${j.ErrorCode ?? ''} ${j.Message ?? msg}`.trim(); } catch { /* texto cru */ }
     throw new Error(`${metodo}: HTTP ${r.status} ${msg}`);
@@ -74,7 +80,10 @@ if (!paginas.length) throw new Error('Sitemap sem URLs do site.');
 
 type Linha = { url: string; situacao: string; rastreada?: Date; http?: number; enviar: boolean };
 const linhas: Linha[] = [];
+let bloqueado = false;
 for (const { url, lastmod } of paginas) {
+  // Se o limite não cedeu nem depois das esperas, não adianta insistir página por página.
+  if (bloqueado) { linhas.push({ url, situacao: 'erro: não consultada (limite de chamadas da API)', enviar: false }); continue; }
   try {
     const info = await chamar<UrlInfo | null>('GetUrlInfo', { siteUrl: SITE, url });
     const rastreada = data(info?.LastCrawledDate);
@@ -87,8 +96,9 @@ for (const { url, lastmod } of paginas) {
     // Chave inválida ou sem acesso ao site: não adianta seguir consultando.
     if (/HTTP (401|403)|ApiKey|NotAuthorized|UserNotAuthorized/i.test((e as Error).message)) throw e;
     linhas.push({ url, situacao: `erro na consulta: ${(e as Error).message}`, enviar: false });
+    bloqueado = LIMITE.test((e as Error).message);
   }
-  await new Promise((ok) => setTimeout(ok, 250)); // educado com a API
+  await esperar(1.5); // educado com a API
 }
 
 const erros = linhas.filter((l) => l.situacao.startsWith('erro'));
@@ -97,11 +107,13 @@ if (erros.length === linhas.length) throw new Error(`Nenhuma consulta deu certo.
 // Primeiro as nunca rastreadas, depois as que mudaram, depois o resto.
 const prioridade = (l: Linha) => (l.rastreada ? (l.situacao.startsWith('mudou') ? 2 : 1) : 0);
 const candidatas = linhas.filter((l) => l.enviar).sort((a, b) => prioridade(a) - prioridade(b));
-const quota = await chamar<Quota>('GetUrlSubmissionQuota', { siteUrl: SITE });
+// Bloqueada pelo limite, nem pergunta a cota: grava o relatório e não envia nada.
+const quota = bloqueado ? undefined : await chamar<Quota>('GetUrlSubmissionQuota', { siteUrl: SITE });
 const lote = candidatas.slice(0, Math.min(MAX, quota?.DailyQuota ?? 0)).map((l) => l.url);
 
 let resultado: string;
-if (!lote.length) resultado = candidatas.length ? 'Nada enviado: cota do dia zerada ou --max=0.' : 'Nada a enviar: todas as páginas do sitemap já foram rastreadas.';
+if (bloqueado) { resultado = 'Nada enviado: a API bloqueou por excesso de chamadas. Rode de novo mais tarde.'; process.exitCode = 1; }
+else if (!lote.length) resultado = candidatas.length ? 'Nada enviado: cota do dia zerada ou --max=0.' : 'Nada a enviar: todas as páginas do sitemap já foram rastreadas.';
 else if (SIMULAR) resultado = `Simulação: enviaria ${lote.length} URL(s).`;
 else {
   await chamar('SubmitUrlBatch', {}, { siteUrl: SITE, urlList: lote });
