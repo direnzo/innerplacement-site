@@ -17,6 +17,34 @@ O IndexNow já é automático: a cada publicação, `tools/publicar-producao.sh`
 mudaram (chave em `public/2235cbaab95c27f44fafdf9f58c50349.txt`). No painel, o histórico aparece em
 **IndexNow**.
 
+Situação em 08/12/2026: site verificado, sitemap lido com êxito, IndexNow ativo, home indexada. Os hubs e os
+cinco programas estavam "Descoberta, mas não rastreada" (o Bing conhecia, mas não buscava); pedido manual de
+indexação das 8 páginas principais feito nessa data. O próprio painel aponta o motivo: poucos links de sites com
+autoridade (ver a seção 3).
+
+### 1.1 Indexação semanal pela API (automática)
+
+O IndexNow avisa o que mudou, mas não insiste numa página que o Bing descobriu e não buscou. Para isso existe o
+workflow **Indexação no Bing** (`.github/workflows/bing-indexacao.yml`, toda segunda às 08:23): pela API do Bing
+Webmaster Tools, ele confere cada página do sitemap e pede indexação (`SubmitUrlBatch`) das que nunca foram
+rastreadas, das que responderam com erro e dos posts alterados depois do último rastreamento. No máximo 20 por
+semana, dentro da cota do dia. O relatório fica no resumo da execução, em Actions, e como artefato por 90 dias.
+
+Configuração (dono, uma vez):
+
+1. No Bing Webmaster Tools, **Configurações** (engrenagem) → **Acesso à API** → **Chave de API** → gerar.
+   A chave é da conta, não do site, e vale para todos os sites dela.
+2. No GitHub: **Settings → Secrets and variables → Actions → New repository secret**, nome
+   `BING_WEBMASTER_API_KEY`, valor = a chave. Ela não vai para o código nem passa pelo agente.
+3. Em **Actions → Indexação no Bing → Run workflow**, rodar uma vez com **Só conferir** marcado e ler o relatório.
+
+Manual, no terminal (a chave só na variável de ambiente, nunca num arquivo do repositório):
+`BING_WEBMASTER_API_KEY=… node --experimental-strip-types tools/bing/indexacao.mts --simular`
+(`--max=N` limita os pedidos; `--sitemap=dist/sitemap-0.xml` usa o sitemap do build local).
+
+A API diz se o Bing **rastreou** a página, não se ela entrou no índice. Para confirmar a indexação de uma página,
+use a **Inspeção de URL** no painel.
+
 ## 2. Chamado à hospedagem (dono)
 
 Texto para colar no suporte:

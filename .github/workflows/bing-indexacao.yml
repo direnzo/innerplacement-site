@@ -1,0 +1,63 @@
+# Indexação no Bing, semanal (o índice do Bing alimenta o ChatGPT e o Copilot).
+# Confere pela API do Bing Webmaster Tools se cada página do sitemap já foi rastreada e pede indexação das que
+# faltam ou mudaram depois do último rastreamento (tools/bing/indexacao.mts). O relatório aparece no resumo da
+# execução (Actions → "Indexação no Bing") e fica guardado como artefato por 90 dias.
+# Complementa o IndexNow, que já avisa as páginas alteradas a cada publicação (tools/publicar-producao.sh).
+#
+# Segredo do repositório (Settings → Secrets and variables → Actions):
+#   BING_WEBMASTER_API_KEY  chave da API, gerada pelo dono em Bing Webmaster Tools → Configurações → Acesso à API.
+# Sem o segredo o job para no início, sem chamar a API.
+name: Indexação no Bing
+
+'on':
+  schedule:
+    - cron: '23 11 * * 1'   # segunda, 08:23 em Brasília, depois da auditoria GEO das 10:00 UTC
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: 'Só conferir, sem pedir indexação'
+        type: boolean
+        default: false
+      max:
+        description: 'Máximo de pedidos nesta execução'
+        type: number
+        default: 20
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bing-indexacao
+  cancel-in-progress: false
+
+jobs:
+  indexar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Conferir e pedir indexação
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          SIMULAR: ${{ inputs.simular && '--simular' || '' }}
+          MAX: ${{ inputs.max || 20 }}
+        # O sitemap vem pelo curl, que o servidor já aceita na publicação (o ModSecurity recusa alguns User-Agents).
+        run: |
+          if [ -z "$BING_WEBMASTER_API_KEY" ]; then echo "::error::Falta o segredo BING_WEBMASTER_API_KEY."; exit 1; fi
+          curl -fsS --max-time 30 https://innerplacement.com.br/sitemap-0.xml -o sitemap.xml
+          node --experimental-strip-types --no-warnings tools/bing/indexacao.mts \
+            --sitemap=sitemap.xml $SIMULAR --max="$MAX" --saida=artefatos-bing/relatorio.md
+
+      - name: Guardar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bing-indexacao-${{ github.run_id }}
+          path: artefatos-bing/
+          if-no-files-found: ignore
+          retention-days: 90
