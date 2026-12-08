@@ -83,7 +83,7 @@ export default defineConfig({
   // noindex (a página de confirmação do formulário, sem conteúdo para indexar).
   integrations: [
     sitemap({
-      filter: (url) => !/\/(obrigado|whatsapp)\/$/.test(url),
+      filter: (url) => !/\/(obrigado|whatsapp|busca)\/$/.test(url),
       serialize: (item) => ({ ...item, ...(lastmod[new URL(item.url).pathname] && { lastmod: lastmod[new URL(item.url).pathname] }) }),
     }),
     miniaturas(),

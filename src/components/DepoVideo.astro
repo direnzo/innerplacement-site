@@ -3,6 +3,7 @@ import Svg from './Svg.astro';
 import type { Depoimento } from '../data/depoimentos';
 import { assinatura, idYoutube } from '../data/depoimentos';
 import { miolo } from '../lib/svg';
+import videos from '../data/videos.json';
 import moldura from '../../imagens/inner-H06-moldura-video-v1.svg?raw';
 // Com link do YouTube (d.videoUrl): a miniatura do vídeo com a moldura coral por cima (H06-sobre) e o play;
 // ao clicar, o vídeo carrega ali mesmo, pelo youtube-nocookie (script em app.ts, [data-yt]). Antes do clique
@@ -11,6 +12,14 @@ import moldura from '../../imagens/inner-H06-moldura-video-v1.svg?raw';
 interface Props { d: Depoimento; grande?: boolean; lado?: boolean; capa?: string; href?: string }
 const { d, grande = false, lado = true, capa, href } = Astro.props;
 const yt = idYoutube(d.videoUrl);
+// VideoObject só com dados reais do YouTube (data/videos.json); vídeo sem registro sai sem schema e o build avisa.
+const dados = yt ? (videos as Record<string, { titulo: string; publicado: string; duracao: string }>)[yt] : undefined;
+if (yt && !dados) console.warn(`[videos] ${yt} (${d.nome}) sem registro em src/data/videos.json: sem VideoObject`);
+const schemaVideo = dados && {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: dados.titulo, description: dados.titulo,
+  thumbnailUrl: `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`, uploadDate: dados.publicado, duration: dados.duracao,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${yt}`,
+};
 const caixa = 'relative flex min-h-[200px] w-full items-center justify-center overflow-hidden bg-areia-c md:min-h-[260px]';
 ---
 <article id={href ? undefined : `depoimento-${d.id}`} class:list={['depo-video-card', lado ? 'grid md:grid-cols-2' : '']}>
@@ -30,6 +39,7 @@ const caixa = 'relative flex min-h-[200px] w-full items-center justify-center ov
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
         </span>
       </div>}
+  {schemaVideo && <script type="application/ld+json" set:html={JSON.stringify(schemaVideo).replace(/</g, '\\u003c')} />}
   <figure class:list={['depo-video-conteudo', grande && 'depo-video-destaque']}>
     <span class="dc-canto" aria-hidden="true"><Svg name="rosacea_coral" w={150} /></span>
     <svg class="dc-aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M8,26 a8,8 0 1 1 8,-8 q0,12 -10.7,17.3 l-2,-2.7 q5.4,-3.5 6.2,-7.2 a8,8 0 0 1 -1.5,.6 z M32,26 a8,8 0 1 1 8,-8 q0,12 -10.7,17.3 l-2,-2.7 q5.4,-3.5 6.2,-7.2 a8,8 0 0 1 -1.5,.6 z" fill="currentColor"/></svg>
