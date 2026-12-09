@@ -1,0 +1,53 @@
+# Traz para o blog, como rascunho, os artigos novos da página da Inner no LinkedIn (tools/linkedin/).
+# Roda todo dia e pode ser disparada à mão em Actions → "Importar artigos do LinkedIn" → Run workflow.
+# O commit é feito com o GITHUB_TOKEN, que não dispara "Publicar site": o rascunho aparece no /admin e o
+# site só muda quando alguém publicar. Execução vermelha = LinkedIn bloqueou ou mudou a página.
+name: Importar artigos do LinkedIn
+
+on:
+  schedule:
+    - cron: '17 11 * * *'   # 08:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: importar-linkedin
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Procurar e importar
+        id: importar
+        continue-on-error: true
+        run: node tools/linkedin/novos-artigos.mjs
+
+      - name: Conferir que o site ainda compila
+        run: npm run build
+
+      - name: Gravar os rascunhos
+        run: |
+          git add src/content/blog public/blog/imagens tools/linkedin/importados.json
+          if git diff --cached --quiet; then echo 'Nada novo.'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'content: rascunho importado do LinkedIn'
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Sinalizar falha na importação
+        if: steps.importar.outcome == 'failure'
+        run: exit 1
