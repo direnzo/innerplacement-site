@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import IconeZap from '../components/IconeZap.astro';
+import { CTA, WHATSAPP_URL, rotas } from '../data/site';
+import { publicados, miniaturas, dataBR } from '../lib/blog';
+// Destino do "link na bio" do Instagram: atalhos do site e os artigos mais recentes (atualiza a cada build).
+// Fora da busca (noindex e fora do sitemap). Na bio usar
+// https://innerplacement.com.br/links/?utm_source=instagram&utm_medium=social&utm_campaign=bio
+// Os links daqui não levam UTM: em link interno ela apagaria a origem "instagram" no Analytics.
+const posts = (await publicados()).slice(0, 4);
+const atalhos = [
+  { nome: 'Para você', href: rotas.paraVoce },
+  { nome: 'Para sua empresa', href: rotas.paraEmpresa },
+  { nome: 'Depoimentos', href: rotas.depoimentos },
+  { nome: 'Faça o download do e-book', href: '/e-book/' },
+];
+---
+<Base titulo="Links" descricao="Atalhos e artigos recentes da Inner Placement.">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="bloco bg-areia-c">
+    <div class="wrap py-10 md:py-16">
+      <div class="mx-auto flex max-w-md flex-col gap-3">
+        <h1 class="mb-4 text-center text-[28px] font-bold leading-tight text-balance">Todo movimento de carreira começa com uma conversa.</h1>
+        <a href={rotas.contato} class="btn w-full justify-center">{CTA}</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" data-wa-local="links" class="btn-l w-full justify-center"><IconeZap />Chamar no WhatsApp</a>
+        {atalhos.map((a) => <a href={a.href} class="btn-l w-full justify-center">{a.nome}</a>)}
+
+        <h2 class="mt-8 text-center text-[20px] font-bold">Artigos recentes</h2>
+        <ul class="flex flex-col gap-3">
+          {posts.map((p) => (
+            <li>
+              <a href={`/${p.id}/`} class="flex items-center gap-4 rounded-2xl bg-white p-3 hover:shadow-md">
+                {p.data.imagem && <img src={p.data.imagem} srcset={miniaturas(p.data.imagem)} sizes="96px" alt="" width="96" height="72" loading="lazy" class="h-[72px] w-24 shrink-0 rounded-xl object-cover" />}
+                <span class="min-w-0">
+                  <span class="block text-[15px] font-semibold leading-snug">{p.data.titulo}</span>
+                  <span class="mt-1 block text-[13px] opacity-70">{dataBR(p.data.data)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={rotas.blog} class="mt-2 text-center font-semibold underline">Ver o blog</a>
+      </div>
+    </div>
+  </section>
+</Base>
