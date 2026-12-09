@@ -37,6 +37,10 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
 - Cada commit na `main` publica o site, na raiz do domínio, pelo GitHub Actions (chave dedicada sem senha, só nos
   segredos do GitHub e no cPanel; o dono a cria — ela nunca passa pelo agente).
 
+- **LinkedIn → blog** (desde 08/12/2026, decisão do dono: as redes são a origem principal): a Action
+  "Importar artigos do LinkedIn" roda todo dia e grava artigos novos como `rascunho: true`
+  (`tools/linkedin/`). Esse commit não publica o site. Só artigos entram; posts curtos, não.
+
 ## LGPD, cookies e analytics
 
 - Desde 02/10/2026 o site tem aviso de cookies por categoria (`CookieConsent.astro`) e o Gerenciador de
