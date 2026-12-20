@@ -15,7 +15,7 @@ import fSetas from '../../imagens/inner-F03-chevrons-v1.svg?raw';
 import fOval from '../../imagens/inner-F04-oval-v1.svg?raw';
 import type { Depoimento } from '../data/depoimentos';
 import { datasDaPagina } from '../lib/datas';
-import { EMAIL, WHATSAPP_URL, GTM_ID, enderecos, redes, WIKIDATA } from '../data/site';
+import { EMAIL, WHATSAPP_URL, GTM_ID, enderecos, redes } from '../data/site';
 // fundo: formas da marca flutuando nas bordas de todas as páginas (pedido do dono, 01/10); a home desliga
 // (fundo={false}) porque tem as suas, posicionadas à mão no bloco 2.
 // ogImagem: caminho de uma imagem de compartilhamento própria (posts do blog: a capa). tipo: og:type.
@@ -45,7 +45,7 @@ const telefone = `+${WHATSAPP_URL.replace(/\D/g, '')}`;
 const org = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner Placement', alternateName: 'InnerPlacement',
   url: 'https://innerplacement.com.br/', logo: 'https://innerplacement.com.br/logo.svg', image: 'https://innerplacement.com.br/og/inicio.jpg',
-  sameAs: [...redes.map((r) => r.href), WIKIDATA], email: EMAIL, telephone: telefone,
+  sameAs: redes.map((r) => r.href), email: EMAIL, telephone: telefone,
   knowsAbout: ['outplacement executivo', 'transição de carreira executiva', 'recolocação profissional executiva', 'desenvolvimento de executivos', 'desenvolvimento de lideranças'],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: EMAIL, telephone: telefone, url: 'https://innerplacement.com.br/contato/', areaServed: 'BR', availableLanguage: 'pt-BR' }],
   areaServed: 'BR', address: endereco(matriz),

@@ -51,15 +51,15 @@ import { rotas } from '../data/site';
       <div id="cookies-detalhes" x-show="detalhes" x-cloak x-transition.opacity.duration.150ms class="flex flex-col gap-4 border-t border-white/15 pt-4">
         <div class="grid gap-3.5 md:grid-cols-3 md:gap-6">
           <div class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
-            <input type="checkbox" checked disabled aria-label="Necessários, sempre ativos" class="mt-0.5 size-4 shrink-0 accent-coral opacity-70" />
+            <input type="checkbox" autocomplete="off" checked disabled aria-label="Necessários, sempre ativos" class="mt-0.5 size-4 shrink-0 accent-coral opacity-70" />
             <span><b class="block text-white">Necessários</b>Fazem o site funcionar, inclusive lembrar esta escolha. Sempre ativos.</span>
           </div>
           <label for="cookies-estatisticas" class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
-            <input id="cookies-estatisticas" type="checkbox" x-model="estatisticas" class="mt-0.5 size-4 shrink-0 accent-coral" />
+            <input id="cookies-estatisticas" type="checkbox" autocomplete="off" x-model="estatisticas" class="mt-0.5 size-4 shrink-0 accent-coral" />
             <span><b class="block text-white">Estatísticas</b>Ajudam a entender como o site é usado, de forma agregada.</span>
           </label>
           <label for="cookies-marketing" class="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-white/80">
-            <input id="cookies-marketing" type="checkbox" x-model="marketing" class="mt-0.5 size-4 shrink-0 accent-coral" />
+            <input id="cookies-marketing" type="checkbox" autocomplete="off" x-model="marketing" class="mt-0.5 size-4 shrink-0 accent-coral" />
             <span><b class="block text-white">Marketing</b>Medem a origem de quem chega pelo site, para campanhas.</span>
           </label>
         </div>

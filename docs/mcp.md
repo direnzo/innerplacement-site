@@ -6,7 +6,8 @@ conteúdo que o site já publica, por MCP. Não grava nada, não recebe dados pe
 | Endereço | O que é |
 | --- | --- |
 | `https://innerplacement.com.br/mcp` | Endpoint MCP (Streamable HTTP, só POST, resposta JSON, sem sessão) |
-| `/mcp/server-card` e `/.well-known/mcp.json` | Server Card (mesmo arquivo, `application/mcp-server-card+json`) |
+| `/mcp/server-card`, `/.well-known/mcp.json` e `/.well-known/mcp/server-card.json` | Server Card (mesmo arquivo, `application/mcp-server-card+json`) |
+| `/.well-known/api-catalog` | Catálogo de APIs (RFC 9727, `application/linkset+json`) apontando para o MCP |
 | `/.well-known/ai-catalog.json` | AI Catalog que anuncia o Server Card (descoberta por domínio) |
 
 Arquivos: `public/mcp.php` (servidor), `public/.well-known/mcp.json` e `ai-catalog.json`, regras no `public/.htaccess`.
