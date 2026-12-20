@@ -1,7 +1,8 @@
 # Traz para o blog, como rascunho, os artigos novos da página da Inner no LinkedIn (tools/linkedin/).
 # Roda todo dia e pode ser disparada à mão em Actions → "Importar artigos do LinkedIn" → Run workflow.
 # O commit é feito com o GITHUB_TOKEN, que não dispara "Publicar site": o rascunho aparece no /admin e o
-# site só muda quando alguém publicar. Execução vermelha = LinkedIn bloqueou ou mudou a página.
+# site só muda quando alguém publicar. Execução vermelha = LinkedIn bloqueou a leitura (erro HTTP ou
+# desvio para login) ou um artigo falhou na importação. Dia sem artigo novo termina verde.
 name: Importar artigos do LinkedIn
 
 on:
