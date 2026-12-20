@@ -20,6 +20,11 @@ import { miolo } from '../lib/svg';
 import { depoimentos as D, depoimentosHomeIds } from '../data/depoimentos';
 import { faqHome, faqSchema } from '../data/faq';
 import { rotas } from '../data/site';
+import AvisoRecesso from '../components/AvisoRecesso.astro';
+import { recessoAtivo } from '../lib/recesso';
+
+// Com o aviso de recesso no topo, o hero perde o respiro superior grande (o aviso já faz esse papel).
+const comAviso = recessoAtivo();
 
 // Painel do hero: H-01 aprovada (SVG gerado por tools/ilustracao/hero.mts), inline.
 const painel = miolo(heroSvg);
@@ -43,9 +48,11 @@ const dimensoes = [
        disso, no canto superior direito. O painel H-01 (heroSvg/painel) fica preservado no código para uso
        futuro, sem renderizar. */}
   {/* -z-10: a rosácea transborda para baixo e continua por trás dos cards de Caminhos, sem corte reto. */}
+  <AvisoRecesso />
+
   <section class="relative -z-10">
     <Svg name="rosacea_coral" w={560} class="pointer-events-none absolute -right-[84px] -top-[84px] -z-10 h-auto w-[300px] opacity-[.45] lg:right-0 lg:top-1/2 lg:w-[clamp(680px,58vw,1120px)] lg:translate-x-[15%] lg:-translate-y-1/2 lg:opacity-[.24]" />
-    <div class="wrap flex flex-col items-center gap-4 pb-12 pt-[92px] text-center md:gap-5 md:pb-16 lg:items-start lg:py-20 lg:pr-[min(36%,400px)] lg:text-left [&_.badge]:self-center">
+    <div class:list={["wrap flex flex-col items-center gap-4 pb-12 text-center md:gap-5 md:pb-16 lg:items-start lg:pb-20 lg:pr-[min(36%,400px)] lg:text-left [&_.badge]:self-center", comAviso ? "pt-6 lg:pt-10" : "pt-[92px] lg:pt-20"]}>
       <h1 class="h1-hero max-w-[24ch] text-[30px] md:text-[38px] lg:text-[46px] lg:leading-[1.12]">Momentos decisivos da trajetória executiva <strong>exigem clareza, contexto e precisão.</strong></h1>
       <p class="lead mx-auto max-w-[62ch] text-center text-[16.5px] md:text-[19px] lg:mx-0 lg:text-left">A Inner Placement é uma consultoria que apoia executivos e empresas quando uma trajetória precisa avançar, ajustar-se ou fazer uma transição, com método, leitura cuidadosa e acompanhamento individual.</p>
     </div>
