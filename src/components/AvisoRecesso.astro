@@ -14,15 +14,20 @@ import { RECESSO_ATE, recessoAtivo } from '../lib/recesso';
 ---
 {/* Sem h2/h3: o aviso vem antes do h1 da página e não deve entrar na hierarquia de títulos. */}
 {recessoAtivo() && (
-  <section data-exibir-ate={RECESSO_ATE} aria-labelledby="festas-titulo" class="wrap pt-4 md:pt-6">
-    <div class="rounded-[28px] bg-[radial-gradient(120%_140%_at_0%_100%,var(--color-coral-c)_0%,#fff_60%)] ring-1 ring-linha">
-      {/* Até 1024 px: árvore flutuando à direita, com o texto contornando, e o recesso embaixo. A partir de 1024 px,
-           grade árvore | texto | recesso (na grade o float é ignorado). A árvore fica no fluxo, inteira, nunca
-           recortada, e é WebP com transparência real (sem fundo branco em nenhum tema). */}
-      <div class="p-6 md:p-8 lg:grid lg:grid-cols-[auto_1fr_340px] lg:items-center lg:gap-x-10 lg:p-10 lg:[grid-template-areas:'arvore_texto_cartao']">
-        <Image src={arvore} alt="" widths={[180, 360]} quality={60} sizes="(min-width: 1024px) 180px, (min-width: 768px) 120px, 96px" loading="eager" fetchpriority="high"
-          class="pointer-events-none float-right mb-2 ml-3 h-auto w-[78px] [grid-area:arvore] sm:w-[96px] md:ml-6 md:w-[120px] lg:float-none lg:m-0 lg:w-[180px]" />
+  <section data-exibir-ate={RECESSO_ATE} aria-labelledby="festas-titulo" class="wrap pt-10 md:pt-12 lg:pt-14">
+    <div class="relative rounded-[28px] bg-[radial-gradient(120%_140%_at_100%_0%,var(--color-coral-c)_0%,#fff_60%)] ring-1 ring-linha">
+      {/* Árvore inteira: no cartão original algumas voltas saíam pela borda esquerda da arte; elas foram fechadas
+           no mesmo traço e cor, e a fita longa da base corre para a direita e some aos poucos.
+           A camada recorta só esquerda, direita e base, com os cantos arredondados; por cima a estrela passa da
+           borda (o pt da section abre espaço). Até 1024 px a árvore ocupa uma faixa no topo do cartão; a partir
+           de 1024 px, a altura toda à esquerda (a coluna 'arvore' da grade reserva o espaço).
+           WebP com transparência real, sem fundo branco em nenhum tema. */}
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 [clip-path:inset(-56px_0_0_0_round_28px)]">
+        <Image src={arvore} alt="" widths={[240, 480, 720]} quality={70} sizes="(min-width: 1024px) 360px, (min-width: 768px) 260px, 200px" loading="eager" fetchpriority="high"
+          class="absolute -top-6 left-3 h-[200px] w-auto max-w-none md:-top-8 md:left-5 md:h-[260px] lg:top-auto lg:bottom-2 lg:left-6 lg:h-[calc(100%+32px)]" />
+      </div>
 
+      <div class="relative pt-[176px] px-6 pb-6 md:px-8 md:pb-8 md:pt-[232px] lg:grid lg:grid-cols-[210px_1fr_340px] lg:items-center lg:gap-x-10 lg:p-10 lg:pb-16 lg:[grid-template-areas:'arvore_texto_cartao']">
         <div class="max-w-[34rem] [grid-area:texto] [&>*+*]:mt-3">
           <p class="text-[18px] font-semibold italic text-coral-d md:text-[20px]">Boas festas</p>
           <p id="festas-titulo" class="text-[24px] font-semibold leading-[1.15] tracking-[-0.015em] text-tinta md:text-[30px]">
