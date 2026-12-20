@@ -1,7 +1,8 @@
 // Procura na página pública da Inner no LinkedIn artigos ainda não importados e cria os rascunhos.
 // Uso: node tools/linkedin/novos-artigos.mjs
 // importados.json guarda o que já veio, para um rascunho apagado pelo painel não voltar.
-// Sai com erro se a página não trouxer nenhum artigo (bloqueio ou mudança do LinkedIn).
+// Sai com erro só em bloqueio (HTTP de erro ou desvio para login). Página sem artigo visível é normal:
+// a Inner não publica todo dia e, sem login, o LinkedIn mostra só as publicações mais recentes.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -10,9 +11,15 @@ const AQUI = new URL('./', import.meta.url).pathname;
 const ESTADO = `${AQUI}importados.json`;
 
 const r = await fetch(PAGINA, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-const html = r.ok ? await r.text() : '';
+if (!r.ok || /authwall|\/login|checkpoint/.test(r.url)) {
+  throw new Error(`LinkedIn bloqueou a leitura da página (HTTP ${r.status}, ${r.url}).`);
+}
+const html = await r.text();
 const artigos = [...new Set(html.match(/https:\/\/[a-z.]*linkedin\.com\/pulse\/[^"?& <]+/g) ?? [])];
-if (!artigos.length) throw new Error(`Nenhum artigo na página da empresa (HTTP ${r.status}).`);
+if (!artigos.length) {
+  console.log('Nenhum artigo entre as publicações visíveis da página. Nada novo.');
+  process.exit(0);
+}
 
 const importados = JSON.parse(readFileSync(ESTADO, 'utf8'));
 // Compara só o caminho: o mesmo artigo pode vir como pt.linkedin.com ou www.linkedin.com.
