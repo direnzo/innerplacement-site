@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "br.com.innerplacement/site",
+  "version": "1.0.0",
+  "title": "Inner Placement",
+  "description": "Consulta, só de leitura, aos programas, perguntas frequentes, blog e contatos da Inner Placement.",
+  "websiteUrl": "https://innerplacement.com.br/",
+  "icons": [{ "src": "https://innerplacement.com.br/favicon.svg", "mimeType": "image/svg+xml" }],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://innerplacement.com.br/mcp",
+      "supportedProtocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ]
+}

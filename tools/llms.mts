@@ -5,7 +5,7 @@
 // Manual: node --experimental-strip-types tools/llms.mts dist/ (depois de npm run build).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { CTA, WHATSAPP_URL, EMAIL, redes } from '../src/data/site.ts';
+import { CTA, WHATSAPP_URL, EMAIL, redes, enderecos } from '../src/data/site.ts';
 import { secoesFaq } from '../src/data/faq.ts';
 
 const RAIZ = new URL('../', import.meta.url).pathname;
@@ -84,6 +84,7 @@ const indice = [
   '',
   contato,
   perfis,
+  `Servidor MCP (só leitura, Streamable HTTP): ${SITE}/mcp · Server Card: ${SITE}/mcp/server-card`,
   '',
   '## Páginas',
   ...info.map((p) => `- [${p.nome}](${SITE}${p.rota}): ${p.descricao}`),
@@ -120,3 +121,32 @@ writeFileSync(`${SAIDA}llms.txt`, indice);
 writeFileSync(`${SAIDA}llms-full.txt`, completo);
 console.log(`llms.txt ${(Buffer.byteLength(indice) / 1024).toFixed(1)} KB · ${info.length} páginas`);
 console.log(`llms-full.txt ${(Buffer.byteLength(completo) / 1024).toFixed(1)} KB · ${secoesFaq.flatMap((s) => s.grupos).reduce((n, g) => n + g.perguntas.length, 0)} perguntas · ${posts.length} posts`);
+
+// Dados do servidor MCP de leitura (public/mcp.php): o mesmo conteúdo publicado, em JSON, gravado no build.
+// Nada aqui é texto novo: tudo sai das páginas publicadas, de src/data/ e do blog.
+const publicoDe = (rota: string) => (rota.startsWith('/para-sua-empresa/') ? 'empresa' : 'profissional');
+const dadosMcp = {
+  gerado: new Date().toISOString(),
+  site: SITE,
+  descricao: home.descricao,
+  programas: servicos.map((r) => {
+    const p = porRota(r);
+    return { nome: p.nome, publico: publicoDe(r), url: `${SITE}${r}`, titulo: p.titulo, descricao: p.descricao, conteudo: corpoDe(r) };
+  }),
+  visoesGerais: ['/para-sua-empresa/', '/para-voce/'].map((r) => {
+    const p = porRota(r);
+    return { nome: p.nome, publico: publicoDe(r), url: `${SITE}${r}`, descricao: p.descricao, conteudo: corpoDe(r) };
+  }),
+  perguntas: secoesFaq.flatMap((s) => s.grupos.flatMap((g) => g.perguntas).map((p) => ({ secao: s.titulo, pergunta: p.q, resposta: p.a }))),
+  artigos: posts.map((p) => ({ titulo: p.titulo, descricao: p.descricao, data: p.data, url: `${SITE}/${p.slug}/` })),
+  quemSomos: { url: `${SITE}/quem-somos/`, descricao: porRota('/quem-somos/').descricao, conteudo: corpoDe('/quem-somos/') },
+  manifesto: { url: `${SITE}/manifesto/`, descricao: porRota('/manifesto/').descricao, conteudo: corpoDe('/manifesto/') },
+  contato: {
+    pagina: `${SITE}/contato/`, chamada: CTA, email: EMAIL, whatsapp: WHATSAPP_URL,
+    enderecos: enderecos.map((e) => ({ cidade: e.cidade, uf: e.uf, endereco: `${e.rua}, ${e.bairro}`, cep: e.cep })),
+    redes: redes.map((r) => ({ nome: r.nome, url: r.href })),
+  },
+};
+const jsonMcp = JSON.stringify(dadosMcp);
+writeFileSync(`${SAIDA}mcp-dados.json`, jsonMcp);
+console.log(`mcp-dados.json ${(Buffer.byteLength(jsonMcp) / 1024).toFixed(1)} KB · ${dadosMcp.programas.length} programas · ${dadosMcp.perguntas.length} perguntas · ${dadosMcp.artigos.length} artigos`);
