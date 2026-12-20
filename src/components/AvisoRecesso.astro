@@ -14,16 +14,17 @@ import { RECESSO_ATE, recessoAtivo } from '../lib/recesso';
 ---
 {/* Sem h2/h3: o aviso vem antes do h1 da página e não deve entrar na hierarquia de títulos. */}
 {recessoAtivo() && (
-  <section data-exibir-ate={RECESSO_ATE} aria-labelledby="festas-titulo" class="wrap pt-4 md:pt-6">
+  <section data-exibir-ate={RECESSO_ATE} aria-labelledby="festas-titulo" class="wrap pt-10 md:pt-12 lg:pt-14">
     <div class="rounded-[28px] bg-[radial-gradient(120%_140%_at_0%_100%,var(--color-coral-c)_0%,#fff_60%)] ring-1 ring-linha">
-      {/* Até 1024 px: árvore flutuando à direita, com o texto contornando, e o recesso embaixo. A partir de 1024 px,
-           grade árvore | texto | recesso (na grade o float é ignorado). A árvore fica no fluxo, inteira, nunca
-           recortada, e é WebP com transparência real (sem fundo branco em nenhum tema). */}
-      <div class="p-6 md:p-8 lg:grid lg:grid-cols-[auto_1fr_340px] lg:items-center lg:gap-x-10 lg:p-10 lg:[grid-template-areas:'arvore_texto_cartao']">
-        <Image src={arvore} alt="" widths={[180, 360]} quality={60} sizes="(min-width: 1024px) 180px, (min-width: 768px) 120px, 96px" loading="eager" fetchpriority="high"
-          class="pointer-events-none float-right mb-2 ml-3 h-auto w-[78px] [grid-area:arvore] sm:w-[96px] md:ml-6 md:w-[120px] lg:float-none lg:m-0 lg:w-[180px]" />
+      {/* A árvore flutua por cima do cartão e passa da borda (nada a recorta): até 1024 px, no canto superior
+           direito, saindo pelo topo; a partir de 1024 px, à esquerda, 40 px mais alta e mais baixa que o cartão
+           (a coluna 'arvore' da grade só reserva o espaço). O pt da section abre lugar para a ponta de cima.
+           WebP com transparência real (sem fundo branco em nenhum tema); as pontas das fitas somem aos poucos. */}
+      <div class="relative p-6 md:p-8 lg:grid lg:grid-cols-[170px_1fr_340px] lg:items-center lg:gap-x-10 lg:p-10 lg:[grid-template-areas:'arvore_texto_cartao']">
+        <Image src={arvore} alt="" widths={[200, 400]} quality={60} sizes="(min-width: 1024px) 200px, (min-width: 768px) 140px, 110px" loading="eager" fetchpriority="high"
+          class="pointer-events-none absolute -top-7 right-3 z-10 h-auto w-[96px] sm:w-[110px] md:-top-9 md:right-6 md:w-[140px] lg:-top-10 lg:left-8 lg:right-auto lg:h-[calc(100%+80px)] lg:w-auto" />
 
-        <div class="max-w-[34rem] [grid-area:texto] [&>*+*]:mt-3">
+        <div class="max-w-[34rem] [grid-area:texto] [&>*+*]:mt-3 [&>:nth-child(-n+2)]:pr-[96px] sm:[&>:nth-child(-n+2)]:pr-[112px] md:[&>*]:pr-[150px] md:[&>:nth-child(-n+2)]:pr-[150px] lg:[&>*]:pr-0 lg:[&>:nth-child(-n+2)]:pr-0">
           <p class="text-[18px] font-semibold italic text-coral-d md:text-[20px]">Boas festas</p>
           <p id="festas-titulo" class="text-[24px] font-semibold leading-[1.15] tracking-[-0.015em] text-tinta md:text-[30px]">
             E que <span class="text-coral-d">2027</span> abra espaço para novas ideias, escolhas próprias e bons começos.
