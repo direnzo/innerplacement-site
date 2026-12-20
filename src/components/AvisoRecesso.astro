@@ -1,0 +1,45 @@
+---
+// Aviso sazonal de recesso de fim de ano + boas festas, no topo da home (pedido do dono, 20/12/2026).
+// Texto literal dos dois cartões aprovados pela Inner (recesso e boas festas de 2026).
+//
+// Saída automática em dois níveis, sem script embutido (a CSP não aceita):
+// 1. No build: depois de RECESSO_ATE (src/lib/recesso.ts), o componente não renderiza nada. Qualquer commit na main
+//    (inclusive pelo painel /admin) ou "Publicar site" à mão no Actions já tira o bloco do HTML.
+// 2. No navegador: src/scripts/app.ts remove os elementos com [data-exibir-ate] vencidos, para o caso
+//    de não haver nenhuma publicação depois da data.
+// Para o próximo ano: trocar a data em src/lib/recesso.ts e as datas e o ano no texto abaixo.
+import { Image } from 'astro:assets';
+import arvore from '../assets/festas/arvore-boas-festas.webp';
+import { RECESSO_ATE, recessoAtivo } from '../lib/recesso';
+---
+{/* Sem h2/h3: o aviso vem antes do h1 da página e não deve entrar na hierarquia de títulos. */}
+{recessoAtivo() && (
+  <section data-exibir-ate={RECESSO_ATE} aria-labelledby="festas-titulo" class="wrap pt-4 md:pt-6">
+    <div class="relative isolate overflow-hidden rounded-[28px] bg-[radial-gradient(120%_140%_at_0%_100%,var(--color-coral-c)_0%,#fff_60%)] ring-1 ring-linha">
+      <Image src={arvore} alt="" widths={[240, 480]} sizes="(min-width: 1024px) 240px, 150px" loading="eager" fetchpriority="high"
+        class="pointer-events-none absolute -right-8 -top-2 -z-10 h-auto w-[150px] mix-blend-multiply md:-right-4 md:w-[190px] lg:-left-2 lg:right-auto lg:top-1/2 lg:w-[240px] lg:-translate-y-1/2" />
+
+      <div class="flex flex-col gap-6 p-6 md:p-8 lg:flex-row lg:items-center lg:gap-10 lg:py-10 lg:pl-[250px] lg:pr-10">
+        <div class="flex max-w-[34rem] flex-col gap-3 pr-24 md:pr-36 lg:pr-0">
+          <p class="text-[18px] font-semibold italic text-coral-d md:text-[20px]">Boas festas</p>
+          <p id="festas-titulo" class="text-[24px] font-semibold leading-[1.15] tracking-[-0.015em] text-tinta md:text-[30px]">
+            E que <span class="text-coral-d">2027</span> abra espaço para novas ideias, escolhas próprias e bons começos.
+          </p>
+          <p class="text-[15.5px] leading-[1.55] text-texto md:text-[17px]">Que o período de festas traga uma pausa para estar presente, celebrar o que importa e recuperar o fôlego.</p>
+        </div>
+
+        <div class="flex shrink-0 flex-col items-center gap-4 rounded-[20px] bg-areia-c p-6 text-center lg:ml-auto lg:w-[340px]">
+          <p class="text-[19px] font-semibold text-tinta md:text-[21px]">Recesso de fim de ano</p>
+          <p class="flex flex-col items-center gap-3">
+            <span class="sr-only">A Inner Placement estará em recesso de</span>
+            <span class="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-coral px-6 py-3 text-[22px] font-semibold text-tinta md:text-[24px]">
+              <svg viewBox="0 0 24 24" class="size-[1em]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <span><time datetime="2026-12-21">21/12</time> a <time datetime="2027-01-05">05/01</time></span>
+            </span>
+            <span class="text-[15.5px] text-texto">Retornaremos às nossas atividades no dia <time datetime="2027-01-06" class="font-semibold text-tinta">06/01</time>.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

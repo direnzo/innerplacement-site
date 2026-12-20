@@ -478,3 +478,9 @@ document.getElementById('abrir-cookies')?.addEventListener('click', () => dispat
 
 (window as any).Alpine = Alpine;
 Alpine.start();
+
+// Avisos com prazo (ex.: AvisoRecesso.astro): saem sozinhos depois da data, mesmo que o site não seja
+// publicado de novo depois dela. No build eles já deixam de ser gerados.
+document.querySelectorAll<HTMLElement>('[data-exibir-ate]').forEach((el) => {
+  if (Date.now() >= new Date(el.dataset.exibirAte!).getTime()) el.remove();
+});
