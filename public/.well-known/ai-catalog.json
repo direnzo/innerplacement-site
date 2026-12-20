@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:innerplacement.com.br:mcp:site",
+      "type": "application/mcp-server-card+json",
+      "url": "https://innerplacement.com.br/mcp/server-card"
+    }
+  ]
+}
