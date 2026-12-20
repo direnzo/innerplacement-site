@@ -29,6 +29,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        # Histórico completo: as datas do schema das páginas vêm do git (src/lib/datas.ts).
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
