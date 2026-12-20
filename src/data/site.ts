@@ -28,8 +28,9 @@ export const redes = [
   { nome: 'YouTube', href: 'https://www.youtube.com/@InnerPlacement' },
 ] as const;
 
-// Item da Inner Placement na Wikidata (criado em 28/11/2026). Só no sameAs do schema, não no rodapé.
-export const WIKIDATA = 'https://www.wikidata.org/wiki/Q142326210';
+// Wikidata: o item Q142326210 (criado em 28/11/2026) foi apagado em 29/11/2026 por um administrador da Wikidata
+// ("RfD: Does not meet the notability policy"). Saiu do sameAs em 20/12/2026: declarar um item apagado aponta os
+// motores para uma página que não existe. Se um item novo for aceito, volta aqui e no sameAs de Base.astro.
 
 export const rotas = {
   inicio: '/',

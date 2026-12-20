@@ -11,12 +11,15 @@ RewriteRule ^ https://innerplacement.com.br%{REQUEST_URI} [L,R=301]
 # index.html pedido explicitamente vai para a URL canônica. THE_REQUEST olha só o pedido original, para não entrar em laço com o DirectoryIndex.
 RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(?:[^?\s]*/)?index\.html[?\s]
 RewriteRule ^(.*/)?index\.html$ https://innerplacement.com.br/$1 [L,R=301]
-# Servidor MCP só de leitura (public/mcp.php, docs/mcp.md): /mcp é o endpoint; /mcp/server-card devolve o Server Card,
+# Servidor MCP só de leitura (public/mcp.php, docs/mcp.md): /mcp é o endpoint; /mcp/server-card e /.well-known/mcp/server-card.json devolvem o Server Card,
 # o mesmo documento de /.well-known/mcp.json, que o /.well-known/ai-catalog.json anuncia. Tipos de mídia da especificação.
 RewriteRule ^mcp/?$ mcp.php [L]
 RewriteRule ^mcp/server-card/?$ .well-known/mcp.json [L,T=application/mcp-server-card+json]
 RewriteRule ^\.well-known/mcp\.json$ - [L,T=application/mcp-server-card+json]
 RewriteRule ^\.well-known/ai-catalog\.json$ - [L,T=application/ai-catalog+json]
+# Caminho do Server Card na SEP-1649 (o que a naia procura) e catálogo de APIs da RFC 9727, que aponta para o MCP.
+RewriteRule ^\.well-known/mcp/server-card\.json$ .well-known/mcp.json [L,T=application/mcp-server-card+json]
+RewriteRule ^\.well-known/api-catalog$ - [L,T=application/linkset+json]
 Options -Indexes
 RedirectMatch 301 ^/profissionais-transicao-de-carreira-outplacement/?$ /para-voce/transicao-e-recolocacao/
 RedirectMatch 301 ^/profissionais-evolucao-de-carreira/?$ /para-voce/next-level/

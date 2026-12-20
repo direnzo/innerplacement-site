@@ -1,0 +1,10 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://innerplacement.com.br/mcp",
+      "service-desc": [
+        { "href": "https://innerplacement.com.br/mcp/server-card", "type": "application/mcp-server-card+json" }
+      ]
+    }
+  ]
+}
