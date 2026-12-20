@@ -14,6 +14,7 @@ import fArcos from '../../imagens/inner-F02-arcos-v1.svg?raw';
 import fSetas from '../../imagens/inner-F03-chevrons-v1.svg?raw';
 import fOval from '../../imagens/inner-F04-oval-v1.svg?raw';
 import type { Depoimento } from '../data/depoimentos';
+import { datasDaPagina } from '../lib/datas';
 import { EMAIL, WHATSAPP_URL, GTM_ID, enderecos, redes, WIKIDATA } from '../data/site';
 // fundo: formas da marca flutuando nas bordas de todas as páginas (pedido do dono, 01/10); a home desliga
 // (fundo={false}) porque tem as suas, posicionadas à mão no bloco 2.
@@ -65,6 +66,7 @@ const tiposPagina: Record<string, string> = { '/quem-somos/': 'AboutPage', '/con
 const paginaWeb = comCanonical && {
   '@context': 'https://schema.org', '@type': tiposPagina[Astro.url.pathname] ?? 'WebPage', '@id': `${canonical}#pagina`, url: canonical,
   name: tituloCompleto, description: descricao, inLanguage: 'pt-BR', isPartOf: { '@id': 'https://innerplacement.com.br/#site' },
+  ...datasDaPagina(Astro.url.pathname),
   ...(Astro.url.pathname === '/' || Astro.url.pathname === '/quem-somos/' ? { about: { '@id': 'https://innerplacement.com.br/#organizacao' } } : {}),
 };
 const nomeServico = titulo.split(' · ')[0];
