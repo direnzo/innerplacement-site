@@ -61,15 +61,82 @@ conversa pelo protocolo A2A. Só faz sentido com um agente real. Opções:
 
 ## 4. Fase D: autoridade fora do site (sócios e DiRenzo)
 
-- **Wikidata** (o maior ganho disponível hoje: entidade caiu de 82 para 40 quando o item apagado saiu do sameAs, em
-  20/12/2026; não recolocar o link morto para recuperar a nota): o item Q142326210 foi apagado em 29/11/2026 por falta de notabilidade. Um item novo só se sustenta com
-  fontes independentes e confiáveis sobre a Inner (matérias em veículos de imprensa, publicações setoriais, eventos).
-  Antes de recriar, juntar pelo menos duas ou três fontes assim. Quando existir, volta ao `sameAs`
-  (`src/data/site.ts` e `Base.astro`).
+- **Wikidata**: é o maior ganho disponível hoje (entidade caiu de 82 para 40 quando o item apagado saiu do `sameAs`,
+  em 20/12/2026). Nunca recolocar o link morto para recuperar a nota. Roteiro completo na seção 4.1.
 - **Perfis oficiais coerentes**: mesmo nome ("Inner Placement"), descrição e link do site no LinkedIn, Instagram,
   Facebook, YouTube e Perfil da Empresa no Google.
 - **Menções e citações externas**: entrevistas, artigos assinados pelos sócios em veículos de RH e carreira,
   participação em eventos. Isso não aparece na nota técnica, mas é o que faz as IAs citarem a marca.
+
+### 4.1 Wikidata: recadastro válido
+
+**O que aconteceu.** O item Q142326210 ("Inner Placement") foi criado em 28/11/2026. No mesmo dia, às 22:35 UTC,
+o editor EggRoll97 pediu a exclusão com o motivo "Does not meet the notability policy"; o item estava sem descrição.
+O administrador Saroj apagou em 29/11/2026, sem discussão (registro em
+`Wikidata:Requests for deletions/Archive/2026/11/29`, seção Q142326210).
+
+**A regra (Wikidata:Notability, lida em 20/12/2026).** Um item é aceito se cumprir pelo menos um de três critérios:
+
+1. Ter ao menos um sitelink válido para uma página da Wikipédia, Wikivoyage, Wikisource, Wikiquote, Wikinews,
+   Wikibooks, Wikispecies, Wikiversity ou Wikimedia Commons. Arquivo (o logotipo enviado ao Commons) **não conta**;
+   categoria do Commons sozinha também não, salvo exceções que não se aplicam.
+2. Referir-se a uma entidade claramente identificável que possa ser descrita com **referências sérias e públicas**.
+3. Atender a uma necessidade estrutural (ser preciso para enriquecer afirmações de outros itens).
+
+Para a Inner, o caminho é o **critério 2**. O primeiro item caiu porque não mostrava essas referências. Um item
+novo nas mesmas condições cai de novo e pode deixar o nome marcado para exclusão rápida.
+
+**Passo 1. Juntar as fontes (sócios e DiRenzo).** Sem este passo, não recadastrar.
+
+| Tipo de fonte | Conta para notabilidade? | Exemplos |
+| --- | --- | --- |
+| Matéria, entrevista ou citação da Inner em veículo independente (imprensa geral, RH, carreira, negócios) | **Sim, é o que mais pesa** | Reportagem que cita a Inner Placement ou um sócio falando pela Inner |
+| Página de evento de terceiros com a Inner ou os sócios como palestrantes | Ajuda | Programação de congresso, webinar de associação de RH |
+| Registro público da empresa (CNPJ na Receita Federal, Junta Comercial) | Ajuda a identificar, não basta sozinho | Comprovante de inscrição do CNPJ |
+| Site próprio, LinkedIn, Instagram, release pago | **Não**, são fontes da própria empresa | |
+
+Meta mínima: **duas ou três fontes independentes** que descrevam a Inner (não só mencionem de passagem), com URL
+pública e data. Registrar cada uma numa tabela: veículo, título, data, URL, o que diz sobre a Inner.
+
+**Passo 2. Pedir orientação antes de publicar.** Postar em `Wikidata:Requests for new items` (ou no Project chat)
+com as fontes, perguntando se o item seria aceito. Declarar o conflito de interesse: quem edita trabalha para a
+Inner. Isso evita repetir a exclusão e cria um registro público de boa-fé.
+
+**Passo 3. Restaurar em vez de recriar.** Com o aval da comunidade, pedir em `Wikidata:Requests for undeletion` a
+restauração do Q142326210, explicando o motivo da exclusão e apresentando as fontes novas. Restaurar mantém o mesmo
+identificador e o histórico; recriar do zero, com o nome já apagado uma vez, chama mais atenção.
+
+**Passo 4. Conteúdo do item (Claude prepara, DiRenzo publica com a conta dele).** Só afirmações que as fontes
+sustentam, cada uma com referência (`P854` URL da referência e `P813` data de acesso). Conferir cada código de
+propriedade e de item na própria Wikidata na hora de editar.
+
+| Campo | Valor | Fonte |
+| --- | --- | --- |
+| Rótulo pt e en | Inner Placement | Site, CNPJ |
+| Descrição pt / en | Texto factual curto (ex.: "consultoria brasileira de desenvolvimento de carreira"), aprovado pelo dono | Site |
+| Apelido | InnerPlacement | Site |
+| `P31` (instância de) | empresa / empresa de consultoria (escolher o item mais específico existente) | Fontes independentes |
+| `P17` (país) | Brasil | CNPJ |
+| `P159` (sede) | São Paulo | CNPJ, site |
+| `P856` (site oficial) | https://innerplacement.com.br/ | Site (a naia confere esse vínculo de volta) |
+| `P571` (fundação) | Só com data documentada | CNPJ ou fonte independente |
+| `P6204` (CNPJ) | Número do CNPJ | Receita Federal |
+| `P154` (logotipo) | O arquivo já enviado ao Wikimedia Commons | Commons |
+| `P4264`, `P2003`, `P2013` e o identificador do YouTube | Perfis oficiais da lista `redes` em `src/data/site.ts` | Perfis |
+
+Não fazer: criar itens para os sócios sem fontes próprias, usar texto promocional na descrição, editar com contas
+diferentes, recriar o item várias vezes.
+
+**Passo 5. Depois de aceito.** Esperar o item ficar estável (sem pedido de exclusão aberto) e então:
+devolver `WIKIDATA` em `src/data/site.ts` e no `sameAs` de `Base.astro`, conferir no Commons que o logotipo
+continua lá e aponta para o item, rodar o check da naia com "Forçar cache".
+
+**Responsáveis.** Sócios: indicar e conseguir as fontes (imprensa, eventos). DiRenzo: conta na Wikidata, pedidos de
+orientação e de restauração, edição final. Claude: montar a tabela de fontes, o texto dos pedidos e o conteúdo do
+item com as referências, e fazer a volta ao `sameAs`.
+
+**Prazo realista.** Depende das fontes. Com elas em mãos, uma a duas semanas entre pedir orientação, restaurar e
+confirmar. Sem fontes independentes, o caminho é primeiro gerar presença externa (Fase D, itens abaixo).
 
 ## 5. Fase E: conteúdo (sócios aprovam)
 
@@ -93,5 +160,5 @@ conversa pelo protocolo A2A. Só faz sentido com um agente real. Opções:
 3. B1 (API e agents.json) e B2 (skill), com o texto aprovado pelo dono.
 4. B6 (investigar SEO base e dados estruturados).
 5. B5 (WebMCP), se o Chrome mantiver a API.
-6. Fases D e E em paralelo, com os sócios.
+6. Fases D e E em paralelo, com os sócios; na Wikidata, seguir a ordem da seção 4.1 (fontes, orientação, restauração).
 7. Fase C só com decisão dos sócios.
