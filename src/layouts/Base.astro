@@ -85,6 +85,8 @@ const schemaServico = servico && {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- O site só tem tema claro: "only light" impede o tema escuro automático dos navegadores (Chrome, Samsung Internet). -->
+  <meta name="color-scheme" content="only light" />
   {/* Consent Mode do Google: nega a medição por padrão: só o aviso de cookies (CookieConsent.astro) libera,
        por categoria, guardando a escolha para as próximas páginas. O Gerenciador de Tags (GTM_ID em
        src/data/site.ts) carrega sempre (adiado, ver abaixo), mas sem medir nada até a permissão ser dada. */}
