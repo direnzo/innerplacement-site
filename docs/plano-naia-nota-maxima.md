@@ -12,7 +12,7 @@ nenhum dado é inventado, e texto novo visível ou para IAs passa pela aprovaç�
 | --- | --- | --- |
 | 20/12/2026, manhã | 74 | Diagnóstico inicial |
 | 20/12/2026, 13:19 | 81 | Datas no schema (frescor 33 → 100) e servidor MCP |
-| 20/12/2026, 13:30 | a medir | Server Card no caminho da SEP-1649, api-catalog, Wikidata fora do sameAs, autocomplete nos campos |
+| 20/12/2026, 13:32 | 80 | Server Card no caminho da SEP-1649 e api-catalog (agentes 36 → 43), autocomplete (automação 75 → 100), Wikidata apagada fora do sameAs (entidade 82 → 40) |
 
 Notas por check na leitura das 13:19:
 
@@ -61,7 +61,8 @@ conversa pelo protocolo A2A. Só faz sentido com um agente real. Opções:
 
 ## 4. Fase D: autoridade fora do site (sócios e DiRenzo)
 
-- **Wikidata**: o item Q142326210 foi apagado em 29/11/2026 por falta de notabilidade. Um item novo só se sustenta com
+- **Wikidata** (o maior ganho disponível hoje: entidade caiu de 82 para 40 quando o item apagado saiu do sameAs, em
+  20/12/2026; não recolocar o link morto para recuperar a nota): o item Q142326210 foi apagado em 29/11/2026 por falta de notabilidade. Um item novo só se sustenta com
   fontes independentes e confiáveis sobre a Inner (matérias em veículos de imprensa, publicações setoriais, eventos).
   Antes de recriar, juntar pelo menos duas ou três fontes assim. Quando existir, volta ao `sameAs`
   (`src/data/site.ts` e `Base.astro`).
