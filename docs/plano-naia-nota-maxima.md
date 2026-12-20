@@ -98,6 +98,34 @@ novo nas mesmas condições cai de novo e pode deixar o nome marcado para exclus
 Meta mínima: **duas ou três fontes independentes** que descrevam a Inner (não só mencionem de passagem), com URL
 pública e data. Registrar cada uma numa tabela: veículo, título, data, URL, o que diz sobre a Inner.
 
+**Pesquisa feita em 20/12/2026** (buscas na web pelo nome da empresa, pelo domínio e pelos três sócios):
+
+| Encontrado | Tipo | Serve para a Wikidata? |
+| --- | --- | --- |
+| Registro do CNPJ 54.973.810/0001-53, "INNER PLACEMENT DESENVOLVIMENTO E CARREIRA LTDA", sócios desde 02/05/2024 (visto no agregador Casa dos Dados; a fonte oficial é o comprovante da Receita Federal) | Registro público | Só para identificar (CNPJ, nome, sede); não prova notabilidade |
+| Site próprio, blog, LinkedIn da empresa e dos sócios | Fonte da própria empresa | Não |
+| Site da S100 (empresa irmã) com o perfil da Débora e do Cesar | Fonte ligada aos sócios | Não |
+| Blog de Vera Boeing citando Débora Ereno, mas pela DSLH Desenvolvimento Humano, de Curitiba | Fonte independente, sobre outra empresa | Não |
+| Nenhuma matéria, entrevista ou página de evento de terceiros sobre a Inner Placement | | |
+
+Conclusão: **hoje não há fonte independente publicada sobre a Inner**. Recadastrar agora repetiria a exclusão.
+Achado lateral: existe uma "Inner Placement | Seminare & Coaching" na Alemanha (innerplacement.de), e um agregador
+(ZoomInfo) já mistura nomes entre as duas. A descrição do item, quando existir, precisa desambiguar
+("consultoria brasileira…"), e o `sameAs` do site ajuda os motores a separar as entidades.
+
+**Como gerar as fontes (sócios, com apoio de DiRenzo e Claude):**
+
+1. **Imprensa de carreira e negócios**: oferecer os sócios como fonte para pautas de transição de carreira,
+   outplacement e sucessão (editorias de carreira de jornais e revistas de negócios, portais de RH). O que conta é a
+   matéria citar a Inner Placement pelo nome, com o sócio falando pela empresa.
+2. **Eventos de RH**: palestras em congressos e encontros de associações de RH (a página do evento lista a Inner
+   e o palestrante).
+3. **Cases com clientes**: se o cliente aceitar, um case publicado pelo próprio cliente (por exemplo, o programa
+   de líderes citado no LinkedIn da Inner) é fonte de terceiros. Só com autorização expressa do cliente.
+4. **Artigos assinados** pelos sócios em veículos de terceiros (contam menos que matéria, mas ajudam).
+
+Guardar cada fonte publicada na tabela do Passo 1. Com duas ou três que descrevam a Inner, seguir para o Passo 2.
+
 **Passo 2. Pedir orientação antes de publicar.** Postar em `Wikidata:Requests for new items` (ou no Project chat)
 com as fontes, perguntando se o item seria aceito. Declarar o conflito de interesse: quem edita trabalha para a
 Inner. Isso evita repetir a exclusão e cria um registro público de boa-fé.
