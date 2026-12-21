@@ -43,7 +43,7 @@ Cada item numa branch própria, testado localmente (PHP 8.3, Apache 2.4 com o `.
 | B2 | **Agent Skills**: `/.well-known/agent-skills/index.json` (RFC da Cloudflare, v0.2.0) com uma skill `SKILL.md` que ensina um agente a consultar a Inner pelo MCP, pela API e pelo llms.txt | A skill descreve o que já existe; digest SHA-256 gerado no build | Meio dia | Sim, a skill inteira |
 | B3 | **Markdown para agentes**: o build gera um `.md` por página (do mesmo HTML publicado, como o llms-full.txt) e o `.htaccess` entrega o `.md` quando o pedido traz `Accept: text/markdown`, com `Vary: Accept` | Mesmo conteúdo da página, em outro formato | 1 dia | Não |
 | B4 | **Cabeçalhos Link** na home: `rel="api-catalog"`, llms.txt e Server Card | Só aponta para arquivos que existem | 2 horas | Não |
-| B5 | **WebMCP**: as mesmas ferramentas de leitura registradas por `document.modelContext.registerTool()` em `src/scripts/app.ts`, só quando o navegador oferece a API | Experimental no Chrome (origin trial); sem custo para quem não tem a API | Meio dia | Descrições (as mesmas do MCP) |
+| B5 | **WebMCP** (feito em 21/12/2026, `src/scripts/webmcp.ts`, ver `docs/mcp.md`): as mesmas ferramentas de leitura registradas por `document.modelContext.registerTool()`, só quando o navegador oferece a API | Experimental no Chrome (origin trial); sem custo para quem não tem a API | Meio dia | Descrições (as mesmas do MCP) |
 | B6 | **Investigar SEO base (80) e dados estruturados (92)** antes de mexer: rodar o relatório técnico completo no painel da naia (pago) ou pedir à naia a regra exata | Sem a causa, qualquer mudança é chute | 1 hora + leitura | Depende |
 
 Cuidados de produção comuns a B1 a B5: CSP do `.htaccess` (script novo exige hash), ModSecurity e LiteSpeed da
