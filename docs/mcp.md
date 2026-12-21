@@ -50,7 +50,7 @@ curl -s 'https://innerplacement.com.br/api/v1/artigos?termo=lideranca&limite=3'
 ## Agent Skills
 
 Desde 21/12/2026 (B2 do plano naia). A skill `public/.well-known/agent-skills/consultar-inner-placement/SKILL.md`
-ensina um agente a consultar a Inner pelo MCP, pela API e pelo llms.txt. O
+ensina um agente a consultar a Inner pelo MCP, pela API e pelo llms.txt (texto aprovado pelo dono em 21/12/2026). O
 índice `/.well-known/agent-skills/index.json` é gerado a cada build pela integração `agentSkills` do
 `astro.config.mjs`: `name` e `description` vêm do cabeçalho do SKILL.md, e o `digest` é o sha256 dos bytes publicados.
 O build falha se o `name` não for igual ao nome da pasta. O `.htaccess` serve o SKILL.md como `text/markdown`.
