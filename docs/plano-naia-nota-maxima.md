@@ -13,6 +13,8 @@ nenhum dado é inventado, e texto novo visível ou para IAs passa pela aprovaç�
 | 20/12/2026, manhã | 74 | Diagnóstico inicial |
 | 20/12/2026, 13:19 | 81 | Datas no schema (frescor 33 → 100) e servidor MCP |
 | 20/12/2026, 13:32 | 80 | Server Card no caminho da SEP-1649 e api-catalog (agentes 36 → 43), autocomplete (automação 75 → 100), Wikidata apagada fora do sameAs (entidade 82 → 40) |
+| 21/12/2026, 17:36 | 80 | WebMCP no `app.ts`: "Não detectado" (a naia só lê o HTML inicial) |
+| 21/12/2026, 17:40 | 82 | WebMCP embutido no HTML: "Detectado" (agentes 43 → 50) |
 
 Notas por check na leitura das 13:19:
 
