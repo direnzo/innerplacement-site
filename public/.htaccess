@@ -20,6 +20,8 @@ RewriteRule ^\.well-known/ai-catalog\.json$ - [L,T=application/ai-catalog+json]
 # Caminho do Server Card na SEP-1649 (o que a naia procura) e catálogo de APIs da RFC 9727, que aponta para o MCP.
 RewriteRule ^\.well-known/mcp/server-card\.json$ .well-known/mcp.json [L,T=application/mcp-server-card+json]
 RewriteRule ^\.well-known/api-catalog$ - [L,T=application/linkset+json]
+# API REST só de leitura (public/api.php, mesmos dados do MCP) e sua OpenAPI, para onde aponta o /.well-known/agents.json.
+RewriteRule ^api/v1/(programas|perguntas|artigos|quem-somos|manifesto|contato)/?$ api.php [L]
 Options -Indexes
 RedirectMatch 301 ^/profissionais-transicao-de-carreira-outplacement/?$ /para-voce/transicao-e-recolocacao/
 RedirectMatch 301 ^/profissionais-evolucao-de-carreira/?$ /para-voce/next-level/
@@ -139,6 +141,11 @@ Header set Cache-Control "public, max-age=31536000, immutable" env=arquivo_com_h
 # php -- END cPanel-generated handler, do not edit
 
 # Dados do servidor MCP: públicos (o mesmo conteúdo das páginas), mas não são uma página para indexar.
+# Código comum do MCP e da API: só é incluído pelos dois, nunca chamado direto.
+<Files "consulta.php">
+Require all denied
+</Files>
+
 <Files "mcp-dados.json">
 Header set X-Robots-Tag "noindex"
 </Files>
