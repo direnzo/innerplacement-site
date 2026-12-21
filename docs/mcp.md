@@ -11,6 +11,7 @@ conteúdo que o site já publica, por MCP. Não grava nada, não recebe dados pe
 | `/api/v1/…` | API REST só de leitura (GET, JSON), com os mesmos dados do MCP (seção abaixo) |
 | `/api/v1/openapi.json` | Descrição OpenAPI 3.1 da API REST |
 | `/.well-known/agents.json` | agents.json 0.1.0 (Wildcard): um fluxo por rota da API, apontando para a OpenAPI |
+| `/.well-known/agent-skills/index.json` | Índice de Agent Skills (RFC de descoberta v0.2.0), gerado no build, com a skill `consultar-inner-placement` |
 | `/.well-known/ai-catalog.json` | AI Catalog que anuncia o Server Card (descoberta por domínio) |
 
 Arquivos: `public/mcp.php` (servidor), `public/consulta.php` (consultas comuns ao MCP e à API), `public/.well-known/mcp.json` e `ai-catalog.json`, regras no `public/.htaccess`.
@@ -45,6 +46,15 @@ antes da separação do `consulta.php` (11 casos, byte a byte).
 ```bash
 curl -s 'https://innerplacement.com.br/api/v1/artigos?termo=lideranca&limite=3'
 ```
+
+## Agent Skills
+
+Desde 21/12/2026 (B2 do plano naia). A skill `public/.well-known/agent-skills/consultar-inner-placement/SKILL.md`
+ensina um agente a consultar a Inner pelo MCP, pela API e pelo llms.txt. O
+índice `/.well-known/agent-skills/index.json` é gerado a cada build pela integração `agentSkills` do
+`astro.config.mjs`: `name` e `description` vêm do cabeçalho do SKILL.md, e o `digest` é o sha256 dos bytes publicados.
+O build falha se o `name` não for igual ao nome da pasta. O `.htaccess` serve o SKILL.md como `text/markdown`.
+**Ao mudar ferramenta, rota ou endereço**, atualizar também o SKILL.md (texto novo passa pelo dono).
 
 ## WebMCP (no navegador)
 

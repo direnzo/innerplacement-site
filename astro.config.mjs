@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +63,29 @@ const miniaturas = () => ({
   },
 });
 
+// Índice de Agent Skills (RFC de descoberta, v0.2.0): /.well-known/agent-skills/index.json, gerado a cada build a
+// partir dos SKILL.md publicados, com o sha256 dos bytes servidos e o name/description do cabeçalho de cada um.
+// Assim o digest nunca fica desatualizado. Documentação: docs/mcp.md.
+const agentSkills = () => ({
+  name: 'agent-skills',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const raiz = fileURLToPath(new URL('.well-known/agent-skills/', dir));
+      const skills = readdirSync(raiz, { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name: pasta }) => {
+        const bytes = readFileSync(`${raiz}${pasta}/SKILL.md`);
+        const topo = bytes.toString('utf8').match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+        const campo = (c) => topo.match(new RegExp(`^${c}:\\s*(.+)$`, 'm'))?.[1].trim();
+        const name = campo('name');
+        const description = campo('description');
+        if (name !== pasta || !description) throw new Error(`SKILL.md de ${pasta}: name precisa ser igual à pasta e description é obrigatória.`);
+        return { name, type: 'skill-md', description, url: `/.well-known/agent-skills/${pasta}/SKILL.md`, digest: `sha256:${createHash('sha256').update(bytes).digest('hex')}` };
+      });
+      writeFileSync(`${raiz}index.json`, JSON.stringify({ $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json', skills }, null, 2) + '\n');
+      console.log(`agent-skills/index.json · ${skills.length} skill(s)`);
+    },
+  },
+});
+
 export default defineConfig({
   site: 'https://innerplacement.com.br',
   trailingSlash: 'always',
@@ -88,6 +111,7 @@ export default defineConfig({
     }),
     miniaturas(),
     llms(),
+    agentSkills(),
     conferirCsp(),
   ],
 });
