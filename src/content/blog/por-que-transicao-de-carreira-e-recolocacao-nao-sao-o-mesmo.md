@@ -1,7 +1,7 @@
 ---
 titulo: "Transição de carreira, recolocação ou outplacement: qual caminho seguir?"
-titulo_seo: "Transição, recolocação e outplacement"
-descricao: "Entenda a diferença entre transição de carreira, recolocação e outplacement e descubra qual caminho faz sentido para o seu momento profissional."
+titulo_seo: "Transição ou recolocação: qual a diferença?"
+descricao: "Transição de carreira, recolocação e outplacement não são sinônimos. Veja o que significa cada um e qual faz sentido para o seu momento profissional."
 data: 2025-07-25
 atualizado: 2026-11-27
 autor: "cesar-cordeiro"
