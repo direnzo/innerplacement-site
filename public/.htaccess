@@ -36,6 +36,8 @@ RedirectMatch 301 ^/outplacement/?$ /para-sua-empresa/outplacement/
 RedirectMatch 301 ^/faq/?$ /perguntas-frequentes/
 RedirectMatch 301 ^/sitemap(_index)?\.xml$ /sitemap-index.xml
 # Depoimentos individuais do WordPress (14) agora vivem na página única
+# Depoimento do WordPress que não volta ao site (decisão do dono, 21/12/2026): 410, removido de vez. Vem antes da regra geral.
+RedirectMatch 410 ^/depoimento/fernando-higa/?$
 RedirectMatch 301 ^/depoimento(/.*)?$ /depoimentos/
 # Páginas de apoio do WordPress
 RedirectMatch 301 ^/politica-de-cookies-br/?$ /politica-de-privacidade/
@@ -54,6 +56,7 @@ RedirectMatch 301 ^/os-tr.{2,3}s-filtros-que-distorcem-a-sua-hist.{2,3}ria-na-en
 # Feeds do WordPress (do site, dos posts e de comentários)
 RedirectMatch 301 ^/(.+/)?feed/?$ /rss.xml
 ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
 
 # Compressão de texto (imagens, PDF e fontes woff2 já são comprimidos)
 <IfModule mod_filter.c>
