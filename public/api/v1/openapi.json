@@ -1,0 +1,493 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Inner Placement · API de leitura",
+    "version": "1.0.0",
+    "description": "Consulta, só de leitura, ao conteúdo publicado em innerplacement.com.br, da Inner Placement, consultoria de desenvolvimento de carreira para executivos e empresas. Os mesmos dados do servidor MCP em https://innerplacement.com.br/mcp. Cite a URL devolvida junto com a informação.",
+    "contact": {
+      "name": "Inner Placement",
+      "url": "https://innerplacement.com.br/contato/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://innerplacement.com.br/api/v1"
+    }
+  ],
+  "paths": {
+    "/programas": {
+      "get": {
+        "operationId": "listarProgramas",
+        "summary": "Listar programas",
+        "description": "Programas da Inner Placement (Next Level, Executive Alignment e Transition) com público, descrição, texto da página e URL.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Programas"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro inválido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "publico",
+            "in": "query",
+            "required": false,
+            "description": "empresa: contratados por empresas; profissional: contratados pela própria pessoa. Vazio devolve os dois.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empresa",
+                "profissional"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/perguntas": {
+      "get": {
+        "operationId": "buscarPerguntasFrequentes",
+        "summary": "Buscar perguntas frequentes",
+        "description": "Perguntas frequentes publicadas pela Inner Placement, com a resposta oficial e a seção de cada uma.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Perguntas"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro inválido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "termo",
+            "in": "query",
+            "required": false,
+            "description": "Palavras para filtrar (sem diferença entre maiúsculas e acentos). Vazio devolve tudo.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ]
+      }
+    },
+    "/artigos": {
+      "get": {
+        "operationId": "buscarArtigos",
+        "summary": "Buscar artigos do blog",
+        "description": "Artigos publicados no blog da Inner Placement, do mais recente ao mais antigo: título, resumo, data e URL.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Artigos"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Parâmetro inválido.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "termo",
+            "in": "query",
+            "required": false,
+            "description": "Palavras para filtrar (sem diferença entre maiúsculas e acentos). Vazio devolve tudo.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "description": "Máximo de artigos (padrão 10).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ]
+      }
+    },
+    "/quem-somos": {
+      "get": {
+        "operationId": "quemSomos",
+        "summary": "Quem somos",
+        "description": "Apresentação da Inner Placement e dos sócios, como publicada na página Quem somos.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/manifesto": {
+      "get": {
+        "operationId": "manifesto",
+        "summary": "Manifesto",
+        "description": "Texto do manifesto da Inner Placement, como publicado no site.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contato": {
+      "get": {
+        "operationId": "contato",
+        "summary": "Canais de contato",
+        "description": "Canais oficiais da Inner Placement: página de contato, e-mail, WhatsApp, endereços dos escritórios e redes sociais.",
+        "responses": {
+          "200": {
+            "description": "Dados publicados no site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contato"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Programa": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "publico": {
+            "type": "string",
+            "enum": [
+              "empresa",
+              "profissional"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "conteudo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "publico",
+          "url",
+          "titulo",
+          "descricao",
+          "conteudo"
+        ]
+      },
+      "VisaoGeral": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "publico": {
+            "type": "string",
+            "enum": [
+              "empresa",
+              "profissional"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "conteudo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "publico",
+          "url",
+          "descricao",
+          "conteudo"
+        ]
+      },
+      "Pergunta": {
+        "type": "object",
+        "properties": {
+          "secao": {
+            "type": "string"
+          },
+          "pergunta": {
+            "type": "string"
+          },
+          "resposta": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "secao",
+          "pergunta",
+          "resposta"
+        ]
+      },
+      "Artigo": {
+        "type": "object",
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "titulo",
+          "descricao",
+          "data",
+          "url"
+        ]
+      },
+      "Programas": {
+        "type": "object",
+        "properties": {
+          "programas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Programa"
+            }
+          },
+          "visoesGerais": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VisaoGeral"
+            }
+          }
+        },
+        "required": [
+          "programas",
+          "visoesGerais"
+        ]
+      },
+      "Perguntas": {
+        "type": "object",
+        "properties": {
+          "perguntas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Pergunta"
+            }
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "perguntas",
+          "url"
+        ]
+      },
+      "Artigos": {
+        "type": "object",
+        "properties": {
+          "artigos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artigo"
+            }
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "artigos",
+          "url"
+        ]
+      },
+      "Pagina": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "conteudo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "descricao",
+          "conteudo"
+        ]
+      },
+      "Contato": {
+        "type": "object",
+        "properties": {
+          "pagina": {
+            "type": "string",
+            "format": "uri"
+          },
+          "chamada": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "whatsapp": {
+            "type": "string",
+            "format": "uri"
+          },
+          "enderecos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cidade": {
+                  "type": "string"
+                },
+                "uf": {
+                  "type": "string"
+                },
+                "endereco": {
+                  "type": "string"
+                },
+                "cep": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cidade",
+                "uf",
+                "endereco",
+                "cep"
+              ]
+            }
+          },
+          "redes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "nome",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "pagina",
+          "chamada",
+          "email",
+          "whatsapp",
+          "enderecos",
+          "redes"
+        ]
+      },
+      "Erro": {
+        "type": "object",
+        "properties": {
+          "erro": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "erro"
+        ]
+      }
+    }
+  }
+}

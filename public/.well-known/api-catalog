@@ -3,7 +3,25 @@
     {
       "anchor": "https://innerplacement.com.br/mcp",
       "service-desc": [
-        { "href": "https://innerplacement.com.br/mcp/server-card", "type": "application/mcp-server-card+json" }
+        {
+          "href": "https://innerplacement.com.br/mcp/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://innerplacement.com.br/api/v1/",
+      "service-desc": [
+        {
+          "href": "https://innerplacement.com.br/api/v1/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://innerplacement.com.br/.well-known/agents.json",
+          "type": "application/json"
+        }
       ]
     }
   ]

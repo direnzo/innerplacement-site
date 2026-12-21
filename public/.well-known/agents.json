@@ -1,0 +1,466 @@
+{
+  "agentsJson": "0.1.0",
+  "info": {
+    "title": "Inner Placement",
+    "version": "1.0.0",
+    "description": "Consulta, só de leitura, ao conteúdo publicado em innerplacement.com.br, da Inner Placement, consultoria de desenvolvimento de carreira para executivos e empresas. Os mesmos dados do servidor MCP em https://innerplacement.com.br/mcp. Cite a URL devolvida junto com a informação."
+  },
+  "sources": [
+    {
+      "id": "inner_placement_api",
+      "path": "https://innerplacement.com.br/api/v1/openapi.json"
+    }
+  ],
+  "flows": [
+    {
+      "id": "listar_programas",
+      "title": "Listar programas",
+      "description": "Programas da Inner Placement (Next Level, Executive Alignment e Transition) com público, descrição, texto da página e URL.",
+      "actions": [
+        {
+          "id": "listar_programas",
+          "sourceId": "inner_placement_api",
+          "operationId": "listarProgramas"
+        }
+      ],
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.publico"
+          },
+          "target": {
+            "actionId": "listar_programas",
+            "fieldPath": "parameters.publico"
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "publico",
+            "description": "empresa: contratados por empresas; profissional: contratados pela própria pessoa. Vazio devolve os dois.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "programas": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nome": {
+                      "type": "string"
+                    },
+                    "publico": {
+                      "type": "string",
+                      "enum": [
+                        "empresa",
+                        "profissional"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "titulo": {
+                      "type": "string"
+                    },
+                    "descricao": {
+                      "type": "string"
+                    },
+                    "conteudo": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "nome",
+                    "publico",
+                    "url",
+                    "titulo",
+                    "descricao",
+                    "conteudo"
+                  ]
+                }
+              },
+              "visoesGerais": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nome": {
+                      "type": "string"
+                    },
+                    "publico": {
+                      "type": "string",
+                      "enum": [
+                        "empresa",
+                        "profissional"
+                      ]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "descricao": {
+                      "type": "string"
+                    },
+                    "conteudo": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "nome",
+                    "publico",
+                    "url",
+                    "descricao",
+                    "conteudo"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "programas",
+              "visoesGerais"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "buscar_perguntas_frequentes",
+      "title": "Buscar perguntas frequentes",
+      "description": "Perguntas frequentes publicadas pela Inner Placement, com a resposta oficial e a seção de cada uma.",
+      "actions": [
+        {
+          "id": "buscar_perguntas_frequentes",
+          "sourceId": "inner_placement_api",
+          "operationId": "buscarPerguntasFrequentes"
+        }
+      ],
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.termo"
+          },
+          "target": {
+            "actionId": "buscar_perguntas_frequentes",
+            "fieldPath": "parameters.termo"
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "termo",
+            "description": "Palavras para filtrar (sem diferença entre maiúsculas e acentos). Vazio devolve tudo.",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "perguntas": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "secao": {
+                      "type": "string"
+                    },
+                    "pergunta": {
+                      "type": "string"
+                    },
+                    "resposta": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "secao",
+                    "pergunta",
+                    "resposta"
+                  ]
+                }
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "perguntas",
+              "url"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "buscar_artigos",
+      "title": "Buscar artigos do blog",
+      "description": "Artigos publicados no blog da Inner Placement, do mais recente ao mais antigo: título, resumo, data e URL.",
+      "actions": [
+        {
+          "id": "buscar_artigos",
+          "sourceId": "inner_placement_api",
+          "operationId": "buscarArtigos"
+        }
+      ],
+      "links": [
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.termo"
+          },
+          "target": {
+            "actionId": "buscar_artigos",
+            "fieldPath": "parameters.termo"
+          }
+        },
+        {
+          "origin": {
+            "actionId": null,
+            "fieldPath": "parameters.limite"
+          },
+          "target": {
+            "actionId": "buscar_artigos",
+            "fieldPath": "parameters.limite"
+          }
+        }
+      ],
+      "fields": {
+        "parameters": [
+          {
+            "name": "termo",
+            "description": "Palavras para filtrar (sem diferença entre maiúsculas e acentos). Vazio devolve tudo.",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "limite",
+            "description": "Máximo de artigos (padrão 10).",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "artigos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "titulo": {
+                      "type": "string"
+                    },
+                    "descricao": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "titulo",
+                    "descricao",
+                    "data",
+                    "url"
+                  ]
+                }
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "artigos",
+              "url"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "quem_somos",
+      "title": "Quem somos",
+      "description": "Apresentação da Inner Placement e dos sócios, como publicada na página Quem somos.",
+      "actions": [
+        {
+          "id": "quem_somos",
+          "sourceId": "inner_placement_api",
+          "operationId": "quemSomos"
+        }
+      ],
+      "links": [],
+      "fields": {
+        "parameters": [],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "conteudo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "descricao",
+              "conteudo"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "manifesto",
+      "title": "Manifesto",
+      "description": "Texto do manifesto da Inner Placement, como publicado no site.",
+      "actions": [
+        {
+          "id": "manifesto",
+          "sourceId": "inner_placement_api",
+          "operationId": "manifesto"
+        }
+      ],
+      "links": [],
+      "fields": {
+        "parameters": [],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "conteudo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "descricao",
+              "conteudo"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "contato",
+      "title": "Canais de contato",
+      "description": "Canais oficiais da Inner Placement: página de contato, e-mail, WhatsApp, endereços dos escritórios e redes sociais.",
+      "actions": [
+        {
+          "id": "contato",
+          "sourceId": "inner_placement_api",
+          "operationId": "contato"
+        }
+      ],
+      "links": [],
+      "fields": {
+        "parameters": [],
+        "responses": {
+          "success": {
+            "type": "object",
+            "properties": {
+              "pagina": {
+                "type": "string",
+                "format": "uri"
+              },
+              "chamada": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "whatsapp": {
+                "type": "string",
+                "format": "uri"
+              },
+              "enderecos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "cidade": {
+                      "type": "string"
+                    },
+                    "uf": {
+                      "type": "string"
+                    },
+                    "endereco": {
+                      "type": "string"
+                    },
+                    "cep": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "cidade",
+                    "uf",
+                    "endereco",
+                    "cep"
+                  ]
+                }
+              },
+              "redes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "nome": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "nome",
+                    "url"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "pagina",
+              "chamada",
+              "email",
+              "whatsapp",
+              "enderecos",
+              "redes"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
