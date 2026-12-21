@@ -141,6 +141,11 @@ Header set Cache-Control "public, max-age=31536000, immutable" env=arquivo_com_h
 # php -- END cPanel-generated handler, do not edit
 
 # Dados do servidor MCP: públicos (o mesmo conteúdo das páginas), mas não são uma página para indexar.
+# Agent Skills (/.well-known/agent-skills/, docs/mcp.md): o SKILL.md vai como Markdown, como pede a especificação.
+<FilesMatch "^SKILL\.md$">
+ForceType "text/markdown; charset=utf-8"
+</FilesMatch>
+
 # Código comum do MCP e da API: só é incluído pelos dois, nunca chamado direto.
 <Files "consulta.php">
 Require all denied
