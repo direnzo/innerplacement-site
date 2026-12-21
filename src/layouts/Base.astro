@@ -171,5 +171,28 @@ const schemaServico = servico && {
   <script>
     import '../scripts/app.ts';
   </script>
+  <!-- WebMCP (docs/mcp.md): embutido no HTML, e não no app.ts, para verificadores que só leem o HTML (como a naia)
+       o encontrarem. Texto fixo: mudar qualquer caractere muda o hash exigido no CSP do public/.htaccess. -->
+  <script is:inline>
+(function () {
+  // Ferramentas de leitura do /mcp (nomes, descrições e esquemas vêm de tools/list) para o agente do navegador.
+  var mc = document.modelContext || navigator.modelContext;
+  if (!mc || typeof mc.registerTool !== 'function') return;
+  var id = 0;
+  function mcp(method, params) {
+    return fetch('/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method: method, params: params }) })
+      .then(function (r) { return r.json(); })
+      .then(function (c) { if (c.error) throw new Error(c.error.message); return c.result; });
+  }
+  mcp('tools/list', {}).then(function (r) {
+    return Promise.all(r.tools.map(function (f) {
+      return mc.registerTool({ name: f.name, title: f.title, description: f.description, inputSchema: f.inputSchema,
+        annotations: { readOnlyHint: true },
+        execute: function (args) { return mcp('tools/call', { name: f.name, arguments: args || {} }); } });
+    }));
+  }).catch(function (e) { console.warn('[WebMCP] ferramentas não registradas:', e); });
+})();
+  </script>
 </body>
 </html>

@@ -1,5 +1,4 @@
 import Alpine from 'alpinejs';
-import './webmcp';
 
 // Formulário de contato: validação mínima da documentação (nome e mensagem obrigatórios; e-mail ou WhatsApp).
 // Envia para enviar.php (public/enviar.php) e, com a confirmação, vai para o Agradecimento. Sem JavaScript
