@@ -21,6 +21,17 @@ Versões do protocolo: 2026-07-28 (sem handshake; `server/discover`; cabeçalhos
 legadas 2025-11-25, 2025-06-18 e 2025-03-26 (`initialize`). Ao mudar as versões, atualizar `mcp.php` e o Server Card.
 Ao mudar ferramentas de forma incompatível, subir `VERSAO_SERVIDOR` e o `version` do Server Card juntos.
 
+## WebMCP (no navegador)
+
+Desde 21/12/2026, `src/scripts/webmcp.ts` (importado por `app.ts`) registra as mesmas ferramentas no agente de IA do
+navegador, por `document.modelContext.registerTool()` (ou `navigator.modelContext`, nome antigo). Ele lê a lista em
+`tools/list` do `/mcp` e repassa cada chamada a `tools/call`: mudar uma ferramenta no `mcp.php` já muda o WebMCP.
+Todas vão com `readOnlyHint: true`. Sem a API no navegador, nenhum pedido é feito ao `/mcp`.
+
+Testado em 21/12/2026 no Chromium 153 (que já traz a API): as 6 ferramentas aparecem em `getTools()` e
+`executeTool()` devolve os dados do `/mcp`; sem a API, a página não chama o `/mcp`. Para conferir num navegador com a
+API, no console da página: `(await document.modelContext.getTools()).map((t) => t.name)`.
+
 ## Conferir
 
 ```bash
