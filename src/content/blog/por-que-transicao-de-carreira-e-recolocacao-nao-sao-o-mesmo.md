@@ -49,7 +49,7 @@ Em alguns casos, só mudar de emprego e ou trabalho resolve esta angústia, nest
 
 Já quando se trata de uma necessidade mais profunda de mudança, que envolve desde a insatisfação com suas atividades, sentido de realização e mudanças de rotas, o mais indicado é a transição de carreira, que além do trabalho tático, possui uma etapa anterior de [identificação dos novos rumos de carreira](/a-coluna-que-estava-faltando-na-planilha/) e de vida.
 
-É nesse ponto que [programas de outplacement](/para-sua-empresa/outplacement/), conduzidos por consultorias especializadas, podem fazer a diferença. 
+É nesse ponto que [programas de outplacement](/o-que-e-outplacement-executivo-e-como-funciona/), conduzidos por consultorias especializadas, podem fazer a diferença. 
 
 O acompanhamento permite que o profissional tenha suporte estratégico durante o processo de mudança, seja em movimentações internas, uma recolocação rápida ou uma virada completa na trajetória.
 
