@@ -16,6 +16,7 @@ nenhum dado é inventado, e texto novo visível ou para IAs passa pela aprovaç�
 | 21/12/2026, 17:36 | 80 | WebMCP no `app.ts`: "Não detectado" (a naia só lê o HTML inicial) |
 | 21/12/2026, 17:40 | 82 | WebMCP embutido no HTML: "Detectado" (agentes 43 → 50) |
 | 21/12/2026, 17:50 | 83 | API REST com OpenAPI e agents.json: "Detectado" (agentes 50 → 57); a única ação pendente no check é o Agent Card |
+| 21/12/2026, 18:06 | 84 | Agent Skills: "Detectado" (agentes 57 → 64), apesar de a naia listar o sinal como fora da nota |
 
 Notas por check na leitura das 13:19:
 
