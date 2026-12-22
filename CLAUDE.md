@@ -98,7 +98,8 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
 ## Publicação
 
 - **Desde 09/11/2026 a v2 está no ar na raiz de innerplacement.com.br.** `tools/publicar-producao.sh` publica; `--simular` mostra o que mudaria. Backup automático em `~/backups-producao/` no servidor.
-- O WordPress está guardado em `~/innerplacement-wp-ANTIGO-20261109` (fora do ar). **Não rodar o deploy do repositório `innerplacement`**: ele escreveria na raiz nova. Rollback e limpeza: `docs/plano-migracao-producao.md`, seções 8 e 9.
+- O WordPress antigo foi **apagado do servidor em 22/12/2026** (pasta, banco `s100c354_wp272` e usuário dele; registro no Softaculous removido antes). Restam os dumps do banco e o `.tgz` dos arquivos em `~/backups/` no servidor e em `~/backups/inner-wp/` no WSL (dados pessoais: nunca no repositório). **Não rodar o deploy do repositório `innerplacement`**: ele escreveria na raiz nova. Detalhes: `docs/plano-migracao-producao.md`, seção 9.
+- **No mesmo servidor roda o s100.com.br, outro WordPress** (`~/public_html`, banco e usuário `s100c354_wp657`), além de `dev.s100.com.br` e `deboraereno.com.br`. Não são da Inner: nunca mexer neles.
 - Acesso: host `inner-v2` no `~/.ssh/config` (usuário cPanel `s100c354`), chave `~/.ssh/inner_v2`
   **com senha**. O dono destrava a chave no terminal dele (comando no topo do script) num agente com
   socket fixo `~/.ssh/agente-inner-v2.sock`, válido por 4 h. Se o script disser "Sem acesso",
