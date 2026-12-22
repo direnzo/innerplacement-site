@@ -12,7 +12,9 @@
  * A mais que o WordPress: "Responder para" com o e-mail de quem escreveu.
  *
  * Antispam sem serviço externo: campo isca (empresa_site), tempo mínimo de preenchimento (campo t, posto
- * pelo script da página) e limite de envios por endereço de IP.
+ * pelo script da página) e limite de envios por endereço de IP. Sem t válido (robô que posta direto ou visitante
+ * sem JavaScript), a mensagem fica só no registro, marcada "suspeito", sem e-mail: nada se perde e a caixa da
+ * Inner não recebe o spam. A resposta é a mesma de um envio normal.
  *
  * Configuração opcional, fora da pasta pública: <pasta acima da raiz do site>/inner-formulario.php,
  * devolvendo um array (ex.: ['destino_teste' => 'alguem@exemplo.com']). Na /v2-teste/, sem
@@ -40,6 +42,7 @@ $padrao = [
   'registro'  => $fora . '/inner-mensagens',
   'limite_hora' => 5,
   'tempo_minimo' => 3,
+  'tempo_maximo' => 7 * 86400,   // t mais antigo que isso (ou forjado, como t=1) não vale como tempo de abertura
 ];
 $cfg = $cfg + $padrao;
 
@@ -74,6 +77,7 @@ $t    = (int) ($_POST['t'] ?? 0);
 if ($isca !== '' || ($t > 0 && (time() - intdiv($t, 1000)) < (int) $cfg['tempo_minimo'])) {
   responder(true, $base, $querJson);
 }
+$suspeito = $t <= 0 || (time() - intdiv($t, 1000)) > (int) $cfg['tempo_maximo'];
 
 // Campos (limites de tamanho e sem quebras de linha nos que vão para cabeçalhos).
 $um = static fn(string $k, int $max): string => mb_substr(trim(preg_replace('/[\r\n\t]+/', ' ', (string) ($_POST[$k] ?? ''))), 0, $max);
@@ -111,8 +115,14 @@ $pagina = mb_substr((string) ($_SERVER['HTTP_REFERER'] ?? ''), 0, 300);
 $registro = [
   'data' => $agora->format('c'), 'ambiente' => $teste ? 'teste' : 'producao',
   'nome' => $nome, 'email' => $email, 'tipo' => $ebook ? 'ebook' : 'contato', 'whatsapp' => $whatsapp, 'mensagem' => $mensagem, 'pagina' => $pagina,
-];
+] + ($suspeito ? ['suspeito' => true] : []);
 $gravou = @file_put_contents($dir . '/mensagens-' . $agora->format('Y-m') . '.jsonl', json_encode($registro, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) !== false;
+
+// Suspeito: só o registro (veja o cabeçalho deste arquivo).
+if ($suspeito) {
+  if ($gravou) responder(true, $base, $querJson);
+  responder(false, $base, $querJson, ERRO_ENVIO);
+}
 
 // E-mail. Na /v2-teste/, só com destino de teste configurado.
 $destino = $teste ? (string) ($cfg['destino_teste'] ?? '') : (string) $cfg['destino'];
