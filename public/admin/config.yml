@@ -31,6 +31,13 @@ slug:
 # Imagens enviadas pelo painel (capas do blog).
 media_folder: public/blog/imagens
 public_folder: /blog/imagens
+# Sem bancos de fotos nem recursos de IA: dependem de serviços de fora, que a CSP do painel bloqueia (public/.htaccess).
+media_libraries:
+  stock_assets: false
+  image_creation:
+    methods: [screenshot, qr_code]
+editor:
+  assistant: false
 
 collections:
   - name: blog

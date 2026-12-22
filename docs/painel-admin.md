@@ -63,6 +63,25 @@ Não repasse o token a ninguém. Se achar que ele vazou, avise o dono na hora.
 - **A mudança não apareceu no site:** aguarde alguns minutos e recarregue a página. Se não aparecer,
   confira a aba Actions do repositório.
 
+## O CMS fica no próprio site
+
+Desde 22/12/2026 o programa do painel (Sveltia CMS) é servido por `public/admin/cms/`, e não mais pelo unpkg. Ele roda
+com o token de quem edita, que publica o site: código adulterado num CDN de terceiros poderia roubar esse token.
+
+- A CSP do `/admin`, em `public/.htaccess`, bloqueia qualquer script de fora e só deixa o painel falar com a API e a
+  página de status do GitHub.
+- Por isso os bancos de fotos (Unsplash, Pexels, Pixabay) e os recursos de IA do Sveltia ficam desligados no
+  `config.yml`. Para ligar um deles, é preciso liberar o domínio na CSP.
+- Não editar nada em `public/admin/cms/` à mão: a pasta é gerada pelo script.
+
+**Atualizar a versão:**
+
+1. `node tools/painel/atualizar-cms.mjs 5.17.1` (com o número novo). O script baixa tudo do npm, com a integridade
+   conferida, e para com erro se a versão nova ainda apontar para um CDN.
+2. `node tools/painel/servidor-teste.mjs` e abrir http://localhost:8791/admin/. Ele usa a mesma CSP do site e um
+   repositório de teste, sem login. Criar um post, enviar uma capa e salvar; o console não pode mostrar bloqueio da CSP.
+3. Ler as notas da versão (https://github.com/sveltia/sveltia-cms/releases) e publicar.
+
 ## Alternativas, se o token deixar de servir
 
 - **"Entrar com GitHub"**: cada pessoa tem conta própria no GitHub e o histórico mostra quem editou.
