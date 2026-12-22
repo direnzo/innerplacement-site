@@ -144,8 +144,10 @@ do banco (81 tabelas, com os leads do Elementor) em `~/backups/wp-banco-final-20
 `~/backups/inner-wp/` no WSL. Apagados: `~/innerplacement-wp-ANTIGO-20261109` (28 GB, 27 GB do BackWPup), o banco
 `s100c354_wp272` e o usuário `s100c354_wp272`. Ficaram: `~/backups/` no servidor (dumps de 09/11 e 22/12 e
 `wp-raiz-20261109-180322.tgz`, 610 MB). O s100.com.br (`~/public_html`, banco `s100c354_wp657`) não foi tocado;
-s100, Inner e IQA responderam igual antes e depois. Pendentes: revogar a chave `~/.ssh/innerplacement`, desligar o
-`ip_wp` e arquivar o repositório `innerplacement`.
+s100, Inner e IQA responderam igual antes e depois. No mesmo dia: chave `~/.ssh/innerplacement` revogada no servidor
+(retirada do `authorized_keys`, backup `authorized_keys.backup-20261222-123146`), repositório `innerplacement`
+arquivado no GitHub e `ip_wp` desligado (o Docker Desktop não estava rodando; os volumes locais ficaram).
+Seção 9 concluída.
 
 
 1. 30 dias sem rollback, Search Console estável, leads antigos exportados. Copiar para fora do servidor o backup mais recente do BackWPup, se quiser guardá-lo: os 27 GB saem junto com a pasta.
