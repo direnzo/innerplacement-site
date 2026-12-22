@@ -457,6 +457,7 @@ function iqa(dados) {
     nome: '', email: '', cargo: '', empresa: '',
     consentimento: false,
     website: '',
+    t: Date.now(), // hora em que a página abriu: o servidor recusa envios rápidos demais (robôs)
 
     respostas: {},
     erro: '',
@@ -479,7 +480,7 @@ function iqa(dados) {
         sessionStorage.setItem('iqa', JSON.stringify({
           nome: this.nome, email: this.email, cargo: this.cargo,
           empresa: this.empresa, consentimento: this.consentimento,
-          respostas: this.respostas,
+          respostas: this.respostas, t: this.t,
         }));
       } catch (e) {}
     },
@@ -539,7 +540,7 @@ function iqa(dados) {
           body: JSON.stringify({
             nome: this.nome, email: this.email, cargo: this.cargo, empresa: this.empresa,
             consentimento: this.consentimento, website: this.website, evento: this.slug,
-            respostas: this.respostas,
+            respostas: this.respostas, t: this.t,
           }),
         });
         const dados = await r.json();
