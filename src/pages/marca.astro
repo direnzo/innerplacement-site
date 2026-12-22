@@ -14,6 +14,8 @@ const schema = [{
   name: 'Logotipo da Inner Placement', contentUrl: logoAbs, encodingFormat: 'image/svg+xml',
   license: LICENCA, acquireLicensePage: new URL(Astro.url.pathname, Astro.site).href,
   copyrightHolder: { '@id': 'https://innerplacement.com.br/#organizacao' },
+  creator: { '@type': 'Organization', '@id': 'https://innerplacement.com.br/#organizacao', name: 'Inner Placement' },
+  copyrightNotice: '© Inner Placement Desenvolvimento e Carreira Ltda.',
   creditText: 'Inner Placement',
 }];
 ---
