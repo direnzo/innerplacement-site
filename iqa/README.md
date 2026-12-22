@@ -122,9 +122,15 @@ npx tailwindcss -i input.css -o app.css --minify
   CSV com BOM e separador `;`, abre direto no Excel em português.
 - **Falhas de e-mail:** ficam em `email_enviado = 0` e `email_erro` na tabela, e no
   `error_log` do PHP. O resultado continua aparecendo na tela mesmo se o envio falhar.
-- **Anti-robô:** campo honeypot invisível e limite de envios por IP por hora
-  (`app.limite_ip`, padrão 12). Para um evento presencial com Wi-Fi compartilhado,
-  suba esse número ou zere para desligar.
+- **Anti-robô** (`src/protecao.php`): campo honeypot invisível; tempo mínimo entre abrir a página e enviar
+  (`app.tempo_minimo`, padrão 15 s; sem esse tempo, a resposta é "ok" sem e-mail); limite de envios por IP por
+  hora (`app.limite_ip`, padrão 12) e teto geral por hora (`app.limite_global_hora`, padrão 200), contados num
+  arquivo em `~/iqa-limite/` antes do e-mail, mesmo se o banco falhar. O IP é o da conexão (`REMOTE_ADDR`): o
+  subdomínio está no Cloudflare sem proxy, e o `CF-Connecting-IP` seria forjável. Para um evento presencial com
+  Wi-Fi compartilhado, suba `limite_ip` (todos saem pelo mesmo IP) e, se for grande, `limite_global_hora`.
+- **Planilha e CSV:** texto digitado que começa com `= + - @` entra com um apóstrofo na frente, para não virar
+  fórmula (`iqa_celula_segura`).
+- **Teste:** `tools/iqa/testar-protecao.sh`, na raiz do repositório do site (não envia e-mail nem usa o banco).
 
 ## LGPD
 

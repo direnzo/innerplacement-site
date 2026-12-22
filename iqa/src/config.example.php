@@ -33,6 +33,13 @@ return [
         'site'       => 'https://www.innerplacement.com.br',
         // Máximo de envios por IP por hora. 0 desliga a trava.
         'limite_ip'  => 12,
+        // Teto geral de envios por hora, somando todos os IPs (protege o domínio de virar disparador de spam).
+        // Num evento grande, suba antes. 0 desliga.
+        'limite_global_hora' => 200,
+        // Segundos mínimos entre abrir a página e enviar; menos que isso é robô (some sem e-mail).
+        'tempo_minimo' => 15,
+        // Pasta dos contadores do limite, fora da pasta pública. Padrão: ~/iqa-limite (a pasta acima do IQA).
+        // 'pasta_limite' => '/home/USUARIO/iqa-limite',
         // Token para abrir /api/export.php?token=...  (deixe vazio para desativar)
         'token_export' => '',
     ],

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/questions.php';
 require_once __DIR__ . '/eventos.php';
+require_once __DIR__ . '/protecao.php';
 
 /**
  * Espelha cada resposta numa planilha do Google, uma aba por evento.
@@ -38,8 +39,9 @@ function iqa_sheets_cabecalho(): array
 function iqa_sheets_linha(int $id, array $pessoa, array $r, string $quando): array
 {
     $l = [
-        $id, $quando, $pessoa['nome'], $pessoa['email'],
-        $pessoa['cargo'] ?: '', $pessoa['empresa'] ?: '',
+        // Texto digitado pela pessoa nunca vira fórmula na planilha nem no CSV (src/protecao.php).
+        $id, $quando, iqa_celula_segura($pessoa['nome']), iqa_celula_segura($pessoa['email']),
+        iqa_celula_segura($pessoa['cargo'] ?: ''), iqa_celula_segura($pessoa['empresa'] ?: ''),
         $r['soma_eu'], $r['soma_equipe'], $r['gap'],
         $r['faixa_eu'], $r['faixa_equipe'],
     ];
