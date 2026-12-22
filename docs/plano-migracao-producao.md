@@ -137,6 +137,17 @@ Regra: **não apagar `~/innerplacement-wp-ANTIGO-<data>` nem o dump do banco por
 
 ## 9. Eliminar o WordPress (só depois da janela de segurança)
 
+**Feito em 22/12/2026** (passo 2, parte do servidor). Antes: registro da instalação removido do Softaculous pelo dono
+(sem apagar pasta nem banco; ele ainda apontava para o caminho antigo `/home2/s100c354/innerplacement`, que hoje seria
+a raiz do site novo), backup do site novo em `~/backups-producao/antes-softaculous-20261222-120505.tar.gz` e dump final
+do banco (81 tabelas, com os leads do Elementor) em `~/backups/wp-banco-final-20261222-120925.sql.gz`, copiado para
+`~/backups/inner-wp/` no WSL. Apagados: `~/innerplacement-wp-ANTIGO-20261109` (28 GB, 27 GB do BackWPup), o banco
+`s100c354_wp272` e o usuário `s100c354_wp272`. Ficaram: `~/backups/` no servidor (dumps de 09/11 e 22/12 e
+`wp-raiz-20261109-180322.tgz`, 610 MB). O s100.com.br (`~/public_html`, banco `s100c354_wp657`) não foi tocado;
+s100, Inner e IQA responderam igual antes e depois. Pendentes: revogar a chave `~/.ssh/innerplacement`, desligar o
+`ip_wp` e arquivar o repositório `innerplacement`.
+
+
 1. 30 dias sem rollback, Search Console estável, leads antigos exportados. Copiar para fora do servidor o backup mais recente do BackWPup, se quiser guardá-lo: os 27 GB saem junto com a pasta.
 2. Apagar a pasta antiga e o banco do WordPress no cPanel; revogar a chave antiga `~/.ssh/innerplacement` (sem senha, do repositório do WordPress) e desligar o clone Docker `ip_wp` em `~/projetos/innerplacement`.
 3. Arquivar o repositório `innerplacement` (manutenção) no GitHub.
