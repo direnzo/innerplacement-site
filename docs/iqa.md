@@ -20,7 +20,9 @@ muda o que está no ar.
 
 ## O que está nesta cópia
 
-Cópia feita em 08/11/2026.
+Cópia feita em 08/11/2026. Em 22/12/2026 o servidor recebeu as proteções contra robôs e fórmulas (`src/protecao.php`, teste em
+`tools/iqa/testar-protecao.sh`) a partir desta pasta, e `index-antigo.php` e `index.php.bak` saíram do ar (guardados em
+`~/backups-iqa/removidos-20261222-114511/`, com o backup do código em `~/backups-iqa/codigo-20261222-114511.tar.gz`).
 
 | Parte | Onde está | No Git? |
 | --- | --- | --- |
