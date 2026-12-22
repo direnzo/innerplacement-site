@@ -8,8 +8,8 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
 - Site novo da Inner Placement (consultoria de carreira para executivos), estático: Astro 7 +
   Tailwind CSS 4 + Alpine.js. **Substituiu o WordPress** em innerplacement.com.br em 09/11/2026.
 - Decisão do dono (29/09/2026): o caminho de melhorar o WordPress (SEO, GEO, performance) não deu
-  resultado; a v2 é o caminho. O WordPress fica no repositório `~/projetos/innerplacement`
-  (clone Docker), em modo manutenção, e será congelado quando a v2 entrar no ar.
+  resultado; a v2 é o caminho. O repositório do WordPress (`~/projetos/innerplacement`,
+  clone Docker) foi **arquivado no GitHub em 22/12/2026** (só leitura; dá para desarquivar).
 - Origem: a v2 foi criada no Claude Desktop (sessão Cowork "Innerplacement site redesign
   strategy") e importada aqui em 29/09/2026. `build/v0.9/` é o build exportado naquele momento,
   guardado como referência.
@@ -109,8 +109,7 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
   `~/inner-mensagens/` (registro de cada mensagem, com dados pessoais: não copiar para o repositório).
   Testar envio real gera e-mail na caixa da Inner: só com o dono ciente.
 - E-mail do domínio (híbrido): o MX é o Google Workspace, onde contato@ é um **grupo**; as contas `iqa@` e `webmaster@` são do cPanel, e por isso o roteamento do `.com.br` fica em **Local** (não mudar para Remoto). Para o `mail()` do site chegar ao grupo, há no cPanel o encaminhador `contato@innerplacement.com.br` → `contato@innerplacement.com.br.test-google-a.com` (criado em 09/11/2026). Sem ele, o servidor recusa com "No Such User Here".
-- A chave antiga `~/.ssh/innerplacement` (sem senha) é do repositório do WordPress; não usar aqui.
-  Revogá-la fica para depois (decisão do dono, 29/09).
+- A chave antiga `~/.ssh/innerplacement` (sem senha, do repositório do WordPress) foi **revogada no servidor em 22/12/2026** (tirada do `authorized_keys`; backup do arquivo ao lado). Não usar.
 
 ## IQA
 
@@ -122,5 +121,5 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
 
 - Windows + WSL2 (Ubuntu). Repositórios em `~/projetos/`. Downloads e Drive do Windows em `/mnt/d/`.
 - Node 22 via nvm.
-- O WordPress local (repo `innerplacement`) roda em Docker em `localhost:8080`. Depois de reiniciar
-  o Docker Desktop, o container `ip_wp` não volta sozinho: rodar `docker compose up -d` naquele repo.
+- O WordPress local (repo `innerplacement`, Docker em `localhost:8080`) está desligado desde a limpeza de 22/12/2026
+  e não deve voltar; se precisar consultar algo dele, use os dumps em `~/backups/inner-wp/`.
