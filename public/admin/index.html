@@ -7,8 +7,13 @@
   <title>Painel · Inner Placement</title>
   <!-- Painel de conteúdo (Sveltia CMS): edita o blog e os depoimentos no repositório privado do GitHub.
        Cada publicação vira um commit na main, e a publicação automática (.github/workflows) atualiza o site.
-       Configuração: config.yml, nesta pasta. Versão fixada; para atualizar, troque o número abaixo. -->
-  <script src="https://unpkg.com/@sveltia/cms@0.227.2/dist/sveltia-cms.js"></script>
+       Configuração: config.yml, nesta pasta. Versão fixada; para atualizar, troque o número abaixo.
+       integrity (SRI): o navegador só roda o arquivo se ele for exatamente o desta versão; se o unpkg ou o pacote
+       forem adulterados, o painel não abre em vez de rodar código alheio com o token de quem edita.
+       Ao trocar a versão, recalcule (e confira contra o jsDelivr, que deve dar o mesmo valor):
+       curl -s https://unpkg.com/@sveltia/cms@VERSAO/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <script src="https://unpkg.com/@sveltia/cms@0.227.2/dist/sveltia-cms.js"
+    integrity="sha384-gCr3f3RuJYg6+sIiMAg2eO1+YeXswqgZAF7gmS1lggpTauAbv+2yFhIX8gol7JCy" crossorigin="anonymous"></script>
 </head>
 <body></body>
 </html>

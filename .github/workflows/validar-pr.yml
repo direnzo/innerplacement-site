@@ -9,6 +9,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'astro.config.*'
+      - 'tools/formulario/**'
       - '.github/workflows/validar-pr.yml'
 
 permissions:
@@ -31,6 +32,9 @@ jobs:
         run: npm ci
       - name: Compilar Astro
         run: npm run build
+      # O PHP já vem na imagem ubuntu-latest do GitHub. Não manda e-mail: o sendmail é trocado por um arquivo.
+      - name: Testar antispam do formulário (enviar.php)
+        run: tools/formulario/testar-enviar.sh
       - name: Validar link estático do e-book
         run: |
           node --input-type=module <<'JS'
