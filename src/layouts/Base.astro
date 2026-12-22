@@ -75,11 +75,9 @@ const schemaServico = servico && {
   provider: { '@id': 'https://innerplacement.com.br/#organizacao' }, areaServed: 'BR',
   audience: { '@type': 'Audience', audienceType: servico.publico === 'empresa' ? 'Empresas' : 'Profissionais' },
   ...(servico.formatos && { hasOfferCatalog: { '@type': 'OfferCatalog', name: `Formatos do ${nomeServico}`, itemListElement: servico.formatos.map((f) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: f.nome, description: f.destaque } })) } }),
-  ...(servico.depoimentos && { review: servico.depoimentos.map((d) => ({
-    '@type': 'Review', itemReviewed: { '@id': `${canonical}#servico` },
-    author: { '@type': 'Person', name: d.nome, ...(d.cargo && { jobTitle: d.cargo }) },
-    reviewBody: d.texto,
-  })) }),
+  // Sem `review` aqui (22/12/2026): o Google não aceita Review dentro de Service (erro crítico em "Snippets de
+  // avaliação" no Search Console) e não mostra estrelas de depoimentos da própria empresa. Os depoimentos seguem
+  // visíveis na página.
 };
 ---
 <!doctype html>
