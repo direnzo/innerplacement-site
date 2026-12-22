@@ -109,6 +109,14 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
   `~/inner-mensagens/` (registro de cada mensagem, com dados pessoais: não copiar para o repositório).
   Testar envio real gera e-mail na caixa da Inner: só com o dono ciente.
 - E-mail do domínio (híbrido): o MX é o Google Workspace, onde contato@ é um **grupo**; as contas `iqa@` e `webmaster@` são do cPanel, e por isso o roteamento do `.com.br` fica em **Local** (não mudar para Remoto). Para o `mail()` do site chegar ao grupo, há no cPanel o encaminhador `contato@innerplacement.com.br` → `contato@innerplacement.com.br.test-google-a.com` (criado em 09/11/2026). Sem ele, o servidor recusa com "No Such User Here".
+- **Autenticação do e-mail** (DNS no Cloudflare, desde 22/12/2026):
+  - SPF `v=spf1 ip4:50.116.86.90 include:eig.spf.a.cloudfilter.net include:_spf.google.com ~all`. O servidor (`br774`,
+    IP de saída 50.116.86.90) entrega pelo filtro de saída da HostGator (`cloudfilter.net`); o Gmail dos sócios, pelo Google.
+    O antigo `a mx include:websitewelcome.com` autorizava todos os clientes da HostGator e o Microsoft 365, e já estava no
+    limite de 10 consultas DNS. Remetente novo (newsletter, CRM, Memberkit etc.) precisa entrar aqui antes de enviar.
+  - DKIM: `default._domainkey` (cPanel, assina o que sai do servidor) e `google._domainkey` (Workspace, 2048 bits).
+  - DMARC `p=none` com relatórios para `webmaster@`. Endurecer para `p=quarantine` depois de 2 a 4 semanas de relatórios sem
+    remetente legítimo reprovado (decisão do dono).
 - A chave antiga `~/.ssh/innerplacement` (sem senha, do repositório do WordPress) foi **revogada no servidor em 22/12/2026** (tirada do `authorized_keys`; backup do arquivo ao lado). Não usar.
 
 ## IQA
