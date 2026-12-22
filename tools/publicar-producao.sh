@@ -60,18 +60,21 @@ done
 rm -f /tmp/site-pagina.html
 
 echo '==> Conferência da CSP ativa'
-cabecalhos=$(curl -sS --max-time 20 -D - -o /dev/null "$URL/?v=$CARIMBO" | tr -d '\r')
-csp=$(printf '%s\n' "$cabecalhos" | sed -n 's/^[Cc]ontent-Security-Policy: //p')
-csp_esperada=$(sed -n 's/.*Header always set Content-Security-Policy "\([^"]*\)".*/\1/p' public/.htaccess)
-if [[ -z "$csp" ]]; then
-  echo '  Content-Security-Policy ausente na resposta da home'
-  falhas=$((falhas + 1))
-elif [[ "$csp" != "$csp_esperada" ]]; then
-  echo '  política ativa diverge de public/.htaccess (cabeçalho herdado, duplicado ou desatualizado)'
-  falhas=$((falhas + 1))
-else
-  echo '  CSP ativa corresponde a public/.htaccess'
-fi
+# Duas políticas no .htaccess: a do site (env=!painel_cms) e a do painel /admin (env=painel_cms).
+for par in '/ !painel_cms' '/admin/ painel_cms'; do
+  read -r pagina condicao <<<"$par"
+  csp=$(curl -sS --max-time 20 -D - -o /dev/null "$URL$pagina?v=$CARIMBO" | tr -d '\r' | sed -n 's/^[Cc]ontent-[Ss]ecurity-[Pp]olicy: //p')
+  csp_esperada=$(sed -n 's/^Header always set Content-Security-Policy "\([^"]*\)" env='"$condicao"'$/\1/p' public/.htaccess)
+  if [[ -z "$csp" || -z "$csp_esperada" ]]; then
+    echo "  $pagina: Content-Security-Policy ausente na resposta ou em public/.htaccess"
+    falhas=$((falhas + 1))
+  elif [[ "$csp" != "$csp_esperada" ]]; then
+    echo "  $pagina: política ativa diverge de public/.htaccess (cabeçalho herdado, duplicado ou desatualizado)"
+    falhas=$((falhas + 1))
+  else
+    echo "  $pagina: CSP ativa corresponde a public/.htaccess"
+  fi
+done
 
 if (( falhas )); then
   echo "ATENÇÃO: $falhas conferência(s) falharam. Backup em ~/$BACKUPS/site-$CARIMBO.tgz" >&2
