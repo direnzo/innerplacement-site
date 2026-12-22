@@ -90,11 +90,14 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 # Metricool (tracker.metricool.com) só carrega com consentimento de Estatísticas (app.ts).
 # Microsoft Clarity (*.clarity.ms, e c.bing.com na sincronização) vem pelo GTM (decisão do dono de mantê-lo, 28/11/2026).
 # Os hashes são dos scripts embutidos (GTM em Base.astro e /whatsapp/); o build falha se eles mudarem sem
-# atualizar esta linha (astro.config.mjs). 'unsafe-eval' é exigido pelo Alpine.js. O painel /admin fica de fora.
+# atualizar esta linha (astro.config.mjs). 'unsafe-eval' é exigido pelo Alpine.js. O painel /admin tem a própria política, abaixo.
 <IfModule mod_setenvif.c>
 <IfModule mod_headers.c>
 SetEnvIf Request_URI "^/admin" painel_cms
 Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-adC2dL+O2x/HdhAdfBqCGWkeBU6TrBQT3tBSrOSM0Fs=' 'sha256-UOKdeLHedhqVVywncl9w4hQIUPQTIQsEE947/6g5rZ4=' 'sha256-brpMY3fy3d1HIhBeViOGWfCy6lbBnIV46FQfX2/es9o=' 'sha256-dD+3Z32AuLyvYlEc3lysZRamK9cAoy3qCDJTu2PhQ4Q=' 'sha256-i6X+zIVDHGsCqyMnR0hvxMh5vudLQWCgvJmtmnhL/wA=' 'unsafe-eval' https://tracker.metricool.com https://*.googletagmanager.com https://*.doubleclick.net https://*.google-analytics.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://tracker.metricool.com https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.com.br https://pagead2.googlesyndication.com https://www.googleadservices.com https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.br https://www.googleadservices.com https://*.clarity.ms; font-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.doubleclick.net https://www.googletagmanager.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'" env=!painel_cms
+# Painel: scripts só do próprio site (o CMS roda com o token que publica o site); o token só pode ir para a API do GitHub.
+# 'wasm-unsafe-eval' e blob: em worker-src são do leitor de fotos HEIC. Imagens de fora: capas e prévias citadas nos textos.
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self'; manifest-src 'self' blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com; frame-src 'self' blob: https://www.youtube-nocookie.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" env=painel_cms
 </IfModule>
 </IfModule>
 # _astro/: o nome do arquivo muda quando o conteúdo muda, então o cache pode ser definitivo.
@@ -145,6 +148,12 @@ Header set Cache-Control "public, max-age=31536000, immutable" env=arquivo_com_h
   AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
 </IfModule>
 # php -- END cPanel-generated handler, do not edit
+
+# Módulos do CMS do painel (/admin/cms/): sem o tipo certo, o navegador recusa o arquivo (nosniff).
+<IfModule mod_mime.c>
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+</IfModule>
 
 # Dados do servidor MCP: públicos (o mesmo conteúdo das páginas), mas não são uma página para indexar.
 # Agent Skills (/.well-known/agent-skills/, docs/mcp.md): o SKILL.md vai como Markdown, como pede a especificação.

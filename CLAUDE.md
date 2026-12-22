@@ -32,6 +32,8 @@ Instruções para sessões de agente neste repositório. Estrutura, comandos e "
   `src/data/depoimentos.json`. Os sócios editam pelo painel `/admin` (Sveltia CMS), que grava commits na
   `main` do repositório privado. **Antes de mexer nesses arquivos, `git pull`**: pode haver edição nova
   feita pelo painel.
+- O CMS do painel fica hospedado em `public/admin/cms/` (desde 22/12/2026), gerado por `tools/painel/atualizar-cms.mjs`: não editar
+  à mão nem voltar a carregar de CDN. O `/admin` tem CSP própria no `public/.htaccess`. Detalhes: `docs/painel-admin.md`.
 - Os textos dos posts vieram do WordPress com as trocas da seção 11 aplicadas pelo script; o termo
   "rede" no post `quando-o-terreno-muda…` ficou para decisão do dono.
 - Cada commit na `main` publica o site, na raiz do domínio, pelo GitHub Actions (chave dedicada sem senha, só nos

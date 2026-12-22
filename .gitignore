@@ -1,6 +1,7 @@
 # dependências e builds
 node_modules/
 dist/
+!/public/admin/cms/**/dist/
 .astro/
 __pycache__/
 
