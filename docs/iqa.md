@@ -13,7 +13,7 @@ muda o que está no ar.
 | --- | --- |
 | Aplicação | `~/iqa` no servidor (conta cPanel `s100c354`, host SSH `inner-v2`), raiz própria do subdomínio |
 | DNS do subdomínio | Cloudflare, sem proxy, apontando para o servidor |
-| PHP | 8.2 |
+| PHP | 8.3 na web (medido em 22/12/2026); limites em `.user.ini` (128M, 1M por envio, 60 s) |
 | Banco de dados | MySQL próprio, separado do banco do WordPress; tabela `iqa_respostas` |
 | Sincronização com o Google Sheets | cron a cada 15 minutos: `bin/sincronizar-sheets.php`, log em `~/logs/iqa-sheets.log` |
 | Credenciais | só no servidor: `src/config.php` e `src/google-service-account.json` |
